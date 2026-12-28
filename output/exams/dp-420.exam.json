@@ -1,0 +1,2294 @@
+{
+  "$schema": "https://example.org/mock-exam.schema.json",
+  "schemaVersion": "1.2",
+  "exam": {
+    "code": "DP-420",
+    "title": "Building AI Applications with Azure Cosmos DB",
+    "certification": "Microsoft Certified: Azure Cosmos DB AI Developer Associate",
+    "provider": "Microsoft",
+    "level": "Associate",
+    "passingScore": 700,
+    "maxScore": 1000,
+    "durationMinutes": 100,
+    "skillsMeasuredAsOf": "2026-10-06",
+    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-420",
+    "language": "en",
+    "version": "1.0.0",
+    "author": "Generated with Copilot Cowork",
+    "description": "Practice exam for DP-420: Building AI Applications with Azure Cosmos DB (formerly Designing and Implementing Cloud-Native Applications Using Microsoft Azure Cosmos DB). 50 questions in three sections: a standard section, a Tailwind Traders case study and a repeated-scenario series. Covers data modeling and partitioning, SDK operations, change feed, Agent Kit, security, availability, performance, fleets, vector, full-text and hybrid search, agent memory and Microsoft Fabric. Every question has a learning hint with links to Microsoft Learn.",
+    "disclaimer": "Unofficial practice exam. The questions are original and written against the published DP-420 skills outline (skills measured as of 6 October 2026) and the current Microsoft Learn documentation. They are not actual exam content. On 6 October 2026 Microsoft renamed the exam and certification (now Microsoft Certified: Azure Cosmos DB AI Developer Associate) and changed its level from Specialty to Associate. Some features covered, such as Agent Kit, fleets and parts of full-text search, change frequently; check the linked documentation for current behavior.",
+    "settings": {
+      "allowPause": true,
+      "allowRestart": true,
+      "allowStop": true,
+      "allowGiveUp": true,
+      "allowLearnSearch": true,
+      "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+      "allowHints": true,
+      "defaultConfidence": "sure"
+    },
+    "selection": {
+      "mode": "all"
+    }
+  },
+  "domains": [
+    {
+      "id": "develop",
+      "name": "Design and develop database solutions",
+      "weight": "40-45%",
+      "studyLinks": [
+        {
+          "title": "Data modeling in Azure Cosmos DB for NoSQL",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data"
+        },
+        {
+          "title": "Hierarchical partition keys",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys"
+        },
+        {
+          "title": "Change feed processor",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor"
+        }
+      ]
+    },
+    {
+      "id": "secure",
+      "name": "Secure, optimize, and deploy database solutions",
+      "weight": "30-35%",
+      "studyLinks": [
+        {
+          "title": "Data plane security reference",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security"
+        },
+        {
+          "title": "Indexing policies",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy"
+        },
+        {
+          "title": "Per-partition automatic failover",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/per-partition-automatic-failover"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "Implement AI and analytics capabilities in database solutions",
+      "weight": "20-25%",
+      "studyLinks": [
+        {
+          "title": "Vector search in Azure Cosmos DB for NoSQL",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search"
+        },
+        {
+          "title": "Agent memories in Azure Cosmos DB for NoSQL",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agentic-memories"
+        },
+        {
+          "title": "Mirroring Azure Cosmos DB in Microsoft Fabric",
+          "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "main",
+      "title": "Section 1",
+      "type": "standard"
+    },
+    {
+      "id": "case-tailwind",
+      "title": "Case study: Tailwind Traders",
+      "type": "caseStudy",
+      "caseStudy": {
+        "title": "Tailwind Traders",
+        "tabs": [
+          {
+            "title": "Overview",
+            "content": "<h3>Overview</h3><p>Tailwind Traders is an online retailer that sells outdoor equipment in Europe, North America and Asia. It is building <b>Tailwind Assistant</b>, an AI shopping agent that answers product questions, remembers customer preferences and helps customers track orders.</p><p>The engineering team uses C# and Python. The BI and data science teams use Microsoft Fabric.</p>"
+          },
+          {
+            "title": "Existing environment",
+            "content": "<h3>Azure Cosmos DB accounts</h3><table><thead><tr><th>Account</th><th>Regions</th><th>Configuration</th></tr></thead><tbody><tr><td><b>cosmos-catalog</b></td><td>West Europe (write), North Europe (read)</td><td>Single write region; Session consistency; continuous backup (7-day); container <b>products</b> with a vector policy on <code>/descVector</code> (1,536 dimensions, cosine), a diskANN index, and a full-text policy and index on <code>/description</code></td></tr><tr><td><b>cosmos-orders</b></td><td>West Europe, East US, Southeast Asia</td><td>Multiple write regions; Session consistency; periodic backup</td></tr><tr><td><b>cosmos-assistant</b></td><td>West Europe</td><td>New account for agent data; Microsoft Entra ID authentication only</td></tr></tbody></table><p>A storefront web app is deployed in each of the three cosmos-orders regions. Each customer is always served by the deployment in their home region.</p>"
+          },
+          {
+            "title": "Requirements",
+            "content": "<h3>Memory requirements</h3><ul><li>Tailwind Assistant stores each conversation turn as an item in a new <b>agent-memory</b> container in cosmos-assistant.</li><li>The most frequent operations are reading the latest 10 turns of the current conversation and running a vector search over the turns of that conversation.</li><li>Thousands of conversations are active at the same time.</li></ul><h3>Product search requirements</h3><ul><li>Product search must combine semantic similarity on <code>descVector</code> with keyword relevance on <code>description</code>.</li><li>The semantic signal must be weighted twice as heavily as keyword relevance.</li></ul><h3>Storefront requirements</h3><ul><li>Each storefront deployment must read orders from its own region to minimize latency.</li><li>A customer must always see an order immediately after placing it.</li></ul><h3>Order requirements</h3><ul><li>A new <b>orders</b> container will be created in cosmos-orders.</li><li>Merchant reports filter by <code>merchantId</code>. Customer order history filters by <code>merchantId</code> and <code>customerId</code>. These queries must not fan out to all partitions.</li><li>Several large merchants will exceed 20 GB of orders, and some customers of those merchants place very large numbers of orders.</li></ul><h3>Analytics requirements</h3><ul><li>The BI team must analyze catalog data with T-SQL in Fabric in near real time, without affecting the RUs provisioned for the storefront.</li><li>The data science team must write product recommendation scores from a Fabric notebook back to the products container so that the storefront can read them with low latency.</li></ul>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "series-ttl",
+      "title": "Repeated-scenario questions",
+      "type": "repeatedScenario",
+      "scenario": {
+        "content": "<p>A container named <b>carts</b> in Azure Cosmos DB for NoSQL stores one item per shopping cart. The container uses the default indexing policy.</p><p>You need every cart to be deleted automatically 30 days after it was last modified, except carts that a customer saves, which must never be deleted. The solution must not require a scheduled job or explicit delete calls.</p>"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>You are building a shopping cart service on Azure Cosmos DB for NoSQL. The account has one write region (West Europe) and one read region (North Europe). Each user's requests are served by the same application instance.</p><p>After a user adds an item to the cart, the next read by that user must return the item. The solution must minimize read latency and RU charges.</p><p>Which default consistency level should you configure?</p>",
+      "options": [
+        "Strong",
+        "Bounded staleness",
+        "Session",
+        "Eventual"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Guarantees the latest write but uses two-replica reads (double RU cost) and adds cross-region write latency.",
+        "Also reads from two replicas, so reads cost twice as much as with weaker levels.",
+        "Correct: read-your-writes within a client session, with single-replica reads.",
+        "Reads can return stale data, so the user might not see the item just added."
+      ],
+      "explanation": "<p>Session consistency guarantees read-your-writes and write-follows-reads within a client session by using a session token, while reads are served by a single replica. Strong and bounded staleness read from two replicas (a local minority), so the same read costs twice the RUs. Eventual consistency gives no ordering or read-your-writes guarantee.</p>",
+      "reason": "Session gives read-your-writes for the user at the cost and latency of single-replica reads.",
+      "learn": {
+        "title": "Consistency levels: Session consistency",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#session-consistency"
+      },
+      "hint": {
+        "text": "<p>Each consistency level trades freshness for latency and throughput. Think about whose writes must be visible: every client's, or only the client that made the write. Also check which levels read from one replica and which levels read from two, because that changes the RU charge for the same read.</p>",
+        "links": [
+          {
+            "title": "Consistency levels: guarantees",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#guarantees-associated-with-consistency-levels"
+          },
+          {
+            "title": "Consistency levels and throughput",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#consistency-levels-and-throughput"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "section": "main",
+      "domain": "develop",
+      "type": "yesno",
+      "difficulty": "medium",
+      "stem": "<p>You are evaluating consistency levels for an Azure Cosmos DB for NoSQL account. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "For the same number of request units, read throughput with Strong consistency is half of the read throughput with Session consistency.",
+          "correct": true
+        },
+        {
+          "text": "An account that has multiple write regions can be configured to use Strong consistency.",
+          "correct": false
+        },
+        {
+          "text": "With Session consistency, a newly created CosmosClient instance that has not written to a physical partition reads from that partition with eventual consistency until it writes.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Strong and bounded staleness use two-replica (local minority) reads, so reads cost twice the RUs of session, consistent prefix and eventual. Multi-region write accounts can't use Strong because a distributed system can't offer RPO 0 and RTO 0 together. Session tokens are cached per partition by the client; a re-created client has no tokens, so its reads behave like eventual until writes rebuild the cache.</p>",
+      "reason": "Strong reads cost double; strong isn't allowed with multiple write regions; a fresh client without session tokens reads eventually-consistent.",
+      "learn": {
+        "title": "Consistency levels in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+      },
+      "hint": {
+        "text": "<p>Review how many replicas each level reads from, why the strongest level conflicts with accepting writes in more than one region, and where session tokens live (they are cached by the client instance and are scoped to partitions).</p>",
+        "links": [
+          {
+            "title": "Consistency levels and throughput",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#consistency-levels-and-throughput"
+          },
+          {
+            "title": "Strong consistency and multiple write regions",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#strong-consistency-and-multiple-write-regions"
+          },
+          {
+            "title": "Session consistency",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#session-consistency"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>You have a container named <code>profiles</code> partitioned by <code>/userId</code>. Each user has one profile item whose <code>id</code> equals the user ID. Profiles are about 1 KB.</p><p>An API must return one profile when it knows the user ID. The solution must minimize RU consumption and latency.</p><p>What should you use?</p>",
+      "options": [
+        "A point read by using <code>ReadItemAsync</code> with the id and the partition key value",
+        "A query: <code>SELECT * FROM c WHERE c.userId = @id</code> with the partition key set in the request options",
+        "A cross-partition query: <code>SELECT * FROM c WHERE c.id = @id</code>",
+        "The change feed pull model filtered to the user's partition key"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: a point read of a 1 KB item by id and partition key is the cheapest, fastest operation (about 1 RU).",
+        "A single-partition query works but goes through the query engine and costs more than a key/value lookup.",
+        "Without the partition key the query fans out to every physical partition.",
+        "The change feed returns changes over time, not a direct lookup of the current item."
+      ],
+      "explanation": "<p>When you know both the <code>id</code> and the partition key value, a point read is the most efficient operation: a 1 KB item costs about 1 RU and avoids query parsing and execution. Queries, even single-partition ones, cost more, and omitting the partition key causes a fan-out. The change feed isn't a lookup API.</p>",
+      "reason": "A point read by id and partition key is the cheapest, lowest-latency way to fetch one known item.",
+      "learn": {
+        "title": "Request units in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/search/?terms=Azure%20Cosmos%20DB%20request%20units%20point%20read"
+      },
+      "hint": {
+        "text": "<p>Azure Cosmos DB has two ways to get an item: a key/value lookup that needs the item's unique id plus its partition key value, and the query engine. The key/value lookup skips query compilation and index lookups, and its cost is roughly fixed for small items. The same idea applies to containers with hierarchical keys, where you pass the full key path.</p>",
+        "links": [
+          {
+            "title": "Hierarchical partition keys: point read example",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#use-the-sdks-to-work-with-containers-that-have-hierarchical-partition-keys"
+          },
+          {
+            "title": ".NET SDK best practices",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/best-practice-dotnet#checklist"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>A line-of-business app uses a container that needs 20,000 RU/s for about three hours each weekday morning. For the rest of the day, traffic is below 1,500 RU/s. The workload requires the Azure Cosmos DB availability SLA, and the team doesn't want to write scaling scripts.</p><p>You need to configure throughput for the container. The solution must minimize cost.</p><p>What should you do?</p>",
+      "options": [
+        "Provision 20,000 RU/s of standard (manual) throughput on the container.",
+        "Provision 1,500 RU/s of standard (manual) throughput and let the SDK retry throttled requests.",
+        "Provision shared autoscale throughput on the database and move the container into it with other containers.",
+        "Enable autoscale on the container with a maximum of 20,000 RU/s."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "You would pay for peak capacity 24 hours a day although it is needed only a few hours.",
+        "Requests above 1,500 RU/s would be throttled (HTTP 429) for hours every morning.",
+        "Shared database throughput isn't recommended; one container's burst can starve others.",
+        "Correct: autoscale scales between 10% and 100% of the max and bills each hour at the highest RU/s reached."
+      ],
+      "explanation": "<p>Autoscale scales the container between 10% of the maximum and the maximum RU/s and bills each hour for the highest value used, so it saves cost when the full maximum is used for 66% or fewer hours in a month. Manual throughput at peak wastes money; manual at the low level throttles. Shared database throughput is not recommended for most workloads.</p>",
+      "reason": "Autoscale handles predictable spikes without scripts and costs less when the peak is used for only part of the day.",
+      "learn": {
+        "title": "Create containers and databases with autoscale throughput",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/provision-throughput-autoscale"
+      },
+      "hint": {
+        "text": "<p>Compare paying for peak capacity all the time with a model that bills per hour for the highest throughput actually used. Microsoft gives a rule of thumb for when that model saves money (the fraction of hours that the workload runs at its maximum). Also consider the guidance about sharing throughput across containers.</p>",
+        "links": [
+          {
+            "title": "Autoscale: benefits",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/provision-throughput-autoscale#benefits-of-autoscale"
+          },
+          {
+            "title": "Autoscale FAQ",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/autoscale-faq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "section": "main",
+      "domain": "develop",
+      "type": "multi",
+      "difficulty": "medium",
+      "stem": "<p>You are designing a blogging platform on Azure Cosmos DB for NoSQL. Popular posts can receive hundreds of thousands of comments. The post page shows the post and its 20 most recent comments. Comments are added constantly.</p><p>You need to design the data model. The solution must avoid unbounded item growth and allow the page to be served with single-partition operations.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Embed all comments in an array inside the post item.",
+        "Store each comment as a separate item that references the post by <code>postId</code>.",
+        "Use <code>/postId</code> as the partition key of the container that stores posts and comments.",
+        "Store comments in a separate Azure Cosmos DB account partitioned by <code>/id</code>.",
+        "Use <code>/commentId</code> as the partition key so that writes are spread evenly."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "The comments array grows without bound; every new comment rewrites a large item and can hit the item size limit.",
+        "Correct: referencing keeps each item small and lets comments grow independently.",
+        "Correct: the post and its comments share a logical partition, so the page uses single-partition operations.",
+        "A separate account adds a second round trip and loses single-partition locality.",
+        "Partitioning by comment id spreads a post's comments over all partitions, so reading them fans out."
+      ],
+      "explanation": "<p>Embedding fits contained, one-to-few relationships with data that doesn't grow without bound. Comments are unbounded, so model them as separate items that reference the post. Using <code>/postId</code> as the partition key colocates the post and its comments in one logical partition, so reading the post and its latest comments is a single-partition query.</p>",
+      "reason": "Reference unbounded comments as separate items and colocate them with the post by partitioning on postId.",
+      "learn": {
+        "title": "Data modeling in Azure Cosmos DB for NoSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data"
+      },
+      "hint": {
+        "text": "<p>The data modeling guidance lists when embedding works well: contained, one-to-few relationships, data that changes infrequently and doesn't grow without bound. When a relationship is one-to-many and unbounded, the guidance switches to referencing. Then ask how the partition key can keep the related items together for the page's main read.</p>",
+        "links": [
+          {
+            "title": "Data modeling: embed data",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data#embed-data"
+          },
+          {
+            "title": "Data modeling: reference data",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data#reference-data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>A fleet telemetry container uses the reading date (for example <code>2026-12-07</code>) as the partition key. All writes for a day go to the same logical partition, and the container is throttled although total provisioned RU/s isn't used.</p><p>Applications often read the readings for one vehicle on one date by its vehicle identification number (VIN).</p><p>You need to spread writes evenly while keeping those reads single-partition. What should you do?</p>",
+      "options": [
+        "Append a random number between 1 and 400 to the date in the partition key value.",
+        "Increase the container throughput until throttling stops.",
+        "Change the partition key to <code>/_ts</code>.",
+        "Append a suffix calculated from a hash of the VIN (1–400) to the date in the partition key value."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "Spreads writes, but a reader doesn't know which random suffix was used, so reads by VIN fan out.",
+        "A hot logical partition is limited by its physical partition, so extra RU/s doesn't fix the skew.",
+        "_ts changes on every write and doesn't help reads by VIN and date.",
+        "Correct: writes spread over 400 values, and the reader can recompute the suffix from the VIN."
+      ],
+      "explanation": "<p>A synthetic key with a precalculated suffix distributes writes like a random suffix does, but because the suffix is derived from a value the reader knows (the VIN), the application can compute the exact partition key and read with a single-partition operation. Random suffixes make point reads hard. More RU/s doesn't fix a hot partition key.</p>",
+      "reason": "A precalculated, VIN-based suffix spreads writes and still lets readers compute the exact partition key.",
+      "learn": {
+        "title": "Create a synthetic partition key",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synthetic-partition-keys"
+      },
+      "hint": {
+        "text": "<p>Synthetic keys spread a hot value over many partition key values. There are two suffix strategies: one makes reads hard because nothing tells you which suffix an item got, and one derives the suffix from data the application already has when it reads.</p>",
+        "links": [
+          {
+            "title": "Synthetic keys: random suffix",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synthetic-partition-keys#use-a-partition-key-with-a-random-suffix"
+          },
+          {
+            "title": "Synthetic keys: precalculated suffixes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synthetic-partition-keys#use-a-partition-key-with-precalculated-suffixes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7",
+      "section": "main",
+      "domain": "develop",
+      "type": "yesno",
+      "difficulty": "hard",
+      "stem": "<p>You have a container that uses a hierarchical partition key with the paths <code>/TenantId</code>, <code>/UserId</code> and <code>/SessionId</code>, in that order. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "The query <code>SELECT * FROM c WHERE c.TenantId = 'Contoso'</code> is routed only to the physical partitions that hold data for that tenant.",
+          "correct": true
+        },
+        {
+          "text": "The query <code>SELECT * FROM c WHERE c.UserId = @u</code> is routed only to the physical partitions that hold data for that user.",
+          "correct": false
+        },
+        {
+          "text": "You can add a fourth level, <code>/id</code>, to the existing container's partition key definition when a TenantId/UserId/SessionId combination approaches 20 GB.",
+          "correct": false
+        }
+      ],
+      "explanation": "<p>Filters on the full key or on a prefix (TenantId, or TenantId and UserId) are routed to the relevant subset of partitions. Filtering only on a middle level (UserId) is a fan-out query. Hierarchical keys support at most three levels and are set when the container is created; they can't be changed later, so you'd create a new container and copy the data.</p>",
+      "reason": "Prefix filters are targeted, middle-level filters fan out, and hierarchical keys are limited to three levels fixed at creation.",
+      "learn": {
+        "title": "Hierarchical partition keys",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys"
+      },
+      "hint": {
+        "text": "<p>Routing with subpartitioning works from the left: the engine can target partitions when the filter provides the first level, or the first and second levels. Also check the documented depth limit and whether partition key paths can be changed after the container exists.</p>",
+        "links": [
+          {
+            "title": "Hierarchical partition keys: run a query",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#use-the-sdks-to-work-with-containers-that-have-hierarchical-partition-keys"
+          },
+          {
+            "title": "Hierarchical partition keys: limitations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#limitations-and-known-issues"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>Two instances of an inventory API run the code in the exhibit at the same time for the same product. Sometimes a stock decrement is lost.</p><p>You need to prevent lost updates without serializing all requests. What should you do?</p>",
+      "exhibits": [
+        {
+          "title": "InventoryService.cs",
+          "type": "code",
+          "content": "ItemResponse<Product> read = await container.ReadItemAsync<Product>(\n    id, new PartitionKey(category));\nProduct p = read.Resource;\n\nif (p.Stock >= qty)\n{\n    p.Stock -= qty;\n    await container.ReplaceItemAsync(p, id, new PartitionKey(category));\n}"
+        }
+      ],
+      "options": [
+        "Pass <code>new ItemRequestOptions { IfMatchEtag = read.ETag }</code> to <code>ReplaceItemAsync</code>, and when the call fails with HTTP 412, read the item again and retry.",
+        "Change the account default consistency level to Strong.",
+        "Replace <code>ReplaceItemAsync</code> with <code>UpsertItemAsync</code>.",
+        "Wrap the read and the replace in a transactional batch that contains only the replace operation."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the ETag condition rejects a write based on a stale read (412), and the retry re-reads and reapplies the change.",
+        "Strong consistency makes reads current but doesn't stop two writers from overwriting each other after reading the same version.",
+        "Upsert also overwrites unconditionally, so the lost update remains.",
+        "A batch with one replace has no condition on the earlier read, so it can still overwrite a newer version."
+      ],
+      "explanation": "<p>Optimistic concurrency control uses the item's <code>_etag</code>, which changes on every write. Sending the ETag you read in the If-Match header makes the server reject the write with HTTP 412 Precondition Failed when another writer changed the item first; the app then re-reads, re-applies the decrement and retries with the new ETag. Consistency levels and upserts don't detect conflicting writers.</p>",
+      "reason": "An If-Match ETag condition turns a lost update into a 412 that the app can retry on fresh data.",
+      "learn": {
+        "title": "Transactions and optimistic concurrency control",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/database-transactions-optimistic-concurrency#optimistic-concurrency-control"
+      },
+      "hint": {
+        "text": "<p>Every item carries a system-generated version marker that changes whenever the item is written. A write can state which version it was based on; if the stored item has moved on, the server refuses the write with a precondition error instead of silently overwriting it. A correct retry must start again from a fresh read.</p>",
+        "links": [
+          {
+            "title": "Optimistic concurrency control",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/database-transactions-optimistic-concurrency#optimistic-concurrency-control"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "section": "main",
+      "domain": "develop",
+      "type": "dropdown",
+      "difficulty": "medium",
+      "stem": "<p>An order and its order lines share the partition key value <code>orderId</code>. You need to create the order header and two order lines so that either all three items are written or none are.</p><p>How should you complete the code? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">PartitionKey pk = new PartitionKey(order.OrderId);\n\nusing TransactionalBatchResponse response = await container\n    .{{0}}(pk)\n    .CreateItem(order)\n    .CreateItem(line1)\n    .CreateItem(line2)\n    .{{1}}();\n\nif (!response.IsSuccessStatusCode)\n{\n    // The failed operation returns its own status code.\n    // Every other operation in the batch returns {{2}}.\n}</pre>",
+      "dropdowns": [
+        {
+          "label": "Create the batch",
+          "options": [
+            "CreateTransactionalBatch",
+            "CreateBulkOperation",
+            "GetChangeFeedProcessorBuilder",
+            "CreateItemStreamAsync"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Run the batch",
+          "options": [
+            "Build",
+            "ExecuteAsync",
+            "StartAsync",
+            "ReadNextAsync"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Status of the other operations",
+          "options": [
+            "409 Conflict",
+            "412 Precondition Failed",
+            "424 Failed Dependency",
+            "429 Too Many Requests"
+          ],
+          "correct": 2
+        }
+      ],
+      "explanation": "<p><code>Container.CreateTransactionalBatch(partitionKey)</code> starts a batch of point operations that share one partition key; <code>ExecuteAsync</code> runs it atomically. If one operation fails, the whole batch is rolled back: the failed operation returns its own status (for example 409 if the item exists) and all the others return 424 Failed Dependency.</p>",
+      "reason": "CreateTransactionalBatch plus ExecuteAsync gives an all-or-nothing write; the non-failing operations report 424.",
+      "learn": {
+        "title": "Transactional batch operations",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/transactional-batch"
+      },
+      "hint": {
+        "text": "<p>A transactional batch groups point operations for one logical partition, and the SDK runs them as an ACID transaction with snapshot isolation. When the transaction is rolled back, the response tells you which operation caused it; the others report a status that means they failed only because of that dependency.</p>",
+        "links": [
+          {
+            "title": "Transactional batch: how to create",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/transactional-batch#how-to-create-a-transactional-batch-operation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>Each article item in a container has a <code>views</code> counter. Every page view must add 1 to the counter. The solution must minimize network traffic and avoid read-modify-write code.</p><p>What should you use?</p>",
+      "options": [
+        "<code>ReplaceItemAsync</code> after reading the item",
+        "<code>PatchItemAsync</code> with <code>PatchOperation.Increment(\"/views\", 1)</code>",
+        "<code>UpsertItemAsync</code> with a new item that has <code>views</code> set to 1",
+        "A stored procedure called from each page view"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Requires reading and sending the whole item, plus concurrency handling.",
+        "Correct: partial document update increments the field on the server without sending the whole item.",
+        "Upsert replaces the whole item and resets the counter.",
+        "Works, but needs JavaScript server-side code and is heavier than a patch operation."
+      ],
+      "explanation": "<p>Partial document update (the Patch API) sends only the operations to apply. The Increment operation adds a value to a field on the server and creates the field if it's missing, so you avoid reading the item, replacing the whole document and writing concurrency checks.</p>",
+      "reason": "A Patch Increment operation updates the counter on the server without a read-modify-write cycle.",
+      "learn": {
+        "title": "Partial document update",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/partial-document-update"
+      },
+      "hint": {
+        "text": "<p>The service can apply small JSON-Patch-style operations (add, set, replace, remove, increment, move) to a stored item, so the client sends only what changes instead of the full document.</p>",
+        "links": [
+          {
+            "title": "Partial document update: supported operations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/partial-document-update#supported-operations"
+          },
+          {
+            "title": "Get started with partial document update",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/partial-document-update-getting-started"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>A container stores session tokens that are only read by point reads. No queries run against it. Items must be deleted automatically one hour after they are last modified. You need to minimize the RU cost of writes.</p><p>Which indexing policy and TTL configuration should you use?</p>",
+      "options": [
+        "Indexing mode <code>none</code> and <code>DefaultTimeToLive</code> = 3600",
+        "The default indexing policy and <code>DefaultTimeToLive</code> = 3600",
+        "Indexing mode <code>consistent</code>, <code>/*</code> included, and a <code>ttl</code> of 3600 on each item with <code>DefaultTimeToLive</code> not set",
+        "Indexing mode <code>consistent</code>, no included paths, <code>/*</code> as the only excluded path, and <code>DefaultTimeToLive</code> = 3600"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "TTL needs indexing; you can't enable TTL on a container whose indexing mode is none.",
+        "Works, but indexes every property, which raises the RU cost of every write.",
+        "Item ttl is ignored when the container's DefaultTimeToLive isn't set, and indexing all paths raises write cost.",
+        "Correct: consistent mode with every path excluded keeps writes cheap and still supports TTL."
+      ],
+      "explanation": "<p>Time to live requires indexing, so the indexing mode can't be <code>none</code>. For a key-value workload that needs TTL, use consistent mode with no included paths and <code>/*</code> as the only excluded path; <code>id</code> and <code>_ts</code> are still indexed. Item-level <code>ttl</code> only works when the container's <code>DefaultTimeToLive</code> is set.</p>",
+      "reason": "TTL requires consistent indexing, so exclude all paths instead of turning indexing off.",
+      "learn": {
+        "title": "Indexing policies and TTL",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#indexing-policies-and-ttl"
+      },
+      "hint": {
+        "text": "<p>Write cost grows with the number of indexed paths. Turning indexing off entirely is attractive for key-value stores, but one container feature depends on the index to find expired items. The indexing policy article describes the configuration to use when you need that feature but no indexed properties.</p>",
+        "links": [
+          {
+            "title": "Indexing policies and TTL",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#indexing-policies-and-ttl"
+          },
+          {
+            "title": "Time to live: configurations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-configurations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "section": "main",
+      "domain": "develop",
+      "type": "match",
+      "difficulty": "medium",
+      "stem": "<p>You are designing several consumers of the change feed of an Azure Cosmos DB for NoSQL container. Match each requirement to the change feed option you should use.</p><p>Each option may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Change feed processor",
+        "Change feed pull model",
+        "All versions and deletes mode",
+        "Latest version mode",
+        "Analytical store"
+      ],
+      "targets": [
+        {
+          "text": "A Python worker reads changes at its own pace and saves its own continuation token.",
+          "correct": 1
+        },
+        {
+          "text": "An audit service must receive deletes, including deletes caused by TTL expirations.",
+          "correct": 2
+        },
+        {
+          "text": "Several .NET worker instances must share the work automatically and rebalance leases when instances are added.",
+          "correct": 0
+        },
+        {
+          "text": "A one-time migration must reprocess every item from the beginning of the container's lifetime.",
+          "correct": 3
+        }
+      ],
+      "explanation": "<p>The change feed processor is available only in the .NET and Java SDKs and distributes leases across instances automatically, so Python uses the pull model with continuation tokens. All versions and deletes mode captures deletes (with TTL metadata) but can't start from the beginning. Latest version mode can be read from the beginning of the container, which suits a full reprocess. Analytical store isn't a change feed option.</p>",
+      "reason": "Python uses the pull model; deletes need all versions and deletes; .NET scale-out uses the processor; full replay uses latest version mode.",
+      "learn": {
+        "title": "Change feed modes",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes"
+      },
+      "hint": {
+        "text": "<p>Separate two decisions. The <i>consumption model</i> decides who tracks progress (leases in a container vs continuation tokens you store) and which SDK languages support it. The <i>mode</i> decides what the feed contains (creates and updates only vs every change including deletes) and where you can start reading.</p>",
+        "links": [
+          {
+            "title": "Change feed processor: supported SDKs",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#supported-sdks"
+          },
+          {
+            "title": "Change feed pull model: compare to the processor",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-pull-model#compare-to-the-change-feed-processor"
+          },
+          {
+            "title": "Change feed modes: features of each mode",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes#features-of-each-mode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "section": "main",
+      "domain": "develop",
+      "type": "sequence",
+      "difficulty": "medium",
+      "stem": "<p>You are deploying a .NET change feed processor to three Azure Container Apps replicas that must share the processing of a monitored container.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+      "actions": [
+        "Create a lease container in the account.",
+        "In each replica, call <code>GetChangeFeedProcessorBuilder</code> on the monitored container with the same processor name and a delegate.",
+        "Configure <code>WithLeaseContainer</code> with the shared lease container and <code>WithInstanceName</code> with a value that is unique per replica.",
+        "Call <code>Build</code> and then <code>StartAsync</code>.",
+        "Create a separate lease container for each replica.",
+        "Give every replica the same instance name so that they join the same deployment unit."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "<p>The processor stores its state in a lease container, so create it first. Each replica builds a processor from the monitored container with the <b>same</b> processor name and lease container but a <b>different</b> instance name; the processor then distributes leases across instances. Build the processor and start it. Separate lease containers or identical instance names break the shared deployment unit.</p>",
+      "reason": "Create the lease container, build each processor with the same name and lease container but unique instance names, then start it.",
+      "learn": {
+        "title": "Change feed processor",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor"
+      },
+      "hint": {
+        "text": "<p>A deployment unit is defined by three things: the processor name, the lease container configuration and the instance name. Two of these must be identical across the compute instances, and one must be different, for the processor to spread leases across them.</p>",
+        "links": [
+          {
+            "title": "Change feed processor: dynamic scaling",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#dynamic-scaling"
+          },
+          {
+            "title": "Change feed processor: implement",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#implement-the-change-feed-processor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>You run the change feed processor shown in the exhibit on four instances. Each instance sets a unique instance name. The monitored container currently has two physical partitions. Monitoring shows that only two instances process changes; the other two stay idle.</p><p>What explains the behavior?</p>",
+      "exhibits": [
+        {
+          "title": "Program.cs",
+          "type": "code",
+          "content": "ChangeFeedProcessor processor = monitored\n    .GetChangeFeedProcessorBuilder<Order>(\"orderProjection\", HandleChangesAsync)\n    .WithInstanceName(Environment.MachineName)\n    .WithLeaseContainer(leases)\n    .Build();\n\nawait processor.StartAsync();"
+        }
+      ],
+      "options": [
+        "A lease is owned by only one instance at a time, and there are only two leases, so two instances have nothing to own.",
+        "The instances must use different processor names to share the work.",
+        "The lease container is throttled, so two instances can't renew their leases.",
+        "The delegate throws an unhandled exception on two instances, so they stop processing permanently."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: leases map to partition key ranges, and the number of useful instances can't exceed the number of leases.",
+        "Different processor names would create separate deployment units that each process every change.",
+        "Throttling delays processing on all instances; it doesn't explain a stable two-and-two split.",
+        "After an unhandled exception the processor creates a new thread and retries the batch; it doesn't stop permanently."
+      ],
+      "explanation": "<p>The processor assigns leases (one per partition key range) across instances, and a lease is owned by one instance at a time, so instances beyond the number of leases stay idle. As the container grows and splits, new leases appear and are distributed to the idle instances. Different processor names would duplicate processing, and unhandled delegate exceptions cause retries rather than permanent stops.</p>",
+      "reason": "Instances can't outnumber leases; with two leases, only two instances do work.",
+      "learn": {
+        "title": "Change feed processor: dynamic scaling",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#dynamic-scaling"
+      },
+      "hint": {
+        "text": "<p>The processor parallelizes by handing out units of work stored in the lease container, roughly one per range of partition key values. Consider how many of those units exist for a small container and how many instances can hold each unit at once.</p>",
+        "links": [
+          {
+            "title": "Change feed processor: components",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#components-of-the-change-feed-processor"
+          },
+          {
+            "title": "Change feed processor: dynamic scaling",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor#dynamic-scaling"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>Your developers use GitHub Copilot CLI and other AI coding assistants. You need the assistants to apply Azure Cosmos DB recommended practices (partition key selection, query optimization, SDK usage) when they review the team's code and data models.</p><p>What should you install?</p>",
+      "options": [
+        "The Azure Cosmos DB emulator",
+        "Fleet analytics for the account",
+        "The Azure Cosmos DB Agent Kit by running <code>npx skills add AzureCosmosDB/cosmosdb-agent-kit</code>",
+        "The Azure Cosmos DB Spark connector"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "The emulator is a local database for development and testing; it doesn't teach an assistant best practices.",
+        "Fleet analytics exports usage data for many accounts; it doesn't guide coding assistants.",
+        "Correct: the Agent Kit is a set of Agent Skills that gives coding assistants Cosmos DB guidance.",
+        "The Spark connector reads and writes data from Spark; it doesn't provide coding guidance."
+      ],
+      "explanation": "<p>The Azure Cosmos DB Agent Kit is a collection of Agent Skills that gives compatible AI coding assistants guidance for data modeling, partition keys, queries, indexing and SDK usage. You install it with the skills CLI (<code>npx skills add AzureCosmosDB/cosmosdb-agent-kit</code>) or a host-specific plugin method, such as the Copilot CLI plugin marketplace.</p>",
+      "reason": "The Agent Kit packages Cosmos DB best practices as Agent Skills for AI coding assistants.",
+      "learn": {
+        "title": "Azure Cosmos DB Agent Kit overview",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/overview"
+      },
+      "hint": {
+        "text": "<p>Microsoft publishes a collection of task-specific skills in the open Agent Skills format that coding assistants load on demand. It focuses on the decisions that most affect performance, scale and cost.</p>",
+        "links": [
+          {
+            "title": "Agent Kit overview: what the kit helps with",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/overview#what-the-kit-helps-with"
+          },
+          {
+            "title": "Set up the Agent Kit",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "section": "main",
+      "domain": "develop",
+      "type": "yesno",
+      "difficulty": "medium",
+      "stem": "<p>Your team installed the Azure Cosmos DB Agent Kit for its AI coding assistant. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "Installing the Agent Kit lets the assistant query the production Azure Cosmos DB account.",
+          "correct": false
+        },
+        {
+          "text": "The Microsoft Learn MCP server lets the assistant retrieve current documentation, but it doesn't give access to your Azure Cosmos DB data.",
+          "correct": true
+        },
+        {
+          "text": "Before you claim an improvement, you should compare the RU charge and latency of the original and revised queries on the same representative data.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Agent skills provide guidance only; installing them doesn't authenticate the assistant to Azure or grant database access. The Microsoft Learn MCP server is a separate capability for searching documentation. Microsoft recommends treating recommendations as suggestions and measuring RU charge and latency on representative data before claiming improvements.</p>",
+      "reason": "Skills give guidance, not access; Learn MCP gives docs, not data; validate recommendations by measuring.",
+      "learn": {
+        "title": "Use the Azure Cosmos DB Agent Kit",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/usage"
+      },
+      "hint": {
+        "text": "<p>Keep three things apart: guidance that an assistant loads (skills), a documentation retrieval tool, and actual database connectivity, which always needs separately configured tools and permissions. The usage guide also explains how to validate a query recommendation.</p>",
+        "links": [
+          {
+            "title": "Agent Kit: skills and MCP servers",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/overview#agent-skills-and-mcp-servers"
+          },
+          {
+            "title": "Agent Kit usage: optimize a query",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-kit/usage#optimize-a-query"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "section": "main",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>You have a container partitioned by <code>/tenantId</code>. Several large tenants are approaching the 20 GB logical partition limit. You decide to use a hierarchical partition key of <code>/tenantId</code>, <code>/userId</code>, <code>/id</code>.</p><p>You need to implement the change with minimal custom code. What should you do?</p>",
+      "options": [
+        "Create a new container with the hierarchical partition key, copy the data by using a container copy job, and then point the application to the new container.",
+        "Update the container's <code>partitionKey.paths</code> property by using an ARM template.",
+        "Enable partition merge on the account.",
+        "Add <code>/userId</code> and <code>/id</code> as composite indexes on the existing container."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: hierarchical keys apply only to new containers; copy jobs (or the change feed for live migration) move the data.",
+        "Partition key paths are fixed at creation and can't be changed on an existing container.",
+        "Partition merge reduces physical partitions; it doesn't change the logical partition key or the 20 GB limit.",
+        "Indexes don't change how data is partitioned."
+      ],
+      "explanation": "<p>Hierarchical partition keys must be set when a container is created and can't be changed later. To migrate, create a new container with the hierarchical key, copy the data with container copy jobs (offline) or the change feed (live, minimal downtime), update the application and validate that queries use the key prefixes.</p>",
+      "reason": "Partition keys are immutable, so create a new hierarchical-key container and copy the data into it.",
+      "learn": {
+        "title": "Migrate existing containers to hierarchical partition keys",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#migrate-existing-containers-to-hierarchical-partition-keys"
+      },
+      "hint": {
+        "text": "<p>Ask first whether a container's partition key definition can be edited after creation. If it can't, the solution is a data movement problem, and the documentation names an offline built-in option and a live option.</p>",
+        "links": [
+          {
+            "title": "Hierarchical partition keys: migrate",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#migrate-existing-containers-to-hierarchical-partition-keys"
+          },
+          {
+            "title": "Hierarchical partition keys: limitations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#limitations-and-known-issues"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "section": "main",
+      "domain": "develop",
+      "type": "multi",
+      "difficulty": "medium",
+      "stem": "<p>An ASP.NET Core API runs in West Europe. It uses an Azure Cosmos DB for NoSQL account that has regions in West Europe and North Europe. Profiling shows high latency on the first requests after each call and many new TCP connections.</p><p>You need to reduce latency and route reads to the nearest region. Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Register a single <code>CosmosClient</code> instance as a singleton and reuse it for the lifetime of the app.",
+        "Set <code>ApplicationRegion</code> (or <code>ApplicationPreferredRegions</code>) in <code>CosmosClientOptions</code> to West Europe.",
+        "Create a new <code>CosmosClient</code> for each HTTP request and dispose it at the end of the request.",
+        "Switch the client to Gateway connection mode for better performance.",
+        "Call <code>CreateDatabaseIfNotExistsAsync</code> at the start of every request."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: a singleton client keeps connections and metadata caches warm.",
+        "Correct: the SDK sends reads to the first available region in the preferred list.",
+        "Creating clients per request repeats connection setup and metadata calls, which is the cause of the latency.",
+        "Direct mode, not Gateway mode, is recommended for best performance.",
+        "Metadata calls on every request consume system-reserved RUs and add latency; do this once at startup."
+      ],
+      "explanation": "<p>The .NET SDK best practices recommend a single <code>CosmosClient</code> for the app's lifetime and setting <code>ApplicationRegion</code> or <code>ApplicationPreferredRegions</code> so reads go to the closest region. Per-request clients and repeated metadata calls add latency; Direct mode gives the best performance.</p>",
+      "reason": "Reuse one CosmosClient and set the application's preferred region.",
+      "learn": {
+        "title": "Best practices for the .NET SDK",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/best-practice-dotnet"
+      },
+      "hint": {
+        "text": "<p>The SDK keeps connections, routing tables and account metadata inside the client object, so its lifetime matters. Separately, the client needs to be told where the application runs to choose a read region.</p>",
+        "links": [
+          {
+            "title": ".NET SDK best practices checklist",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/best-practice-dotnet#checklist"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>Your security team requires that every application authenticates to an existing Azure Cosmos DB for NoSQL account by using Microsoft Entra ID. Requests signed with the primary or secondary key must be rejected.</p><p>What should you do?</p>",
+      "options": [
+        "Regenerate both account keys.",
+        "Assign the Cosmos DB Built-in Data Reader role to every application.",
+        "Configure a private endpoint for the account.",
+        "Set the account property <code>disableLocalAuth</code> to <code>true</code>."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "New keys are still valid keys; key-based access keeps working.",
+        "Role assignments add Entra access but don't block key-based requests.",
+        "A private endpoint restricts the network path, not the authentication method.",
+        "Correct: disabling local (key-based) authentication forces Microsoft Entra ID authentication."
+      ],
+      "explanation": "<p>Setting <code>properties.disableLocalAuth</code> to <code>true</code> (by using the Azure CLI, PowerShell, Bicep or the portal) disables key-based authorization, so applications must use Microsoft Entra ID with data plane role assignments. Rotating keys, assigning roles or adding private endpoints don't stop key-based requests.</p>",
+      "reason": "disableLocalAuth=true turns off key-based authentication so only Entra ID works.",
+      "learn": {
+        "title": "Connect using role-based access control and Microsoft Entra ID",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control#disable-key-based-authentication"
+      },
+      "hint": {
+        "text": "<p>Access to the data plane can be authorized with shared keys or with Entra ID tokens plus role assignments. Adding a better method doesn't remove the older one; there's an account-level property that switches the key-based method off.</p>",
+        "links": [
+          {
+            "title": "Disable key-based authentication",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control#disable-key-based-authentication"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>A reporting service uses a managed identity. It must read items by point reads and run NoSQL queries against one container. It must not create, replace or delete items. The solution must follow the principle of least privilege.</p><p>Which role should you assign to the managed identity, scoped to the container?</p>",
+      "options": [
+        "Cosmos DB Built-in Data Contributor (data plane)",
+        "Cosmos DB Account Reader Role (Azure RBAC)",
+        "Cosmos DB Built-in Data Reader (data plane)",
+        "DocumentDB Account Contributor (Azure RBAC)"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Includes all item and container data actions, including writes and deletes.",
+        "A control plane role that reads account metadata; it doesn't grant data plane reads or queries.",
+        "Correct: includes readMetadata, items/read, executeQuery and readChangeFeed only.",
+        "A control plane management role that doesn't grant data plane access and is far broader than needed."
+      ],
+      "explanation": "<p>Azure Cosmos DB for NoSQL has its own data plane RBAC. The built-in Data Reader role (ID ending 0001) includes <code>readMetadata</code>, <code>items/read</code>, <code>executeQuery</code> and <code>readChangeFeed</code>, which is all a read-only service needs. Data Contributor adds write and delete actions. Azure RBAC (control plane) roles don't grant data access.</p>",
+      "reason": "Built-in Data Reader grants point reads and queries without any write actions.",
+      "learn": {
+        "title": "Data plane security reference",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security#built-in-roles"
+      },
+      "hint": {
+        "text": "<p>Azure Cosmos DB keeps two permission systems: Azure RBAC for managing the resource (control plane) and a native role system for reading and writing data (data plane). Look for the data plane role whose actions include reading items and running queries but nothing that changes data.</p>",
+        "links": [
+          {
+            "title": "Data plane security: built-in roles",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security#built-in-roles"
+          },
+          {
+            "title": "Data plane security: built-in actions",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security#built-in-actions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "section": "main",
+      "domain": "secure",
+      "type": "multi",
+      "difficulty": "hard",
+      "stem": "<p>A support portal reads customer items from Azure Cosmos DB for NoSQL by using Microsoft Entra ID. Support agents must see customer email addresses as <code>aXXXX@XXXXXXXXX.com</code>. Supervisors must see the full address. The stored data must not change.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Enable Dynamic Data Masking on the account and add a masking policy on the container that uses the <code>Email</code> strategy for <code>/email</code>.",
+        "Assign supervisors a role definition that includes the <code>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/unmask</code> data action.",
+        "Give supervisors the primary account key so that masking is bypassed.",
+        "Add the <code>items/unmask</code> action to the <code>notDataActions</code> of the agents' role definition.",
+        "Store a second, pre-masked copy of each email address in every item."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: DDM masks data at query time for non-privileged users; the Email strategy keeps the first letter and domain ending.",
+        "Correct: only identities with the unmask permission see original values.",
+        "DDM requires Microsoft Entra ID; account keys aren't supported.",
+        "Native data plane RBAC doesn't support notDataActions; actions that aren't granted are excluded automatically.",
+        "This changes the stored data and duplicates sensitive values."
+      ],
+      "explanation": "<p>Dynamic Data Masking is a server-side, policy-based feature: you enable it in the account's Features and define a masking policy per container. The Email strategy shows only the first letter and the domain ending. Users without the <code>items/unmask</code> data action see masked values; grant it to supervisors (for example with a custom role). DDM requires Entra ID, and data plane RBAC doesn't support <code>notDataActions</code>.</p>",
+      "reason": "Enable DDM with an Email masking policy and grant unmask only to supervisors.",
+      "learn": {
+        "title": "Dynamic Data Masking in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/dynamic-data-masking"
+      },
+      "hint": {
+        "text": "<p>Masking is applied by the service at read time, based on whether the caller's role contains a specific data action. Check which masking strategy produces the example format, which authentication method the feature requires, and how the native RBAC system treats actions you don't grant.</p>",
+        "links": [
+          {
+            "title": "Dynamic Data Masking: supported strategies",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/dynamic-data-masking#supported-masking-strategies"
+          },
+          {
+            "title": "Dynamic Data Masking: set up",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/dynamic-data-masking#how-to-set-up-dynamic-data-masking-on-azure-cosmos-db"
+          },
+          {
+            "title": "Data plane security: built-in actions",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security#built-in-actions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>An Azure Cosmos DB account allows access from selected networks. The IP firewall contains the public IP address of the NAT gateway used by subnet <b>app-snet</b> in VNet1. A network engineer enables the <code>Microsoft.AzureCosmosDB</code> service endpoint on app-snet. Immediately after, requests from the app's VMs fail with HTTP 403 (Forbidden).</p><p>You need to restore access without opening the account to other networks. What should you do?</p>",
+      "options": [
+        "Add the public IP address of each VM to the IP firewall.",
+        "Select <b>Accept connections from within global Azure datacenters</b>.",
+        "Add VNet1/app-snet as a virtual network rule on the Azure Cosmos DB account.",
+        "Regenerate the account keys and update the app configuration."
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "With the service endpoint enabled, traffic arrives with the subnet identity, not a public IP, so IP rules don't match.",
+        "This opens access to any Azure-hosted client, which is broader than required.",
+        "Correct: the subnet must be added as a virtual network ACL rule once its traffic uses the service endpoint.",
+        "403 here is a network ACL rejection, not an authentication problem."
+      ],
+      "explanation": "<p>When a service endpoint is enabled on a subnet, traffic from that subnet reaches Azure Cosmos DB with the identity of the VNet and subnet instead of a public IP. IP firewall rules no longer match, so the requests are rejected with 403. Add the subnet as a virtual network rule on the account (the documented IP-to-VNet migration path).</p>",
+      "reason": "After enabling a service endpoint, the subnet must be allowed by a VNet rule because IP rules stop matching.",
+      "learn": {
+        "title": "Configure access to Azure Cosmos DB from virtual networks",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint"
+      },
+      "hint": {
+        "text": "<p>A service endpoint changes how the database sees the caller: the source switches from a public IP address to a virtual network and subnet identity. Think about which kind of access rule can still match after that change.</p>",
+        "links": [
+          {
+            "title": "Migrating from an IP firewall rule to a VNet ACL",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint#migrating-from-an-ip-firewall-rule-to-a-virtual-network-acl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>You are creating an Azure Cosmos DB for NoSQL account. Developers must be able to restore a container that was accidentally deleted to any point in time within the last week, by themselves, without opening a support request. The solution must minimize backup cost.</p><p>Which backup policy should you configure?</p>",
+      "options": [
+        "Periodic backup with a 4-hour interval and 7-day retention",
+        "Continuous backup, 30-day tier",
+        "Periodic backup with geo-redundant backup storage",
+        "Continuous backup, 7-day tier"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "Periodic restores require a support request and only restore to backup snapshots.",
+        "Meets the requirement but retains (and costs) more than needed.",
+        "Still periodic: restore needs support and isn't point-in-time.",
+        "Correct: continuous mode gives self-service point-in-time restore; the 7-day tier covers one week at the lowest cost."
+      ],
+      "explanation": "<p>Continuous backup lets you restore to any point in time within the retention tier (7, 30 or 35 days) by using the portal, CLI or PowerShell. Periodic backup is the default for existing accounts and restores through a support request. The 7-day tier meets a one-week requirement at the lowest cost.</p>",
+      "reason": "Continuous 7-day backup provides self-service point-in-time restore for a week at the lowest cost.",
+      "learn": {
+        "title": "Online backup and on-demand data restore",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/online-backup-and-restore#backup-modes"
+      },
+      "hint": {
+        "text": "<p>Azure Cosmos DB has two backup modes. One restores through a support request from snapshots taken at intervals; the other records changes continuously and offers self-service restore to any timestamp within a chosen retention tier. Pick the smallest tier that covers the window.</p>",
+        "links": [
+          {
+            "title": "Backup modes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/online-backup-and-restore#backup-modes"
+          },
+          {
+            "title": "Continuous backup with point-in-time restore",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/continuous-backup-restore-introduction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "section": "main",
+      "domain": "secure",
+      "type": "yesno",
+      "difficulty": "medium",
+      "stem": "<p>You manage backup and restore for several Azure Cosmos DB accounts. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "After an account is migrated from periodic to continuous backup mode, you can switch it back to periodic mode.",
+          "correct": false
+        },
+        {
+          "text": "With periodic backup mode, you restore data by creating a request with the support team.",
+          "correct": true
+        },
+        {
+          "text": "You can restore an account in subscription S1 into a new account in a different subscription, S2.",
+          "correct": false
+        }
+      ],
+      "explanation": "<p>Accounts configured in continuous mode can't switch back to periodic mode. In periodic mode, restores are performed by Azure support. Restores are only possible between accounts in the same subscription.</p>",
+      "reason": "Continuous can't revert to periodic; periodic restores go through support; restores stay within one subscription.",
+      "learn": {
+        "title": "Online backup and on-demand data restore: FAQ",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/online-backup-and-restore#frequently-asked-questions"
+      },
+      "hint": {
+        "text": "<p>The backup overview article covers the two modes, which migration direction is allowed between them, how each mode is restored and the subscription boundary for restores.</p>",
+        "links": [
+          {
+            "title": "Backup modes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/online-backup-and-restore#backup-modes"
+          },
+          {
+            "title": "Backup FAQ",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/online-backup-and-restore#frequently-asked-questions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>You are creating a container in an account that has multiple write regions. Items include a numeric property <code>version</code> that the application increments on every update. When the same item is updated concurrently in two regions, the update with the highest <code>version</code> must win automatically, without application code reading a conflicts feed.</p><p>What should you configure?</p>",
+      "options": [
+        "Last writer wins with the default resolution path <code>/_ts</code>",
+        "Last writer wins with the conflict resolution path set to <code>/version</code> when you create the container",
+        "A custom conflict resolution policy without a merge stored procedure",
+        "Strong consistency on the account"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "_ts reflects the server timestamp, not the application's version number.",
+        "Correct: LWW on a custom numeric path picks the highest value; it must be set at container creation.",
+        "Without a merge procedure, conflicts are written to the conflicts feed for manual resolution.",
+        "Accounts with multiple write regions can't use Strong consistency."
+      ],
+      "explanation": "<p>With multiple write regions, Last Writer Wins (the default) resolves insert and replace conflicts by the highest value of the conflict resolution path. In the API for NoSQL, the path can be a custom numeric property such as <code>/version</code>. The conflict resolution policy can only be set when the container is created. A custom policy without a registered merge procedure sends conflicts to the conflicts feed.</p>",
+      "reason": "LWW on /version, set at container creation, automatically keeps the highest version.",
+      "learn": {
+        "title": "Conflict types and resolution policies",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/conflict-resolution-policies"
+      },
+      "hint": {
+        "text": "<p>The default policy compares a numeric property and keeps the highest value. You can point it at a different numeric property in the API for NoSQL. Check when the policy can be set, and what happens with the custom policy if no merge logic is registered.</p>",
+        "links": [
+          {
+            "title": "Conflict resolution policies",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/conflict-resolution-policies#conflict-resolution-policies"
+          },
+          {
+            "title": "Manage conflict resolution policies",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-manage-conflicts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>You have a single-write-region Azure Cosmos DB for NoSQL account in West Europe with a read region in North Europe. It uses provisioned autoscale throughput and <b>Bounded staleness</b> consistency. All clients use .NET SDK 3.62.</p><p>You need writes to recover automatically, at the partition level, in under three minutes if the West Europe write region has a partial outage. You must not introduce write conflicts.</p><p>What should you do first?</p>",
+      "options": [
+        "Enable multi-region writes on the account.",
+        "Migrate the account to serverless capacity, and then enable per-partition automatic failover.",
+        "Change the default consistency level to Session, and then enable per-partition automatic failover.",
+        "Enable service-managed failover and keep Bounded staleness."
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Multi-region writes add write availability but introduce conflict resolution.",
+        "PPAF requires provisioned throughput; serverless accounts aren't supported.",
+        "Correct: PPAF supports Strong, Session, Consistent prefix and Eventual, but not Bounded staleness.",
+        "Account-level failover moves every partition and typically takes 15–30 minutes or more."
+      ],
+      "explanation": "<p>Per-partition automatic failover (PPAF) gives single-write-region NoSQL accounts partition-level failover with an RTO under three minutes at P99, without the conflict resolution complexity of multi-region writes. Its prerequisites include at least one read region, provisioned throughput, a supported SDK and a consistency level of Strong, Session, Consistent prefix or Eventual; Bounded staleness isn't supported yet.</p>",
+      "reason": "PPAF meets the RTO without conflicts, but Bounded staleness must be changed to a supported level first.",
+      "learn": {
+        "title": "Per-partition automatic failover",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/per-partition-automatic-failover"
+      },
+      "hint": {
+        "text": "<p>There's a resilience feature that fails over only the affected partitions of a single-write-region account, with automatic failback. Read its prerequisites carefully, especially the list of supported consistency levels and capacity modes, and compare its recovery time with account-level failover.</p>",
+        "links": [
+          {
+            "title": "Configure PPAF: prerequisites",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-per-partition-automatic-failover#prerequisites"
+          },
+          {
+            "title": "Per-partition automatic failover",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/per-partition-automatic-failover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "section": "main",
+      "domain": "secure",
+      "type": "dropdown",
+      "difficulty": "hard",
+      "stem": "<p>The following query runs thousands of times per minute and has a high RU charge:</p><pre class=\"code\">SELECT * FROM c\nWHERE c.status = @status AND c.total &gt; @minTotal\nORDER BY c.status ASC, c.total DESC</pre><p>You need to add an index that supports both the filter and the ORDER BY. How should you complete the indexing policy? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">\"compositeIndexes\": [\n  [\n    { \"path\": \"{{0}}\", \"order\": \"ascending\" },\n    { \"path\": \"{{1}}\", \"order\": \"{{2}}\" }\n  ]\n]</pre>",
+      "dropdowns": [
+        {
+          "label": "First path",
+          "options": [
+            "/status",
+            "/total",
+            "/status/?",
+            "/*"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Second path",
+          "options": [
+            "/status",
+            "/total",
+            "/total/?",
+            "/_ts"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Second order",
+          "options": [
+            "ascending",
+            "descending"
+          ],
+          "correct": 1
+        }
+      ],
+      "explanation": "<p>Composite index paths can't use wildcards and already have an implicit <code>/?</code>. The equality filter property (<code>/status</code>) comes first and the range filter property (<code>/total</code>) last. For ORDER BY, the sequence and the direction of the paths must match the clause (or be exactly opposite on all paths), so <code>/total</code> must be descending.</p>",
+      "reason": "Equality path first, range path last, with directions matching ORDER BY status ASC, total DESC.",
+      "learn": {
+        "title": "Indexing policies: composite indexes",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#composite-indexes"
+      },
+      "hint": {
+        "text": "<p>Composite indexes have strict rules: paths end implicitly in a scalar (so no <code>/?</code> or <code>/*</code>), equality-filtered properties come before the one range-filtered property, and for ORDER BY queries the order of paths and each path's direction must line up with the ORDER BY clause.</p>",
+        "links": [
+          {
+            "title": "Composite indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#composite-indexes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>You enable index metrics for an expensive query and receive the output in the exhibit.</p><p>You need to reduce the RU charge of the query. What should you do?</p>",
+      "exhibits": [
+        {
+          "title": "Index metrics",
+          "type": "text",
+          "content": "Query: SELECT TOP 10 * FROM c WHERE c.job = \"Developer\" AND c._ts > 1789840249\n\nIndex Utilization Information\n  Utilized Single Indexes\n    Index Spec: /job/?   Index Impact Score: High\n    Index Spec: /_ts/?   Index Impact Score: High\n  Potential Single Indexes\n  Utilized Composite Indexes\n  Potential Composite Indexes\n    Index Spec: /job ASC, /_ts ASC   Index Impact Score: High"
+        }
+      ],
+      "options": [
+        "Add a composite index on (<code>/job</code> ASC, <code>/_ts</code> ASC).",
+        "Add <code>/job/?</code> to the included paths.",
+        "Set the indexing mode to <code>none</code>.",
+        "Add a spatial index on <code>/job</code>."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the metrics recommend a high-impact composite index for the equality + range filter.",
+        "/job/? is already used, as shown under Utilized Single Indexes.",
+        "Turning indexing off forces full scans and makes the query far more expensive.",
+        "Spatial indexes are for geospatial types and functions."
+      ],
+      "explanation": "<p>Index metrics list the indexes a query used and potential indexes that would help. Here both single indexes are already used, and the potential composite index (<code>/job ASC, /_ts ASC</code>) has a high impact score. A composite index with the equality property first and the range property last lowers the RU charge for this filter shape.</p>",
+      "reason": "The index metrics recommend a high-impact composite index on job and _ts.",
+      "learn": {
+        "title": "Indexing metrics in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-metrics"
+      },
+      "hint": {
+        "text": "<p>Index metrics show two lists for single and composite indexes: those the query engine actually used and those it would have liked to use. Focus on a recommendation with a high impact score that isn't in place yet.</p>",
+        "links": [
+          {
+            "title": "Indexing metrics",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-metrics"
+          },
+          {
+            "title": "Composite indexes: queries with filters on multiple properties",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#composite-indexes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "section": "main",
+      "domain": "secure",
+      "type": "match",
+      "difficulty": "medium",
+      "stem": "<p>You are tuning the indexing policy of a container. Match each requirement to the type of index you should add.</p><p>Each index type may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Composite index",
+        "Tuple index",
+        "Spatial index",
+        "Full-text index",
+        "Vector index"
+      ],
+      "targets": [
+        {
+          "text": "Support <code>ORDER BY c.lastName ASC, c.firstName ASC</code>.",
+          "correct": 0
+        },
+        {
+          "text": "Efficiently filter on <code>name</code> and <code>category</code> within the same element of the <code>events</code> array.",
+          "correct": 1
+        },
+        {
+          "text": "Use <code>ST_DISTANCE</code> to find stores within 5 km.",
+          "correct": 2
+        },
+        {
+          "text": "Rank product descriptions by BM25 relevance by using <code>FullTextScore</code>.",
+          "correct": 3
+        }
+      ],
+      "explanation": "<p>ORDER BY on two or more properties requires a composite index. Tuple indexes (<code>/events/[]/{name, category}/?</code>) optimize filters on several fields of the same array element. Spatial functions need a spatial index, which isn't created by default. BM25 scoring with FullTextScore uses a full-text index (with a matching full-text policy). A vector index serves VectorDistance, which isn't required here.</p>",
+      "reason": "Composite for multi-property ORDER BY, tuple for array-element filters, spatial for ST_ functions, full-text for BM25.",
+      "learn": {
+        "title": "Indexing policies in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy"
+      },
+      "hint": {
+        "text": "<p>The indexing policy article has a section for each index type. Match each query shape to the section that describes it: sorting on more than one property, filtering on several fields of one array element, geospatial functions and relevance scoring of text.</p>",
+        "links": [
+          {
+            "title": "Composite indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#composite-indexes"
+          },
+          {
+            "title": "Tuple indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#tuple-indexes"
+          },
+          {
+            "title": "Full-text indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#full-text-indexes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "section": "main",
+      "domain": "secure",
+      "type": "sequence",
+      "difficulty": "medium",
+      "stem": "<p>A production query uses a single-property range index on <code>/customerId</code>. You want it to use a new composite index on (<code>/customerId</code>, <code>/orderDate</code>) instead, and then stop indexing paths that no other query uses. Active workloads must not be disrupted.</p><p>Which four actions should you perform in sequence?</p>",
+      "actions": [
+        "Add the composite index to the indexing policy.",
+        "Monitor the index transformation progress until it reaches 100%.",
+        "Run the query with index metrics enabled to confirm that it uses the composite index.",
+        "Remove the unused paths from the indexing policy in a single policy update.",
+        "Remove the old index first so that the transformation finishes faster.",
+        "Set the indexing mode to <code>none</code> during the transformation."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "<p>Adding an index requires an online index transformation, and queries only use the new index when it completes, whereas removing an index takes effect immediately. So add the new index first, wait for the transformation to finish, confirm with index metrics, and then remove the unused paths, grouping removals into one update so results stay consistent.</p>",
+      "reason": "Add the new index, wait for the transformation, verify, then remove old paths in one update.",
+      "learn": {
+        "title": "Modifying the indexing policy",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#modifying-the-indexing-policy"
+      },
+      "hint": {
+        "text": "<p>Index changes aren't symmetric: adding an index is asynchronous and consumes RUs at low priority, while dropping one stops the query engine from using it at once. The guidance for replacing one index with another follows from that difference.</p>",
+        "links": [
+          {
+            "title": "Modifying the indexing policy",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#modifying-the-indexing-policy"
+          },
+          {
+            "title": "Indexing metrics",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-metrics"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "section": "main",
+      "domain": "secure",
+      "type": "dropdown",
+      "difficulty": "medium",
+      "stem": "<p>Diagnostic settings send Azure Cosmos DB logs to a Log Analytics workspace in <b>resource-specific</b> mode, and full-text query logging is enabled. You need the 10 most expensive queries in the last 24 hours, with their query text.</p><p>How should you complete the KQL query? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">let topRequests = {{0}}\n  | where TimeGenerated &gt; ago(24h)\n  | project RequestCharge, TimeGenerated, ActivityId;\n{{1}}\n  | project QueryText, ActivityId, DatabaseName, CollectionName\n  | join kind=inner topRequests on {{2}}\n  | order by RequestCharge desc\n  | take 10</pre>",
+      "dropdowns": [
+        {
+          "label": "Request table",
+          "options": [
+            "CDBDataPlaneRequests",
+            "AzureDiagnostics",
+            "CDBPartitionKeyStatistics",
+            "AzureMetrics"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Query text table",
+          "options": [
+            "CDBControlPathRequests",
+            "CDBQueryRuntimeStatistics",
+            "CDBPartitionKeyRUConsumption"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Join key",
+          "options": [
+            "ActivityId",
+            "OperationName",
+            "ClientIpAddress",
+            "PartitionKeyRangeId"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>In resource-specific mode each log category has its own table. <code>CDBDataPlaneRequests</code> holds the request charge per operation, and <code>CDBQueryRuntimeStatistics</code> holds the query text. Both carry <code>ActivityId</code>, which identifies the request and is used to join them. <code>AzureDiagnostics</code> is the legacy single-table mode.</p>",
+      "reason": "Join CDBDataPlaneRequests to CDBQueryRuntimeStatistics on ActivityId.",
+      "learn": {
+        "title": "Troubleshoot issues with advanced diagnostics queries",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/diagnostic-queries"
+      },
+      "hint": {
+        "text": "<p>Resource-specific mode writes each category to its own <code>CDB*</code> table. One table records every data plane request with its RU charge; another records query runtime details such as the text. Use the identifier that both rows share for one request.</p>",
+        "links": [
+          {
+            "title": "Advanced diagnostics queries",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/diagnostic-queries#common-queries"
+          },
+          {
+            "title": "Basic diagnostics queries",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/monitor-logs-basic-queries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>An ISV uses an Azure Cosmos DB fleet with one database account per tenant. Fleetspace <b>fs-eu</b> contains 800 accounts, each single-region write in West Europe and North Europe. A throughput pool is configured on fs-eu. You try to add tenant account <b>t-0815</b>, which uses multi-region writes in West Europe and North Europe, so that it can draw from the pool.</p><p>Why does t-0815 fail to participate in the pool, and what should you do?</p>",
+      "options": [
+        "The fleetspace already has the maximum number of accounts; request a limit increase.",
+        "Pooling requires all accounts in a fleetspace to have the same regional and write configuration; put t-0815 in a separate fleetspace with its own pool.",
+        "Accounts must be in the same subscription as the fleet; move t-0815 to that subscription.",
+        "Pools only support manual throughput; change t-0815 to manual throughput."
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "The default limit is 3,000 accounts per fleetspace; 800 is well below it.",
+        "Correct: single-region-write (general purpose) and multi-region-write (business critical) accounts can't share a pool.",
+        "Fleets and pools are designed to span subscriptions and resource groups.",
+        "Pool RU/s are autoscale by default; dedicated RU/s can be autoscale."
+      ],
+      "explanation": "<p>Throughput pooling requires every account in a fleetspace to have the same regional configuration, including the same single-region or multi-region write setting (general purpose vs business critical). Pools can span subscriptions and resource groups, and a fleetspace can contain up to 3,000 accounts by default. Put accounts with a different configuration in another fleetspace.</p>",
+      "reason": "Accounts with different write configurations can't share a pool, so the account needs its own fleetspace.",
+      "learn": {
+        "title": "Azure Cosmos DB fleet pools",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/fleet-pools"
+      },
+      "hint": {
+        "text": "<p>A pool lends RU/s to any account in its fleetspace, so all those accounts must be built the same way. Review the pool configuration rules, the default fleet limits, and whether fleets can span subscriptions.</p>",
+        "links": [
+          {
+            "title": "Fleet pools: configuration rules",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/fleet-pools#configuration-rules"
+          },
+          {
+            "title": "Fleets overview: default limits",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/fleet#default-limits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "section": "main",
+      "domain": "secure",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>You manage an Azure Cosmos DB fleet for a multitenant application with 1,200 tenant accounts across three subscriptions. You need hourly cost, usage and configuration data (for example, when access keys were last rotated) for all accounts, stored in Microsoft Fabric OneLake for long-term trend analysis.</p><p>What should you use?</p>",
+      "options": [
+        "Fabric mirroring for each account",
+        "The change feed of each container",
+        "Fleet analytics",
+        "Azure Monitor metric alerts"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Mirroring replicates operational data, not cost, usage and configuration telemetry.",
+        "The change feed contains item changes, not account telemetry.",
+        "Correct: fleet analytics exports fleet-wide cost, usage and settings data at a one-hour grain to Fabric or Azure Storage.",
+        "Alerts notify on thresholds; they don't build a long-term data set across accounts."
+      ],
+      "explanation": "<p>Fleet analytics aggregates cost, usage and settings data for all accounts in a fleet at a one-hour grain and exports it to Microsoft Fabric OneLake or an Azure Storage account, where you can use built-in dashboards or custom queries to track trends such as the most active accounts or key rotation.</p>",
+      "reason": "Fleet analytics exports hourly fleet-wide usage, cost and settings data to Fabric or Storage.",
+      "learn": {
+        "title": "Azure Cosmos DB fleets overview",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/fleet"
+      },
+      "hint": {
+        "text": "<p>Fleets add two capabilities on top of grouping accounts: sharing throughput, and a fleet-wide data export for analysis. One of them is about observability across many accounts and lands its data in OneLake or ADLS storage.</p>",
+        "links": [
+          {
+            "title": "Fleets overview: concepts",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/fleet#concepts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "section": "main",
+      "domain": "ai",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>You store product embeddings generated by a model that returns 3,072-dimensional <code>float32</code> vectors. The exhibit shows the container vector policy. Searches run over about 4 million products. You need the lowest latency and RU cost per vector search while keeping high accuracy.</p><p>Which vector index type should you add for <code>/embedding</code>?</p>",
+      "exhibits": [
+        {
+          "title": "Container vector policy",
+          "type": "code",
+          "content": "{\n  \"vectorEmbeddings\": [\n    {\n      \"path\": \"/embedding\",\n      \"dataType\": \"float32\",\n      \"distanceFunction\": \"cosine\",\n      \"dimensions\": 3072\n    }\n  ]\n}"
+        }
+      ],
+      "options": [
+        "flat",
+        "quantizedFlat",
+        "diskANN",
+        "A range index on <code>/embedding/*</code>"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "flat supports at most 505 dimensions.",
+        "Supports 3,072 dimensions, but it's a brute-force search recommended for 50,000 or fewer vectors in scope.",
+        "Correct: DiskANN supports up to 4,096 dimensions and is the most performant for searches over more than 50,000 vectors.",
+        "Range indexes don't accelerate VectorDistance; vector paths are usually excluded from range indexing."
+      ],
+      "explanation": "<p>The flat index is limited to 505 dimensions. quantizedFlat and diskANN support up to 4,096 dimensions; quantizedFlat is brute force and recommended when 50,000 or fewer vectors are in scope, while DiskANN is an approximate nearest neighbor index that offers the lowest latency and RU cost at large scale with high accuracy.</p>",
+      "reason": "DiskANN supports 3,072 dimensions and is the most efficient index for millions of vectors.",
+      "learn": {
+        "title": "Vector search: vector indexing policies",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies"
+      },
+      "hint": {
+        "text": "<p>Each vector index type has a maximum number of dimensions and a sweet spot for how many vectors a search covers. Check the dimension limits first, then compare brute-force (exact or quantized) search with an approximate nearest neighbor index for millions of vectors.</p>",
+        "links": [
+          {
+            "title": "Vector indexing policies",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies"
+          },
+          {
+            "title": "Indexing policies: vector indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#vector-indexes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "section": "main",
+      "domain": "ai",
+      "type": "yesno",
+      "difficulty": "hard",
+      "stem": "<p>You are implementing vector search in Azure Cosmos DB for NoSQL. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "A container with a quantizedFlat index on 600 vectors uses the vector index for VectorDistance queries.",
+          "correct": false
+        },
+        {
+          "text": "To change the dimensions of an existing vector path, you can update the vector embedding policy in place.",
+          "correct": false
+        },
+        {
+          "text": "Queries that order by VectorDistance should include a TOP N clause to avoid unnecessary RU charges and latency.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>quantizedFlat and DiskANN need at least 1,000 indexed vectors; below that, a full scan is used. You can't change the settings of a vector embedding or vector index policy directly; you must drop and re-add it (or create a new container). Always use TOP N with vector search, otherwise the query returns far more results and costs more.</p>",
+      "reason": "Quantized indexes need 1,000 vectors, vector policies can't be edited in place, and vector queries need TOP N.",
+      "learn": {
+        "title": "Vector search: current limitations",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#current-limitations"
+      },
+      "hint": {
+        "text": "<p>Review the limits section of the vector search article: the minimum number of vectors for the quantized index types, whether vector policy settings can be modified, and the recommendation for the SELECT clause of a VectorDistance query.</p>",
+        "links": [
+          {
+            "title": "Vector search: current limitations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#current-limitations"
+          },
+          {
+            "title": "Perform vector search with VectorDistance",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#perform-vector-search-with-queries-using-vectordistance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "section": "main",
+      "domain": "ai",
+      "type": "dropdown",
+      "difficulty": "medium",
+      "stem": "<p>A retrieval-augmented generation (RAG) service must return the five chunks most similar to a query embedding <code>@q</code>, together with a similarity score. The container vector policy uses the <code>cosine</code> distance function on <code>/embedding</code>.</p><p>How should you complete the query? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">SELECT {{0}} c.chunkId, c.text,\n       {{1}}(c.embedding, @q) AS score\nFROM c\nORDER BY {{2}}</pre>",
+      "dropdowns": [
+        {
+          "label": "Limit results",
+          "options": [
+            "TOP 5",
+            "DISTINCT",
+            "VALUE",
+            "OFFSET 5"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Score function",
+          "options": [
+            "VectorDistance",
+            "FullTextScore",
+            "RRF",
+            "ST_DISTANCE"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Sort",
+          "options": [
+            "VectorDistance(c.embedding, @q)",
+            "score DESC",
+            "RANK FullTextScore(c.text, @q)",
+            "c._ts DESC"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>Vector search uses the VectorDistance system function in the projection (to return the score) and in ORDER BY, which sorts from most similar to least similar. Always include TOP N to limit results and RU cost. FullTextScore and RRF are for text and hybrid ranking; ordering by an alias isn't the documented pattern.</p>",
+      "reason": "Use TOP 5, project VectorDistance as the score, and ORDER BY VectorDistance.",
+      "learn": {
+        "title": "Perform vector search with VectorDistance",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#perform-vector-search-with-queries-using-vectordistance"
+      },
+      "hint": {
+        "text": "<p>The vector search article shows the canonical query shape: a system function that compares a stored vector with a query vector appears both in the projection and in the ORDER BY clause, and the SELECT clause limits how many results come back.</p>",
+        "links": [
+          {
+            "title": "Vector search query example",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#perform-vector-search-with-queries-using-vectordistance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q37",
+      "section": "main",
+      "domain": "ai",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>A knowledge-base container has a full-text policy and a full-text index on <code>/text</code>. Users often mistype words, for example <i>bycycle</i> instead of <i>bicycle</i>. Search must still match documents that contain the correctly spelled word.</p><p>Which WHERE clause should you use?</p>",
+      "options": [
+        "<code>WHERE CONTAINS(c.text, \"bycycle\", true)</code>",
+        "<code>WHERE FullTextContainsAny(c.text, \"bycycle\", \"bicycle\", \"bike\")</code>",
+        "<code>WHERE FullTextScore(c.text, \"bycycle\") &gt; 0</code>",
+        "<code>WHERE FullTextContains(c.text, {\"term\": \"bycycle\", \"distance\": 2})</code>"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "CONTAINS is a substring match (case-insensitive here); it doesn't tolerate edits and doesn't use the full-text index.",
+        "Works only if you can guess every correct spelling; it isn't fuzzy matching.",
+        "Scores exact terms; a misspelled term scores zero for correctly spelled documents.",
+        "Correct: fuzzy search allows up to two edits between the search term and the document text."
+      ],
+      "explanation": "<p>Full-text search supports fuzzy matching: pass an object with a <code>term</code> and an allowed edit <code>distance</code> (maximum 2) to FullTextContains so that near matches count as hits. CONTAINS is a plain substring function, and FullTextContainsAny or FullTextScore only match the terms you supply.</p>",
+      "reason": "FullTextContains with a term object and a distance tolerates typos up to two edits.",
+      "learn": {
+        "title": "Full-text search in Azure Cosmos DB for NoSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/full-text-search"
+      },
+      "hint": {
+        "text": "<p>The full-text functions accept either plain strings or an object that describes a term and how many character edits are allowed between that term and the words in the document. The documented maximum number of edits is small.</p>",
+        "links": [
+          {
+            "title": "Full-text search",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/full-text-search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q38",
+      "section": "main",
+      "domain": "ai",
+      "type": "multi",
+      "difficulty": "easy",
+      "stem": "<p>A query that uses <code>ORDER BY RANK FullTextScore(c.description, \"waterproof\", \"jacket\")</code> works but consumes many RUs and takes several seconds.</p><p>You need the query to use full-text indexing. Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Define a container full-text policy that declares <code>/description</code> and its language.",
+        "Add <code>/description</code> to the <code>fullTextIndexes</code> section of the indexing policy.",
+        "Add a composite index on (<code>/description</code> ASC, <code>/_ts</code> DESC).",
+        "Add a diskANN vector index on <code>/description</code>.",
+        "Enable the analytical store on the container."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: the full-text policy declares which paths contain text and their language.",
+        "Correct: the full-text index must be on a path that the full-text policy defines.",
+        "Composite indexes don't support BM25 scoring.",
+        "Vector indexes are for embeddings, not raw text.",
+        "The analytical store isn't used by full-text queries."
+      ],
+      "explanation": "<p>Full-text queries can run without policies, but they won't use the full-text index and cost more RUs. To use it, define a container-level full-text policy with the text path and language, and add a full-text index on that path in the indexing policy.</p>",
+      "reason": "Full-text search needs a full-text policy for the path plus a full-text index on it.",
+      "learn": {
+        "title": "Full-text search: how to use",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/full-text-search#how-to-use-full-text-search"
+      },
+      "hint": {
+        "text": "<p>Full-text search uses two separate configuration objects: one on the container that declares which properties hold text (and in what language) and one in the indexing policy that builds the specialized text index for those properties.</p>",
+        "links": [
+          {
+            "title": "Full-text search: how to use",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/full-text-search#how-to-use-full-text-search"
+          },
+          {
+            "title": "Indexing policies: full-text indexes",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#full-text-indexes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q39",
+      "section": "main",
+      "domain": "ai",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>A multitenant SaaS app stores document chunks for 5,000 tenants in one container partitioned by <code>/id</code>. The indexing policy is shown in the exhibit. Every vector search is for a single tenant and includes <code>WHERE c.tenantId = @t</code>. Searches are slow, consume many RUs and sometimes miss relevant chunks for small tenants.</p><p>You need to improve latency, RU cost and recall for per-tenant searches. What should you do?</p>",
+      "exhibits": [
+        {
+          "title": "Indexing policy",
+          "type": "code",
+          "content": "{\n  \"indexingMode\": \"consistent\",\n  \"includedPaths\": [ { \"path\": \"/*\" } ],\n  \"excludedPaths\": [ { \"path\": \"/embedding/*\" } ],\n  \"vectorIndexes\": [\n    { \"path\": \"/embedding\", \"type\": \"diskANN\" }\n  ]\n}"
+        }
+      ],
+      "options": [
+        "Add <code>\"vectorIndexShardKey\": [\"/tenantId\"]</code> to the diskANN vector index definition.",
+        "Change the vector index type to flat.",
+        "Create one container per tenant.",
+        "Increase the <code>dimensions</code> value in the vector policy."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: sharded DiskANN builds a smaller DiskANN index per tenantId value; the WHERE filter targets one shard.",
+        "flat is brute force and limited to 505 dimensions; it doesn't scale to thousands of tenants.",
+        "Adds heavy operational overhead and cost compared with sharding the vector index.",
+        "Dimensions must match the embedding model; changing them doesn't improve recall."
+      ],
+      "explanation": "<p>Sharded DiskANN uses the optional <code>vectorIndexShardKey</code> (an array with one path) to create a separate DiskANN index for each unique value, such as each tenant. Searches filtered with a WHERE clause on that property run on a smaller, focused index, which lowers latency and RU charge and improves recall. The shard key can be any property, including the partition key.</p>",
+      "reason": "A vectorIndexShardKey on tenantId gives each tenant its own smaller DiskANN index.",
+      "learn": {
+        "title": "Sharded DiskANN: focused vector search",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/sharded-diskann"
+      },
+      "hint": {
+        "text": "<p>An approximate index built over all tenants' vectors must search through neighbors that belong to other tenants and are then filtered out. The vector index definition has an optional setting that splits one DiskANN index into many smaller ones, one per value of a document property.</p>",
+        "links": [
+          {
+            "title": "Sharded DiskANN",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/sharded-diskann"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q40",
+      "section": "main",
+      "domain": "ai",
+      "type": "match",
+      "difficulty": "medium",
+      "stem": "<p>You are designing the memory store for an AI agent on Azure Cosmos DB for NoSQL. Match each requirement to the memory design element that meets it.</p><p>Each element may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Turn items with a time to live (TTL)",
+        "Fact items with embeddings and a vector index",
+        "A thread summary item",
+        "Agent Memory Toolkit with the change feed and Azure Durable Functions",
+        "Fleet analytics"
+      ],
+      "targets": [
+        {
+          "text": "Keep the raw conversation turns of the current thread and delete them automatically after 24 hours.",
+          "correct": 0
+        },
+        {
+          "text": "Recall a user's stated preferences in a later thread by meaning, even when different words are used.",
+          "correct": 1
+        },
+        {
+          "text": "Give the agent a compact recap of the main topics, decisions and open issues of a long thread.",
+          "correct": 2
+        },
+        {
+          "text": "Extract facts and summaries from new turns automatically in a background pipeline.",
+          "correct": 3
+        }
+      ],
+      "explanation": "<p>Short-term memory holds recent turns and can be expired with TTL. Long-term semantic memory stores discrete facts with embeddings so that a vector search finds them by meaning. A thread summary condenses a long conversation. The Agent Memory Toolkit can process new turns automatically by using the change feed with Azure Durable Functions to generate summaries, facts and user summaries. Fleet analytics isn't a memory feature.</p>",
+      "reason": "TTL turns for short-term, embedded facts for semantic recall, summaries for recaps, toolkit pipeline for automatic extraction.",
+      "learn": {
+        "title": "Agent memories in Azure Cosmos DB for NoSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agentic-memories"
+      },
+      "hint": {
+        "text": "<p>Agent memory is usually split into short-term memory (recent turns, which can expire) and long-term memory (preferences, facts, summaries that persist across threads). Retrieval by meaning needs vectors. Microsoft also provides a Python toolkit that can turn raw turns into derived memories in the background.</p>",
+        "links": [
+          {
+            "title": "Agent memories: what are agent memories",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agentic-memories#what-are-agent-memories"
+          },
+          {
+            "title": "Agent Memory Toolkit",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-memory-toolkit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q41",
+      "section": "main",
+      "domain": "ai",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p>A small team is building a new AI application in Microsoft Fabric. They want a NoSQL database with autonomous defaults and no database management tasks, usage billed through their Fabric capacity, Microsoft Entra authentication only, and data that appears in OneLake automatically for Power BI reports.</p><p>Which data store should they use?</p>",
+      "options": [
+        "Cosmos DB in Microsoft Fabric",
+        "Azure Cosmos DB for NoSQL with Fabric mirroring",
+        "SQL database in Fabric",
+        "A Fabric eventhouse"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: same engine as Azure Cosmos DB, autonomous defaults, Fabric capacity billing, Entra-only auth, automatic OneLake availability.",
+        "Meets the analytics need, but it's billed in Azure RUs and needs more setup and management.",
+        "A relational OLTP database, not a NoSQL document store.",
+        "Built for streaming and high-granularity event analytics, not an app's NoSQL database."
+      ],
+      "explanation": "<p>Cosmos DB in Microsoft Fabric uses the same engine as Azure Cosmos DB but is integrated into Fabric: it has autonomous defaults, is billed in Fabric capacity units, supports Microsoft Entra authentication only, and makes its data available in OneLake in Delta Parquet format automatically. Azure Cosmos DB with mirroring gives finer control (throughput, consistency, global distribution) but is billed separately.</p>",
+      "reason": "Cosmos DB in Fabric is the Fabric-native NoSQL store with capacity billing, Entra-only auth and automatic OneLake data.",
+      "learn": {
+        "title": "Cosmos DB in Microsoft Fabric FAQ",
+        "url": "https://learn.microsoft.com/en-us/fabric/database/cosmos-db/faq"
+      },
+      "hint": {
+        "text": "<p>The same Cosmos DB engine is offered in two services. One gives you fine-grained control and Azure billing; the other is designed to remove database management and live inside Fabric, with its data surfacing in OneLake without extra configuration.</p>",
+        "links": [
+          {
+            "title": "What is Cosmos DB in Microsoft Fabric?",
+            "url": "https://learn.microsoft.com/en-us/fabric/database/cosmos-db/overview"
+          },
+          {
+            "title": "Cosmos DB (in Azure and Fabric) overview",
+            "url": "https://learn.microsoft.com/en-us/cosmos-db/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q42",
+      "section": "main",
+      "domain": "ai",
+      "type": "sequence",
+      "difficulty": "medium",
+      "stem": "<p>You need analysts to query an existing Azure Cosmos DB for NoSQL database with T-SQL in Microsoft Fabric, in near real time, without consuming the account's RUs. The account uses periodic backup and Microsoft Entra ID authentication.</p><p>Which four actions should you perform in sequence?</p>",
+      "actions": [
+        "Enable continuous backup on the Azure Cosmos DB account.",
+        "Grant the connection identity the <code>readMetadata</code> and <code>readAnalytics</code> data actions.",
+        "In the Fabric workspace, create a mirrored Azure Cosmos DB database item that uses that connection, and select the database and containers to mirror.",
+        "Query the mirrored containers by using the SQL analytics endpoint.",
+        "Enable the analytical store on each container.",
+        "Configure a second write region on the account."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "<p>Mirroring requires continuous backup (7-day is recommended because it's free). For Microsoft Entra ID, the identity needs <code>readMetadata</code> and <code>readAnalytics</code>. You then create the mirrored database in Fabric and choose the containers; data lands in OneLake as Delta tables and is queried through the autogenerated, read-only SQL analytics endpoint. Mirroring doesn't use the analytical store and doesn't support multiple write regions.</p>",
+      "reason": "Enable continuous backup, grant readMetadata/readAnalytics, create the mirror, then query the SQL analytics endpoint.",
+      "learn": {
+        "title": "Mirroring Azure Cosmos DB in Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db"
+      },
+      "hint": {
+        "text": "<p>Mirroring has an account-level prerequisite related to backups, and Entra-based connections need two specific data actions. Once the mirror exists, Fabric automatically creates a read-only T-SQL surface over the replicated Delta tables. Mirroring doesn't rely on older HTAP features.</p>",
+        "links": [
+          {
+            "title": "Mirroring: how near real-time replication works",
+            "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db#how-does-near-real-time-replication-work"
+          },
+          {
+            "title": "Mirroring: security",
+            "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db#security"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "section": "case-tailwind",
+      "domain": "ai",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p>You need to choose the partition key for the <b>agent-memory</b> container. The solution must meet the memory requirements.</p><p>Which partition key should you use?</p>",
+      "options": [
+        "<code>/id</code> (a GUID for each turn)",
+        "<code>/threadId</code>",
+        "<code>/turnTimestamp</code>",
+        "<code>/agentName</code>"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Maximizes write distribution, but reading the latest turns of one conversation becomes a cross-partition query.",
+        "Correct: colocates each conversation's turns, so latest-N and in-thread vector search are single-partition; thousands of threads spread the load.",
+        "Timestamps concentrate current writes in a few values and scatter one conversation across partitions.",
+        "Only a handful of agents exist, so this has low cardinality and creates hot partitions."
+      ],
+      "explanation": "<p>The agent memory guidance describes using the thread (conversation) ID as the partition key: it colocates turns and summaries so that retrieving the latest N turns and running a vector search within one thread are efficient single-partition operations. Because thousands of conversations run concurrently, the load is spread across many logical partitions. A GUID per item maximizes write spread but makes per-thread reads cross-partition.</p>",
+      "reason": "Partitioning by threadId keeps each conversation together and still spreads load across thousands of threads.",
+      "learn": {
+        "title": "Agent memories: choose a partition key",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agentic-memories#choose-a-partition-key"
+      },
+      "hint": {
+        "text": "<p>A good memory partition key balances locality (items that are read together live together) with distribution (many distinct values that carry similar load). Look at the requirement that describes the most frequent read, and at how many conversations are active at once.</p>",
+        "links": [
+          {
+            "title": "Agent memories: choose a partition key",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agentic-memories#choose-a-partition-key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "section": "case-tailwind",
+      "domain": "ai",
+      "type": "dropdown",
+      "difficulty": "hard",
+      "stem": "<p>You need to implement the product search requirement.</p><p>How should you complete the query? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">SELECT TOP 10 c.id, c.name, c.price\nFROM c\nORDER BY RANK {{0}}(\n    VectorDistance(c.descVector, @queryVector),\n    {{1}}(c.description, @kw1, @kw2),\n    {{2}})</pre>",
+      "dropdowns": [
+        {
+          "label": "Rank fusion",
+          "options": [
+            "RRF",
+            "VectorDistance",
+            "FullTextScore",
+            "MAX"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Keyword scoring",
+          "options": [
+            "FullTextContains",
+            "FullTextScore",
+            "CONTAINS",
+            "FullTextContainsAll"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Weights",
+          "options": [
+            "[1, 2]",
+            "[2, 1]",
+            "[1, 1]",
+            "2"
+          ],
+          "correct": 1
+        }
+      ],
+      "explanation": "<p>Hybrid search uses the RRF (Reciprocal Rank Fusion) function in an ORDER BY RANK clause to merge the ranking from VectorDistance (semantic) with the BM25 ranking from FullTextScore (keywords). An optional array of weights is the last argument; the weights follow the order of the component scores, so <code>[2, 1]</code> makes the vector score twice as important. FullTextContains functions are Boolean filters, not scores.</p>",
+      "reason": "ORDER BY RANK RRF(VectorDistance, FullTextScore, [2, 1]) weights the semantic score twice as heavily.",
+      "learn": {
+        "title": "Hybrid search in Azure Cosmos DB for NoSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/hybrid-search#hybrid-search-queries"
+      },
+      "hint": {
+        "text": "<p>Hybrid search merges two ranked lists: one from similarity of embeddings and one from BM25 keyword relevance. A rank aggregation function combines them, and it accepts an optional list of weights as its last argument, in the same order as the scores it combines. Only one of the text functions returns a score rather than true or false.</p>",
+        "links": [
+          {
+            "title": "Hybrid search queries",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/hybrid-search#hybrid-search-queries"
+          },
+          {
+            "title": "Full-text search",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/full-text-search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "section": "case-tailwind",
+      "domain": "secure",
+      "type": "multi",
+      "difficulty": "medium",
+      "stem": "<p>You need to meet the storefront requirements for <b>cosmos-orders</b>.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Keep Session as the consistency level for the storefront's order reads.",
+        "In each regional storefront deployment, set <code>ApplicationPreferredRegions</code> with the deployment's own region first, and connect by using the global account endpoint.",
+        "Change the account's default consistency level to Strong.",
+        "Change the account's default consistency level to Bounded staleness.",
+        "Configure each deployment to use a regional endpoint such as <code>cosmos-orders-eastus.documents.azure.com</code>."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: Session gives read-your-own-writes for each customer with single-replica, low-latency reads.",
+        "Correct: the SDK routes reads to the first available preferred region and handles failover through the global endpoint.",
+        "Accounts with multiple write regions can't use Strong consistency.",
+        "Bounded staleness in a multi-write account is an anti-pattern and doubles read cost.",
+        "Regional endpoints bypass SDK region routing and failover; use the global endpoint with preferred regions."
+      ],
+      "explanation": "<p>cosmos-orders has multiple write regions, so Strong isn't available and Bounded staleness is an anti-pattern. Session consistency gives each customer read-your-writes at low latency because each customer is served by one regional deployment. Using the global endpoint with <code>ApplicationPreferredRegions</code> (own region first) routes reads to the closest region while keeping automatic regional failover.</p>",
+      "reason": "Session gives each customer read-your-writes, and preferred regions route reads to the nearest region.",
+      "learn": {
+        "title": "Consistency levels: Session consistency",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#session-consistency"
+      },
+      "hint": {
+        "text": "<p>Check which consistency levels are valid or advisable with multiple write regions, and which one gives a single customer read-your-own-writes cheaply. For routing, the SDK can be told which regions to prefer while still connecting through the account's global endpoint.</p>",
+        "links": [
+          {
+            "title": "Strong consistency and multiple write regions",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#strong-consistency-and-multiple-write-regions"
+          },
+          {
+            "title": "Bounded staleness consistency",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels#bounded-staleness-consistency"
+          },
+          {
+            "title": ".NET SDK best practices",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/best-practice-dotnet#checklist"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "section": "case-tailwind",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "<p>You are creating the new <b>orders</b> container in cosmos-orders. You need to choose a partition key that meets the order requirements.</p><p>What should you use?</p>",
+      "options": [
+        "<code>/merchantId</code>",
+        "A synthetic key that concatenates <code>merchantId</code> and <code>customerId</code>",
+        "A hierarchical partition key: <code>/customerId</code>, <code>/merchantId</code>",
+        "A hierarchical partition key: <code>/merchantId</code>, <code>/customerId</code>, <code>/id</code>"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "Large merchants would exceed the 20 GB logical partition limit.",
+        "Merchant-level reports would fan out because the merchant isn't a separately routable prefix.",
+        "With customerId first, merchant-level queries filter only on the second level and fan out.",
+        "Correct: merchant and merchant+customer queries are prefix-routed, and id as the last level lets any merchant/customer combination exceed 20 GB."
+      ],
+      "explanation": "<p>A hierarchical key of merchantId, customerId and id routes queries that filter on merchantId, or on merchantId and customerId, to only the relevant physical partitions. Adding the item id as the last level guarantees that no combination of the upper levels is capped at 20 GB. A single merchantId key hits the 20 GB limit, a synthetic key makes merchant reports cross-partition, and putting customerId first makes merchant queries fan out.</p>",
+      "reason": "HPK merchantId → customerId → id supports both query shapes and removes the 20 GB ceiling.",
+      "learn": {
+        "title": "Hierarchical partition keys",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys"
+      },
+      "hint": {
+        "text": "<p>With subpartitioning, queries are routed efficiently only when they filter on the leading levels of the key. Order the levels to match the most common filters, and consider the documented trick for making sure that the upper-level combinations can grow beyond the logical partition size limit.</p>",
+        "links": [
+          {
+            "title": "Choose your hierarchical partition keys",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#choose-your-hierarchical-partition-keys"
+          },
+          {
+            "title": "Use item ID in hierarchy",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/hierarchical-partition-keys#use-item-id-in-hierarchy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5",
+      "section": "case-tailwind",
+      "domain": "ai",
+      "type": "yesno",
+      "difficulty": "medium",
+      "stem": "<p>You are evaluating how to meet the analytics requirements. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+      "statements": [
+        {
+          "text": "Mirroring cosmos-catalog into Microsoft Fabric consumes request units from the products container's provisioned throughput.",
+          "correct": false
+        },
+        {
+          "text": "cosmos-orders can be mirrored into Fabric in its current configuration.",
+          "correct": false
+        },
+        {
+          "text": "The data science team can use the Azure Cosmos DB Spark connector in a Fabric notebook to write recommendation scores back to the products container.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Mirroring replicates data into OneLake in near real time without consuming the account's RUs (after a one-time initial snapshot from continuous backup). Mirroring doesn't support accounts with multiple write regions, so cosmos-orders can't be mirrored as configured. The Spark connector connects directly to the Cosmos DB endpoint and supports reverse ETL, such as writing scores back for low-latency serving.</p>",
+      "reason": "Mirroring is RU-free, doesn't support multi-write accounts, and the Spark connector handles write-back.",
+      "learn": {
+        "title": "Mirroring Azure Cosmos DB in Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db"
+      },
+      "hint": {
+        "text": "<p>Review how mirroring replicates data and whether it competes with transactional throughput, the account configurations it supports for disaster recovery, and the difference between reading mirrored data in OneLake and connecting a notebook directly to the database endpoint.</p>",
+        "links": [
+          {
+            "title": "Mirroring: disaster recovery and replication latency",
+            "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db#disaster-recovery-and-replication-latency"
+          },
+          {
+            "title": "Use the Cosmos DB Spark connector in a Fabric notebook",
+            "url": "https://learn.microsoft.com/en-us/fabric/database/cosmos-db/how-to-use-spark-notebooks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s1",
+      "section": "series-ttl",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p><b>Solution:</b> You set the container's <code>DefaultTimeToLive</code> to <code>2592000</code>. When a customer saves a cart, the app sets the cart item's <code>ttl</code> property to <code>-1</code>.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 0,
+      "shuffleOptions": false,
+      "explanation": "<p>TTL values are in seconds; 2,592,000 seconds is 30 days, measured from the item's last modification. An item-level <code>ttl</code> of -1 overrides the container default so the item never expires. This meets the goal with no scheduled job.</p>",
+      "reason": "A 30-day container TTL with ttl -1 on saved carts expires unsaved carts and keeps saved ones.",
+      "learn": {
+        "title": "Time to live in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live"
+      },
+      "hint": {
+        "text": "<p>TTL can be set on the container (as a default) and on each item (as an override). Check the unit of the value, the meaning of -1, and whether an item-level value has any effect when the container-level setting is missing.</p>",
+        "links": [
+          {
+            "title": "Time to live: containers and items",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-for-containers-and-items"
+          },
+          {
+            "title": "Time to live: configurations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-configurations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "section": "series-ttl",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "<p><b>Solution:</b> You leave the container's <code>DefaultTimeToLive</code> unset. The app sets <code>ttl</code> to <code>2592000</code> on every cart item that isn't saved and removes the property when a cart is saved.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p>Item-level <code>ttl</code> only applies when the container's <code>DefaultTimeToLive</code> is present and not null. With TTL off at the container level, no item ever expires, so unsaved carts aren't deleted. This doesn't meet the goal.</p>",
+      "reason": "Item ttl is ignored when the container's DefaultTimeToLive isn't set.",
+      "learn": {
+        "title": "Time to live in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live"
+      },
+      "hint": {
+        "text": "<p>TTL can be set on the container (as a default) and on each item (as an override). Check the unit of the value, the meaning of -1, and whether an item-level value has any effect when the container-level setting is missing.</p>",
+        "links": [
+          {
+            "title": "Time to live: containers and items",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-for-containers-and-items"
+          },
+          {
+            "title": "Time to live: configurations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-configurations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "section": "series-ttl",
+      "domain": "develop",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "<p><b>Solution:</b> You set the container's <code>DefaultTimeToLive</code> to <code>30</code>. When a customer saves a cart, the app sets the cart item's <code>ttl</code> property to <code>-1</code>.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p>TTL is expressed in seconds, so a value of 30 deletes unsaved carts 30 seconds after their last modification, not 30 days. This doesn't meet the goal.</p>",
+      "reason": "TTL is in seconds, so 30 deletes carts after 30 seconds.",
+      "learn": {
+        "title": "Time to live in Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live"
+      },
+      "hint": {
+        "text": "<p>TTL can be set on the container (as a default) and on each item (as an override). Check the unit of the value, the meaning of -1, and whether an item-level value has any effect when the container-level setting is missing.</p>",
+        "links": [
+          {
+            "title": "Time to live: containers and items",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-for-containers-and-items"
+          },
+          {
+            "title": "Time to live: configurations",
+            "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live#time-to-live-configurations"
+          }
+        ]
+      }
+    }
+  ]
+}

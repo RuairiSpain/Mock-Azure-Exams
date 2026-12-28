@@ -1,0 +1,2223 @@
+{
+ "$schema": "https://example.org/mock-exam.schema.json",
+ "schemaVersion": "1.2",
+ "exam": {
+  "code": "SC-500",
+  "title": "Implementing End-to-End Security Controls for Cloud and AI Workloads",
+  "certification": "Microsoft Certified: Cloud and AI Security Engineer Associate",
+  "provider": "Microsoft",
+  "level": "Intermediate",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "durationMinutes": 120,
+  "skillsMeasuredAsOf": "2026-05-13",
+  "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500",
+  "language": "en",
+  "version": "1.0.0",
+  "author": "Generated with Copilot Cowork",
+  "description": "Practice exam for SC-500: Implementing End-to-End Security Controls for Cloud and AI Workloads (the successor to AZ-500). 50 questions in three sections: a standard section, a Fabrikam case study on securing AI workloads and a repeated-scenario series. Every question has a learning hint with links to Microsoft Learn.",
+  "disclaimer": "Unofficial practice exam. The questions are original and written against the published SC-500 study guide (last updated 13 May 2026; Microsoft doesn't publish a separate skills-measured date) and current Microsoft Learn documentation. They are not actual exam content. Several AI security features (for example Copilot Studio external threat detection and Conditional Access for agents) are evolving quickly; check the linked documentation for the latest behaviour.",
+  "settings": {
+   "allowPause": true,
+   "allowRestart": true,
+   "allowStop": true,
+   "allowGiveUp": true,
+   "allowLearnSearch": true,
+   "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+   "allowHints": true,
+   "defaultConfidence": "sure"
+  },
+  "selection": {
+   "mode": "all"
+  }
+ },
+ "domains": [
+  {
+   "id": "idn",
+   "name": "Manage identity, access, and governance",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "Privileged Identity Management overview",
+     "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+    },
+    {
+     "title": "Key Vault: Azure RBAC for keys, secrets and certificates",
+     "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide"
+    },
+    {
+     "title": "Azure Policy effect basics",
+     "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": "Secure storage, databases, and networking",
+   "weight": "25-30%",
+   "studyLinks": [
+    {
+     "title": "Prevent Shared Key authorization for a storage account",
+     "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent"
+    },
+    {
+     "title": "Security admin rules in Azure Virtual Network Manager",
+     "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins"
+    },
+    {
+     "title": "Azure Private Endpoint private DNS zone values",
+     "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
+    }
+   ]
+  },
+  {
+   "id": "cmp",
+   "name": "Secure compute",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "AI threat protection in Defender for Cloud",
+     "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection"
+    },
+    {
+     "title": "AI gateway capabilities in Azure API Management",
+     "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities"
+    },
+    {
+     "title": "Trusted Launch for Azure VMs",
+     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch"
+    }
+   ]
+  },
+  {
+   "id": "pos",
+   "name": "Manage and monitor security posture",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "Ingest syslog and CEF messages to Microsoft Sentinel with AMA",
+     "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama"
+    },
+    {
+     "title": "Automation rules in Microsoft Sentinel",
+     "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules"
+    },
+    {
+     "title": "Understand authentication in Microsoft Security Copilot",
+     "url": "https://learn.microsoft.com/en-us/copilot/security/authentication"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "title": "Section 1",
+   "type": "standard"
+  },
+  {
+   "id": "case-fabrikam",
+   "title": "Case study: Fabrikam, Inc.",
+   "type": "caseStudy",
+   "caseStudy": {
+    "title": "Fabrikam, Inc.",
+    "tabs": [
+     {
+      "title": "Overview",
+      "content": "<h3>Overview</h3><p>Fabrikam, Inc. is a pharmaceutical research company with 4,000 employees in Lyon, Boston and Singapore. Fabrikam is rolling out Microsoft 365 Copilot, building Copilot Studio agents for procurement and HR, and running a research assistant app on Microsoft Foundry. The CISO requires that every AI workload is secured and monitored before it goes into production.</p>"
+     },
+     {
+      "title": "Existing environment",
+      "content": "<h3>Existing environment</h3><ul><li>Microsoft Entra ID tenant <b>fabrikam.com</b> with Microsoft 365 E5 and Microsoft Agent 365 licenses.</li><li>A Foundry resource named <b>fab-foundry</b> hosts Azure OpenAI deployments. Three internal apps call fab-foundry by using API keys.</li><li>An Azure API Management instance named <b>apim-fab</b> (Standard v2) is deployed but not yet in use.</li><li>Copilot Studio agents run in the Power Platform environment <b>Fab-Prod</b>. Autonomous procurement agents are created from the agent identity blueprint <b>FabProcurement</b>; new agents are added every month.</li><li>The SharePoint site <b>HR-Archive</b> contains 15 years of personnel files. Many items are shared with <i>Everyone except external users</i>.</li><li>Microsoft Sentinel is deployed in the workspace <b>law-fab-sec</b> in the resource group <b>RG-Sentinel</b>, together with the playbooks. The group <b>SOC-Tier1</b> contains the tier-1 analysts.</li></ul>"
+     },
+     {
+      "title": "Requirements",
+      "content": "<h3>Copilot rollout requirements</h3><ul><li>Microsoft 365 Copilot must not surface content from HR-Archive. HR will fix permissions next year; until then, site permissions must <b>not</b> be changed and no content may be deleted.</li></ul><h3>Agent security requirements</h3><ul><li>Copilot Studio agents in Fab-Prod must have every tool invocation evaluated in real time by Microsoft Defender. If Defender doesn't respond, the tool call must <b>not</b> proceed.</li><li>One Conditional Access policy must block high-risk sign-ins for all current <b>and future</b> procurement agents. These agents act without a signed-in user.</li></ul><h3>AI platform requirements</h3><ul><li>Apps must reach fab-foundry only through apim-fab, and apim-fab must not use API keys to call fab-foundry.</li><li>Each app must be limited to its own token budget.</li><li>Prompts must be moderated before they reach the model.</li><li>Security alerts for jailbreak attempts and data leakage against fab-foundry must appear and be correlated in the Microsoft Defender XDR portal.</li></ul><h3>SOC requirements</h3><ul><li>SOC-Tier1 analysts must manage Sentinel incidents and run existing playbooks manually. They must not create or modify analytics rules or playbooks.</li></ul>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series-storage",
+   "title": "Repeated-scenario questions",
+   "type": "repeatedScenario",
+   "scenario": {
+    "content": "<p>You have a storage account named <b>st-research</b> and a virtual network named <b>VNet1</b> that contains a subnet named <b>Subnet1</b>. A VM named <b>VM1</b> in Subnet1 runs an app that accesses blobs at <code>https://st-research.blob.core.windows.net</code>.</p><p>You need to ensure that VM1 accesses st-research over a <b>private IP address in VNet1</b> without changing the app's connection URL, and that st-research rejects all requests that arrive through its public endpoint.</p>"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "section": "main",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You have an Azure key vault named <b>kv-app1</b> that uses the <b>Azure role-based access control</b> permission model. An App Service app named <b>app1</b> uses a managed identity.</p><p>app1 must read the values of the secrets in kv-app1. The solution must follow the principle of least privilege.</p><p>Which role should you assign to the managed identity at the scope of kv-app1?</p>",
+   "options": [
+    "Key Vault Reader",
+    "Key Vault Secrets User",
+    "Key Vault Secrets Officer",
+    "Key Vault Contributor"
+   ],
+   "correct": 1,
+   "explanation": "Key Vault Secrets User is the data-plane role that can read secret contents and nothing more. Key Vault Reader only reads metadata, not secret values. Key Vault Secrets Officer can also create, update and delete secrets, and Key Vault Contributor is a control-plane role that grants no access to secret values.",
+   "reason": "Key Vault Secrets User is the narrowest built-in role that can read secret values.",
+   "optionReasons": [
+    "Reads metadata only; it can't read secret contents.",
+    "Correct: reads secret contents and nothing else.",
+    "Can also set and delete secrets, which is more than app1 needs.",
+    "Control-plane role for managing the vault; it grants no access to secret values."
+   ],
+   "learn": {
+    "title": "Azure built-in roles for Key Vault data plane operations",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#azure-built-in-roles-for-key-vault-data-plane-operations"
+   },
+   "hint": {
+    "text": "Key Vault separates the control plane (managing the vault itself) from the data plane (working with keys, secrets and certificates). Data-plane roles are split by object type and by how much they can do: some only see metadata, some can read the sensitive value, and some can also create and delete objects. For least privilege, pick the role that matches exactly what the app does with secrets.",
+    "links": [
+     {
+      "title": "Azure built-in roles for Key Vault data plane operations",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#azure-built-in-roles-for-key-vault-data-plane-operations"
+     },
+     {
+      "title": "Key Vault access model overview",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#key-vault-access-model-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "section": "main",
+   "domain": "idn",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>You create an Azure key vault named <b>kv-pay</b> with soft delete enabled, a retention period of 30 days and <b>purge protection</b> enabled.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "You can later change the retention period of kv-pay to 90 days.",
+     "correct": false
+    },
+    {
+     "text": "If kv-pay is deleted, a user who holds the Key Vault Purge Operator role can't permanently delete it until the 30-day retention period ends.",
+     "correct": true
+    },
+    {
+     "text": "You can disable soft delete on kv-pay to allow immediate deletion of test secrets.",
+     "correct": false
+    }
+   ],
+   "explanation": "The retention interval (7 to 90 days) can be set only when the vault is created and can't be changed afterwards. With purge protection on, a deleted vault or object can't be purged by anyone until the retention period passes. Once soft delete is enabled on a vault, it can't be disabled.",
+   "reason": "Retention is fixed at creation, purge protection blocks purging until retention ends, and soft delete can't be turned off.",
+   "learn": {
+    "title": "Key Vault soft-delete: purge protection",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview#purge-protection"
+   },
+   "hint": {
+    "text": "Soft delete keeps deleted vaults and objects recoverable for a retention window chosen between 7 and 90 days. Read carefully which settings can be changed after a vault is created and which are one-way switches. Purge protection is designed to stop even privileged insiders from permanently destroying keys before the retention window has elapsed.",
+    "links": [
+     {
+      "title": "Key Vault soft-delete: soft-delete behavior",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview#soft-delete-behavior"
+     },
+     {
+      "title": "Key Vault soft-delete: purge protection",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview#purge-protection"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q3",
+   "section": "main",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You have a key vault named <b>kv-core</b> that uses the <b>vault access policy</b> permission model. A team of operators has the <b>Key Vault Contributor</b> role on kv-core so they can manage networking, tags and diagnostic settings.</p><p>An audit finds that one operator read production secrets. You need to prevent the operators from granting themselves access to keys, secrets and certificates. The operators must still be able to manage the vault settings.</p><p>What should you do?</p>",
+   "options": [
+    "Enable purge protection on kv-core.",
+    "Configure the kv-core firewall to allow only selected virtual networks.",
+    "Switch kv-core to the Azure role-based access control permission model and assign data-plane roles only to the identities that need them.",
+    "Replace the Key Vault Contributor assignments with Key Vault Reader assignments."
+   ],
+   "correct": 2,
+   "explanation": "With the access policy model, anyone with Contributor rights on the control plane can write an access policy that grants themselves data-plane access. With the Azure RBAC model, data-plane access is granted only through role assignments, which Key Vault Contributor can't create. Purge protection and firewall rules don't control authorization, and Key Vault Reader would stop operators from managing the vault.",
+   "reason": "Under Azure RBAC, Key Vault Contributor can't grant itself data-plane access as it can by editing access policies.",
+   "optionReasons": [
+    "Protects against permanent deletion; it doesn't restrict who can read secrets.",
+    "Limits network sources, not which identities are authorized.",
+    "Correct: data-plane access then requires a role assignment that operators can't create.",
+    "Read-only metadata; operators could no longer manage networking or diagnostics."
+   ],
+   "learn": {
+    "title": "Key Vault access model overview",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#key-vault-access-model-overview"
+   },
+   "hint": {
+    "text": "Key Vault has two authorization models for the data plane. In one of them, data-plane permissions are stored as a property of the vault, so anyone who can modify the vault's properties can also edit those permissions. In the other, data-plane access is granted only by role assignments, which require separate authorization permissions. Ask which model lets a control-plane manager escalate to secret access.",
+    "links": [
+     {
+      "title": "Key Vault access model overview",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#key-vault-access-model-overview"
+     },
+     {
+      "title": "Using Azure RBAC secret, key, and certificate permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#using-azure-rbac-secret-key-and-certificate-permissions-with-key-vault"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q4",
+   "section": "main",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Your company has an Azure subscription named <b>Sub1</b>. Three engineers occasionally need the Owner role on Sub1.</p><p>You need to ensure that the engineers have Owner permissions only when they need them, and that each use requires approval and multifactor authentication.</p><p>What should you configure?</p>",
+   "options": [
+    "A permanent active Owner assignment and a Conditional Access policy that requires MFA",
+    "A CanNotDelete resource lock on Sub1",
+    "A recurring access review of the Owner role",
+    "An eligible Owner assignment in Microsoft Entra Privileged Identity Management (PIM) with role settings that require approval and MFA on activation"
+   ],
+   "correct": 3,
+   "explanation": "PIM eligible assignments give just-in-time access: the engineer must activate the role, and role settings can require approval, justification and MFA. A permanent active assignment leaves standing access. Locks don't grant or limit role permissions in this way, and access reviews only check whether assignments are still needed.",
+   "reason": "PIM eligible assignments provide just-in-time activation with approval and MFA.",
+   "optionReasons": [
+    "Standing access remains; MFA at sign-in doesn't make access just-in-time.",
+    "Blocks deletions for everyone; it doesn't control when someone has Owner rights.",
+    "Reviews existing assignments periodically; it doesn't require approval per use.",
+    "Correct: the role is usable only after an approved, MFA-protected activation."
+   ],
+   "learn": {
+    "title": "What is Privileged Identity Management? Terminology",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#terminology"
+   },
+   "hint": {
+    "text": "Least-privilege administration aims to remove standing access. A role assignment can be one the user always holds, or one the user must take action to use, for a limited time, after meeting the conditions you set (such as MFA, justification or approval). Look for the service that manages that second type of assignment for Azure resource roles.",
+    "links": [
+     {
+      "title": "PIM: what does it do?",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#what-does-it-do"
+     },
+     {
+      "title": "PIM terminology: eligible and active",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#terminology"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q5",
+   "section": "main",
+   "domain": "idn",
+   "type": "match",
+   "difficulty": "hard",
+   "stem": "<p>Your organization uses Microsoft Entra Agent ID. You plan Conditional Access policies for agents that use different access patterns.</p><p>Match each agent access pattern to the Conditional Access assignment that the policy must target. Each value may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Users and groups (the signed-in user)",
+    "Agent identities or an agent identity blueprint",
+    "Agent users (under Agents)",
+    "Workload identities (service principals)",
+    "Directory roles"
+   ],
+   "targets": [
+    {
+     "text": "An agent reads a user's mailbox on behalf of the signed-in user (on-behalf-of flow).",
+     "correct": 0
+    },
+    {
+     "text": "An autonomous agent runs on a schedule and calls an API by using its own agent identity, with no user present.",
+     "correct": 1
+    },
+    {
+     "text": "An agent has its own user account with a mailbox and works as a digital team member.",
+     "correct": 2
+    }
+   ],
+   "explanation": "In the on-behalf-of flow the signed-in user is the token subject, so policies assigned to users apply. In app-only access the agent identity is the subject, so the policy targets agent identities or the blueprint they were created from. An agent's user account is targeted by selecting agent users under Agents; policies scoped through the Users assignment don't apply to agent user accounts.",
+   "reason": "Conditional Access targets the token subject: the user for OBO, the agent identity for app-only, and the agent user for agent-user access.",
+   "learn": {
+    "title": "Conditional Access for agents: agent access patterns",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#agent-access-patterns"
+   },
+   "hint": {
+    "text": "Conditional Access evaluates the subject of the access token being issued. Work out, for each pattern, who the token is issued to: a human user, the agent's own identity, or a user account that belongs to the agent. Also note the documented limitation that policies assigned through the normal user assignment don't reach agent user accounts.",
+    "links": [
+     {
+      "title": "Conditional Access for agents: agent access patterns",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#agent-access-patterns"
+     },
+     {
+      "title": "Conditional Access for agents: boundaries and limitations",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#boundaries-and-limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q6",
+   "section": "main",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your Microsoft Entra tenant uses the default user consent settings. A security review finds that users consented to several unverified multitenant apps that request access to their mail and files.</p><p>You need to allow users to consent only to apps from verified publishers and only for permissions that you classify as low impact. Users must still be able to request admin approval for other apps.</p><p>What should you configure?</p>",
+   "options": [
+    "Set user consent to <b>Allow user consent for apps from verified publishers, for selected permissions</b>, classify the low-impact permissions, and enable the admin consent workflow.",
+    "Set user consent to <b>Do not allow user consent</b> and assign all users the Application Developer role.",
+    "Keep <b>Allow user consent for apps</b> and create a Conditional Access policy that requires MFA for all cloud apps.",
+    "Set <b>Assignment required</b> to No on every enterprise application and enable the admin consent workflow."
+   ],
+   "correct": 0,
+   "explanation": "The verified-publisher setting (microsoft-user-default-low) allows user consent only for apps from verified publishers or registered in the tenant, and only for permissions classified as low impact. The admin consent workflow lets users request approval for anything else. Disabling consent entirely and handing out developer roles is overly broad, MFA doesn't limit what users consent to, and Assignment required doesn't restrict consent scope.",
+   "reason": "The verified-publisher, selected-permissions setting plus permission classification and the admin consent workflow meet every requirement.",
+   "optionReasons": [
+    "Correct: limits consent to verified publishers and low-impact permissions, with a request path for everything else.",
+    "Blocks user consent but the developer role grants unrelated app-management rights.",
+    "Any app could still be consented to; MFA doesn't restrict permissions.",
+    "Assignment settings don't limit which permissions users can grant."
+   ],
+   "learn": {
+    "title": "Configure how users consent to applications",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent#configure-user-consent-settings"
+   },
+   "hint": {
+    "text": "User consent is governed by permission grant policies. Microsoft recommends allowing user consent only for apps from verified publishers, and one of the built-in policies also limits consent to the permissions you have classified as low impact. For anything users can't consent to themselves, a separate feature lets them ask an administrator to review the request.",
+    "links": [
+     {
+      "title": "Configure user consent settings",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent#configure-user-consent-settings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q7",
+   "section": "main",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You run a batch workload on a pool of Azure virtual machines that are deleted and re-created several times a day. Every VM must access the same storage account by using Microsoft Entra authentication.</p><p>You need a credential-free identity whose role assignments survive when VMs are re-created. The solution must minimize administrative effort.</p><p>What should you use?</p>",
+   "options": [
+    "A user-assigned managed identity assigned to every VM",
+    "A system-assigned managed identity on each VM",
+    "An app registration with a client secret stored in Azure Key Vault",
+    "The storage account access key stored as a VM extension setting"
+   ],
+   "correct": 0,
+   "explanation": "A user-assigned managed identity is a standalone resource with its own life cycle. It can be attached to many VMs and keeps its role assignments when the VMs are deleted. A system-assigned identity is deleted with each VM, so its role assignments must be recreated every time. Client secrets and account keys are credentials that must be managed.",
+   "reason": "A user-assigned managed identity has an independent life cycle and can be shared across VMs.",
+   "optionReasons": [
+    "Correct: one shared identity whose permissions persist across VM rebuilds.",
+    "Deleted with each VM, so role assignments would have to be recreated constantly.",
+    "Still a secret to rotate and protect.",
+    "Shared Key access is a credential with full account access, not Entra authentication."
+   ],
+   "learn": {
+    "title": "Differences between system-assigned and user-assigned managed identities",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview#differences-between-system-assigned-and-user-assigned-managed-identities"
+   },
+   "hint": {
+    "text": "Managed identities come in two flavours that differ in life cycle and sharing. One is created as part of a single resource and disappears with it; the other is an independent Azure resource you attach to resources. Think about what happens to role assignments when the compute resource is deleted and recreated many times a day.",
+    "links": [
+     {
+      "title": "Managed identity types: differences",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview#differences-between-system-assigned-and-user-assigned-managed-identities"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "section": "main",
+   "domain": "idn",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>You are writing a custom Azure Policy definition. New and updated storage accounts that allow Shared Key authorization must be <b>blocked</b>. Storage accounts must be evaluated even when the <code>allowSharedKeyAccess</code> property has never been set.</p><p>The exhibit shows an existing account that has never had the property set.</p><p>How should you complete the policy rule? Select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">\"policyRule\": {\n  \"if\": {\n    \"allOf\": [\n      { \"field\": \"type\", \"equals\": \"Microsoft.Storage/storageAccounts\" },\n      { \"field\": \"Microsoft.Storage/storageAccounts/allowSharedKeyAccess\",\n        \"{{0}}\": false }\n    ]\n  },\n  \"then\": { \"effect\": \"{{1}}\" }\n}</pre>",
+   "dropdowns": [
+    {
+     "label": "Condition operator",
+     "options": [
+      "equals",
+      "notEquals",
+      "exists"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Effect",
+     "options": [
+      "audit",
+      "deny",
+      "append",
+      "auditIfNotExists"
+     ],
+     "correct": 1
+    }
+   ],
+   "explanation": "A storage account permits Shared Key when allowSharedKeyAccess is null or true, so the condition must match any value other than false; notEquals false does that. The deny effect blocks create and update requests that match. Audit only reports, append adds fields, and auditIfNotExists evaluates a related resource rather than the resource's own property.",
+   "reason": "notEquals false catches null and true, and deny blocks the request.",
+   "learn": {
+    "title": "Azure Policy definitions effect basics",
+    "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
+   },
+   "hint": {
+    "text": "A storage account accepts Shared Key requests when the property is true <i>or</i> has never been set (null), so the condition has to match every value except the one that disables it. Then choose the effect that rejects the create or update request, rather than one that only reports non-compliance or evaluates a child or extension resource.",
+    "links": [
+     {
+      "title": "Azure Policy: interchanging effects",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics#interchanging-effects"
+     },
+     {
+      "title": "Prevent Shared Key authorization",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Storage account configuration (az storage account show)",
+     "type": "code",
+     "content": "$ az storage account show -n stlegacy01 -g rg-data --query \"{name:name, allowSharedKeyAccess:allowSharedKeyAccess}\"\n{\n  \"allowSharedKeyAccess\": null,\n  \"name\": \"stlegacy01\"\n}"
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "section": "main",
+   "domain": "idn",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>You manage a resource group named <b>RG-Data</b> that contains a storage account named <b>stdata1</b>.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "A CanNotDelete lock on stdata1 prevents users from deleting blobs through the Blob service data-plane API.",
+     "correct": false
+    },
+    {
+     "text": "A ReadOnly lock on stdata1 prevents users from listing the storage account keys.",
+     "correct": true
+    },
+    {
+     "text": "A lock applied to RG-Data also applies to a storage account that you add to RG-Data next month.",
+     "correct": true
+    }
+   ],
+   "explanation": "Locks apply only to control-plane operations, so data-plane requests such as deleting a blob aren't blocked. Listing account keys is a POST operation on the control plane, which a ReadOnly lock blocks. Locks applied at a parent scope are inherited by all resources in that scope, including resources added later.",
+   "reason": "Locks don't block data-plane calls, ReadOnly blocks the List Keys POST, and locks are inherited by new child resources.",
+   "learn": {
+    "title": "Lock your Azure resources: considerations",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#considerations-before-applying-your-locks"
+   },
+   "hint": {
+    "text": "Management locks act on Azure Resource Manager (the management endpoint), not on the service's own data endpoint. Some operations that look like reads are actually POST requests to Resource Manager. Locks set at a parent scope flow down to every resource in that scope, now and in the future.",
+    "links": [
+     {
+      "title": "Lock inheritance",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#lock-inheritance"
+     },
+     {
+      "title": "Understand scope of locks",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#understand-scope-of-locks"
+     },
+     {
+      "title": "Considerations before applying your locks",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#considerations-before-applying-your-locks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q10",
+   "section": "main",
+   "domain": "idn",
+   "type": "sequence",
+   "difficulty": "medium",
+   "stem": "<p>A production key vault named <b>kv-prod</b> uses the vault access policy permission model. Three applications read secrets from kv-prod by using managed identities.</p><p>You need to move kv-prod to the Azure role-based access control permission model without interrupting the applications.</p><p>Which four actions should you perform in sequence?</p>",
+   "actions": [
+    "Review the existing access policies and map each identity's permissions to built-in Key Vault data-plane roles.",
+    "Assign the mapped data-plane roles to the managed identities at the kv-prod scope.",
+    "Change the kv-prod permission model to Azure role-based access control.",
+    "Verify that each application can still read its secrets.",
+    "Assign the Key Vault Contributor role to each managed identity.",
+    "Enable purge protection on kv-prod."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Setting the Azure RBAC permission model invalidates all access policies, so equivalent role assignments must exist before the switch to avoid an outage. Map permissions to data-plane roles, assign them, switch the model, then test. Key Vault Contributor is a control-plane role that grants no secret access, and purge protection is unrelated to authorization.",
+   "reason": "Create equivalent RBAC assignments before switching, because the switch invalidates access policies.",
+   "learn": {
+    "title": "Enable Azure RBAC permissions on Key Vault",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#using-azure-rbac-secret-key-and-certificate-permissions-with-key-vault"
+   },
+   "hint": {
+    "text": "When a vault changes permission model, permissions granted by the old model stop working at once. To avoid an outage, the new grants must already be in place when the switch happens. Only data-plane roles let an identity read secret values; control-plane roles manage the vault resource.",
+    "links": [
+     {
+      "title": "Using Azure RBAC permissions with Key Vault",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#using-azure-rbac-secret-key-and-certificate-permissions-with-key-vault"
+     },
+     {
+      "title": "Built-in roles for Key Vault data plane operations",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide#azure-built-in-roles-for-key-vault-data-plane-operations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "section": "main",
+   "domain": "idn",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>An access review shows that 14 users hold <b>permanent active</b> Owner assignments on production subscriptions, but most of them need Owner rights only a few times a month.</p><p>You need to reduce standing privileged access and make sure that unneeded assignments are removed over time.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Convert the permanent active Owner assignments to eligible assignments in Privileged Identity Management.",
+    "Configure recurring access reviews for the Owner role assignments.",
+    "Apply ReadOnly locks to the production subscriptions.",
+    "Assign the users the Global Administrator role so they can elevate when needed.",
+    "Enable soft delete on all production key vaults."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "explanation": "Eligible assignments remove standing access, because users must activate the role when needed. Access reviews periodically confirm whether each assignment is still required and remove those that aren't. ReadOnly locks would break normal operations, Global Administrator increases privilege, and soft delete doesn't affect role assignments.",
+   "reason": "Eligible PIM assignments remove standing access, and access reviews remove assignments no longer needed.",
+   "optionReasons": [
+    "Correct: access exists only after activation.",
+    "Correct: owners must re-justify assignments periodically.",
+    "Blocks all changes, including legitimate ones; it doesn't reduce privilege.",
+    "Grants far more privilege, the opposite of the goal.",
+    "Recovery feature for vault objects; unrelated to role assignments."
+   ],
+   "learn": {
+    "title": "PIM: what does it do?",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#what-does-it-do"
+   },
+   "hint": {
+    "text": "Two different problems are described: people <i>holding</i> privilege all the time, and assignments that nobody revisits. PIM addresses the first by changing how an assignment is used, and it includes a governance feature that periodically asks whether each assignment is still needed.",
+    "links": [
+     {
+      "title": "PIM: what does it do?",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#what-does-it-do"
+     },
+     {
+      "title": "PIM terminology",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#terminology"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You set <b>Allow storage account key access</b> to <b>Disabled</b> on a storage account named <b>stmedia</b>. A partner app downloads blobs from stmedia by using shared access signatures.</p><p>You need the partner app to keep using a SAS after the change.</p><p>Which type of SAS should the app use?</p>",
+   "options": [
+    "An account SAS",
+    "A service SAS that references a stored access policy",
+    "A user delegation SAS",
+    "A service SAS signed with the secondary key"
+   ],
+   "correct": 2,
+   "explanation": "A user delegation SAS is secured with Microsoft Entra credentials, so Blob Storage still accepts it when Shared Key access is disallowed. Account SAS and service SAS tokens, including those tied to stored access policies or signed with either key, are authorized with Shared Key and are rejected.",
+   "reason": "Only a user delegation SAS is authorized with Microsoft Entra ID instead of Shared Key.",
+   "optionReasons": [
+    "Signed with an account key, so it's denied when Shared Key is disallowed.",
+    "A stored access policy doesn't change the fact that the token is signed with the account key.",
+    "Correct: signed with a user delegation key obtained through Microsoft Entra ID.",
+    "Either account key is still Shared Key authorization."
+   ],
+   "learn": {
+    "title": "Understand how disallowing Shared Key affects SAS tokens",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent#understand-how-disallowing-shared-key-affects-sas-tokens"
+   },
+   "hint": {
+    "text": "Every SAS is signed by something. Some SAS types are signed with an account access key, which makes them a form of Shared Key authorization. Another type is signed with a key that the caller obtains by authenticating with Microsoft Entra ID. Ask which signing method still works when key-based authorization is switched off.",
+    "links": [
+     {
+      "title": "How disallowing Shared Key affects SAS tokens",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent#understand-how-disallowing-shared-key-affects-sas-tokens"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q13",
+   "section": "main",
+   "domain": "net",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>Before you disallow Shared Key authorization on a storage account, you send its blob resource logs to a Log Analytics workspace. You need a query that lists the clients that sent requests authorized with an account key or a SAS in the last seven days, so you can migrate them to Microsoft Entra ID.</p><p>How should you complete the query?</p>",
+   "template": "<pre class=\"code\">StorageBlobLogs\n| where AuthenticationType in ({{0}})\n    and TimeGenerated &gt; ago(7d)\n| summarize count() by {{1}}, UserAgentHeader, AccountName\n| top 10 by count_ desc</pre>",
+   "dropdowns": [
+    {
+     "label": "Authentication types",
+     "options": [
+      "\"OAuth\"",
+      "\"AccountKey\", \"SAS\"",
+      "\"Anonymous\"",
+      "\"OAuth\", \"SAS\""
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Client column",
+     "options": [
+      "CallerIpAddress",
+      "OperationName",
+      "StatusCode",
+      "Uri"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "Requests authorized with Shared Key appear with AuthenticationType AccountKey, and SAS requests appear as SAS. Grouping by CallerIpAddress together with the user agent identifies which clients to migrate. OAuth requests already use Microsoft Entra ID, and operation or status columns don't identify clients.",
+   "reason": "Filter on AccountKey and SAS and group by CallerIpAddress to find the clients.",
+   "learn": {
+    "title": "Analyze logs to identify clients that authorize with Shared Key or SAS",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent#analyze-logs-to-identify-clients-that-are-authorizing-requests-with-shared-key-or-sas"
+   },
+   "hint": {
+    "text": "Storage resource logs record how each request was authorized. Requests signed with the account key and requests carrying a shared access signature are logged with different values from requests that present a Microsoft Entra token. To find the clients, group by a column that identifies where the request came from, not what it did.",
+    "links": [
+     {
+      "title": "Detect the type of authorization used by client applications",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent#detect-the-type-of-authorization-used-by-client-applications"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Storage account diagnostic setting",
+     "type": "text",
+     "content": "Diagnostic setting: diag-st-media\nCategories: StorageRead, StorageWrite, StorageDelete (blob)\nDestination: Log Analytics workspace law-sec (resource-specific tables)\nRetention: 30 days"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>You enable on-upload malware scanning in Microsoft Defender for Storage for a storage account that receives files from customers.</p><p>When a file is found to be malicious, an Azure Functions app must move it to a quarantine container within seconds. The trigger must not rely on data that users with tag permissions can change.</p><p>Which scan result method should trigger the function?</p>",
+   "options": [
+    "Blob index tags",
+    "The StorageMalwareScanningResults table in Log Analytics",
+    "A weekly Defender for Cloud compliance report",
+    "Event Grid events"
+   ],
+   "correct": 3,
+   "explanation": "Event Grid delivers scan results in near real time and can trigger Functions directly, which makes it the recommended method for low-latency automation. Blob index tags aren't tamper-resistant, so they shouldn't be the only security control. Log Analytics suits auditing and investigations rather than immediate response, and compliance reports aren't per-file events.",
+   "reason": "Event Grid gives near-real-time, tamper-resistant scan events that can trigger a function.",
+   "optionReasons": [
+    "Users with tag permissions can change tags, so they're not tamper-resistant.",
+    "Best for auditing and history; not built for second-level automation.",
+    "Not a per-file event and far too slow.",
+    "Correct: near-real-time events that can invoke Azure Functions."
+   ],
+   "learn": {
+    "title": "Malware scan results",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#malware-scan-results"
+   },
+   "hint": {
+    "text": "Defender for Storage can publish malware scan results in several ways, each with a different purpose: quick filtering on the blob itself, alerts for analysts, events for automation, and a queryable log for audits. The documentation warns that one of these isn't tamper-resistant. Pick the method designed for low-latency, event-driven workflows.",
+    "links": [
+     {
+      "title": "Malware scan results",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#malware-scan-results"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q15",
+   "section": "main",
+   "domain": "net",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>You plan to enable malware scanning in Microsoft Defender for Storage on several storage accounts.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "Blobs that are encrypted at rest with customer-managed keys (CMK) can be scanned.",
+     "correct": true
+    },
+    {
+     "text": "Blobs that were encrypted on the client before upload can be scanned.",
+     "correct": false
+    },
+    {
+     "text": "On-upload malware scanning is supported for Azure Files shares.",
+     "correct": false
+    }
+   ],
+   "explanation": "Encryption at rest with CMK is handled by Azure Storage, so the scanner can read the content. Client-side encrypted blobs can't be decrypted by the service, so malware inside them goes undetected. On-upload scanning isn't supported for Azure Files.",
+   "reason": "CMK at rest is supported; client-side encryption and on-upload scanning for Azure Files aren't.",
+   "learn": {
+    "title": "Malware scanning: supported content and limitations",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#supported-content-and-limitations"
+   },
+   "hint": {
+    "text": "The scanner reads content through Azure Storage, so it works only when the service itself can decrypt the data. Compare encryption that the service performs with your key against encryption that the client applies before upload. Also check the limitations list for which storage services support scanning on upload.",
+    "links": [
+     {
+      "title": "Supported content and limitations",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#supported-content-and-limitations"
+     },
+     {
+      "title": "Scenarios where malware scanning is ineffective",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#scenarios-where-malware-scanning-is-ineffective"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You need to configure server-level auditing for an Azure SQL Database logical server named <b>sql-fin</b>. Audit logs must be written to a storage account named <b>staudit</b> that allows access only from selected virtual networks.</p><p>Auditing fails to write to staudit. staudit is a <b>general-purpose v1</b> account.</p><p>What should you do first?</p>",
+   "options": [
+    "Upgrade staudit to a general-purpose v2 storage account.",
+    "Change staudit to a Premium page blob account.",
+    "Disable the staudit firewall and allow all networks.",
+    "Configure auditing to write to a Recovery Services vault."
+   ],
+   "correct": 0,
+   "explanation": "To write audit logs to a storage account behind a virtual network or firewall, the account must be general-purpose v2. General-purpose v1 and legacy Blob Storage accounts must be upgraded first. Opening the firewall breaks the network requirement, page blob accounts aren't the documented target, and a Recovery Services vault isn't an audit destination.",
+   "reason": "Auditing to a storage account behind a firewall or VNet requires general-purpose v2.",
+   "optionReasons": [
+    "Correct: GPv2 is required for audit writes behind a firewall or VNet.",
+    "Not a supported fix; audit logs are written to append blobs in standard GPv2 or BlockBlobStorage.",
+    "Violates the requirement to restrict network access.",
+    "Not a supported audit destination (storage, Log Analytics or Event Hubs)."
+   ],
+   "learn": {
+    "title": "Auditing for Azure SQL Database: remarks",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview#remarks"
+   },
+   "hint": {
+    "text": "SQL auditing can send logs to Azure Storage, Log Analytics or Event Hubs. When the target storage account is locked down with firewall or virtual-network rules, the documentation sets a requirement on the <i>kind</i> of storage account that can receive the audit logs. Check the account kind in the scenario against that requirement.",
+    "links": [
+     {
+      "title": "Auditing for Azure SQL Database: remarks",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview#remarks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>Azure SQL Database auditing is enabled on <b>sqldb1</b> and sends logs to Log Analytics. Users sign in with both SQL logins and Microsoft Entra accounts.</p><p>An investigator needs to review <b>failed sign-in attempts</b> made with Microsoft Entra accounts. The SQL audit logs show failed SQL logins but no failed Entra sign-ins.</p><p>Where should the investigator look?</p>",
+   "options": [
+    "The sqldb1 audit log in Azure Storage instead of Log Analytics",
+    "The Microsoft Entra sign-in logs",
+    "The Azure Activity log of the logical server",
+    "SQL vulnerability assessment results"
+   ],
+   "correct": 1,
+   "explanation": "With Microsoft Entra authentication, credentials are verified before the request reaches the database, so failed attempts never reach sqldb1 and aren't in the SQL audit log. They're recorded in the Microsoft Entra sign-in logs. Changing the audit destination won't add the events, the Activity log covers control-plane operations, and vulnerability assessment doesn't record sign-ins.",
+   "reason": "Failed Entra sign-ins never reach the database, so they're only in the Microsoft Entra sign-in logs.",
+   "optionReasons": [
+    "Same audit events, different destination; failed Entra sign-ins still aren't recorded.",
+    "Correct: Entra validates credentials before the database is reached.",
+    "Records management operations on the server, not database sign-ins.",
+    "A configuration scan; it doesn't log sign-in attempts."
+   ],
+   "learn": {
+    "title": "Auditing for Azure SQL Database: remarks",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview#remarks"
+   },
+   "hint": {
+    "text": "Consider where credentials are checked for each authentication type. For SQL logins the database itself validates the password, so the attempt is visible to database auditing. For directory accounts, validation happens before the gateway forwards the connection to the database. An event the database never sees can't be in its audit log.",
+    "links": [
+     {
+      "title": "Auditing for Azure SQL Database: remarks",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview#remarks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "section": "main",
+   "domain": "net",
+   "type": "match",
+   "difficulty": "medium",
+   "stem": "<p>You use Azure Virtual Network Manager security admin rules together with network security groups (NSGs) that application teams manage.</p><p>Match each requirement to the security admin rule action that meets it. Each value may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Allow",
+    "Always Allow",
+    "Deny",
+    "No security admin rule; use an NSG rule only"
+   ],
+   "targets": [
+    {
+     "text": "Block inbound TCP 3389 from the internet to every VNet in the network group, even if an application team adds an NSG rule that allows it.",
+     "correct": 2
+    },
+    {
+     "text": "Make sure monitoring traffic from the central SOC subnet always reaches every VNet, even if an NSG denies it.",
+     "correct": 1
+    },
+    {
+     "text": "Permit HTTPS from the hub, but let each application team decide in its own NSG whether to block it.",
+     "correct": 0
+    }
+   ],
+   "explanation": "Security admin rules are evaluated before NSGs. Deny stops the traffic before NSGs are evaluated. Always Allow delivers the traffic and ends evaluation, so NSG rules can't deny it. Allow permits the traffic at the admin layer and then lets NSG rules handle it.",
+   "reason": "Deny and Always Allow end evaluation at the admin rule; Allow hands the decision to NSGs.",
+   "learn": {
+    "title": "How security admin rules work",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#how-security-admin-rules-work"
+   },
+   "hint": {
+    "text": "Security admin rules sit above NSGs and are evaluated first. Two of the actions end evaluation at the admin layer, one by delivering the traffic and one by stopping it, so NSG rules never get a say. The third action lets the traffic through the admin layer but still lets the NSG decide.",
+    "links": [
+     {
+      "title": "How security admin rules work",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#how-security-admin-rules-work"
+     },
+     {
+      "title": "Security admin fields: action",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#security-admin-fields"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You deploy an Azure Virtual Network Manager security admin configuration with a rule that <b>denies</b> inbound TCP 445 to a network group. The network group contains VNet1, VNet2 and VNet3. The exhibit shows the members of the network group. All three VNets are in the same region.</p><p>Testing shows that the deny rule is enforced on VNet1 and VNet2 but not on VNet3.</p><p>What is the most likely cause?</p>",
+   "options": [
+    "Security admin rules require an NSG to be associated with every subnet in VNet3.",
+    "The security admin configuration hasn't been deployed to the region of VNet3.",
+    "By default, security admin rules aren't applied to virtual networks that contain SQL Managed Instance.",
+    "Deny rules are evaluated after NSG rules, so an NSG in VNet3 overrides them."
+   ],
+   "correct": 2,
+   "explanation": "Services with network intent policies, such as Azure SQL Managed Instance and Azure Databricks, cause security admin rules to skip the virtual network by default. You can request enablement, and the AllowRulesOnly setting applies only Allow rules. Security admin rules don't depend on NSGs and are evaluated before NSG rules. The scenario deploys the same configuration, and the other VNets show it works.",
+   "reason": "VNets containing SQL Managed Instance are skipped by security admin rules by default because of the network intent policy.",
+   "optionReasons": [
+    "Security admin rules don't depend on NSGs.",
+    "Possible in general, but the scenario points to a VNet-specific service exception.",
+    "Correct: the network intent policy causes the VNet to be skipped.",
+    "Security admin rules are evaluated before NSGs, not after."
+   ],
+   "learn": {
+    "title": "Nonapplication of security admin rules",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#nonapplication-of-security-admin-rules"
+   },
+   "hint": {
+    "text": "Some Azure services require specific network behavior and enforce it with a network intent policy. Security admin rules respect those requirements by not applying at all to certain virtual networks, or to certain subnets, depending on the service. Check the documented exceptions against what's different about the VNet that isn't enforced.",
+    "links": [
+     {
+      "title": "Nonapplication of security admin rules",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#nonapplication-of-security-admin-rules"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Network group NG-Prod members",
+     "type": "html",
+     "content": "<table><thead><tr><th>Virtual network</th><th>Region</th><th>Notable resources</th></tr></thead><tbody><tr><td>VNet1</td><td>West Europe</td><td>VMs, App Service integration subnet</td></tr><tr><td>VNet2</td><td>West Europe</td><td>VMs, private endpoints</td></tr><tr><td>VNet3</td><td>West Europe</td><td>Azure SQL Managed Instance (delegated subnet)</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "section": "main",
+   "domain": "net",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>You deploy Azure Firewall Premium in a hub VNet. All outbound internet traffic from spoke VNets is routed through the firewall.</p><p>You need to: detect and block known malware command-and-control patterns in <b>HTTPS</b> traffic, and allow access to <code>www.contoso.com/partners/*</code> while blocking other paths on www.contoso.com.</p><p>Which three features should you configure? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "TLS inspection",
+    "IDPS in Alert and deny mode",
+    "URL filtering in application rules",
+    "A DNAT rule for www.contoso.com",
+    "Forced tunneling to on-premises"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "completeSolution": false,
+   "explanation": "IDPS detects malicious patterns such as C2 traffic and can block them, but it needs TLS inspection to see inside HTTPS. URL filtering matches the full URL path, and for HTTPS it also relies on TLS inspection. DNAT is for inbound traffic and forced tunneling changes routing only.",
+   "reason": "TLS inspection decrypts HTTPS so IDPS and URL filtering can inspect it.",
+   "optionReasons": [
+    "Correct: decrypts outbound HTTPS so it can be inspected.",
+    "Correct: signature-based detection that can alert and block.",
+    "Correct: filters on the full URL, including the path.",
+    "DNAT translates inbound traffic; it doesn't filter outbound paths.",
+    "Changes where traffic goes, not how it's inspected."
+   ],
+   "learn": {
+    "title": "Azure Firewall Premium features",
+    "url": "https://learn.microsoft.com/en-us/azure/firewall/premium-features"
+   },
+   "hint": {
+    "text": "Without decryption, a firewall sees only the destination name of encrypted web traffic, not its path or payload. Premium adds a decryption capability that other Premium features depend on for HTTPS. One of those features looks for known malicious signatures and can block them, and another extends name-based filtering to the full URL.",
+    "links": [
+     {
+      "title": "Firewall Premium: TLS inspection",
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/premium-features#tls-inspection"
+     },
+     {
+      "title": "Firewall Premium: IDPS",
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/premium-features#idps"
+     },
+     {
+      "title": "Firewall Premium: URL filtering",
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/premium-features#url-filtering"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q21",
+   "section": "main",
+   "domain": "net",
+   "type": "dropdown",
+   "difficulty": "easy",
+   "stem": "<p>You create private endpoints for several PaaS resources in VNet1 and want Azure to create the DNS records automatically in Azure Private DNS zones.</p><p>Which private DNS zone should you use for each resource?</p>",
+   "template": "<table class=\"ddt\"><tr><th>Resource (subresource)</th><th>Private DNS zone</th></tr>\n<tr><td>Storage account (blob)</td><td>{{0}}</td></tr>\n<tr><td>Key vault (vault)</td><td>{{1}}</td></tr>\n<tr><td>Azure SQL Database logical server (sqlServer)</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Storage blob",
+     "options": [
+      "privatelink.blob.core.windows.net",
+      "privatelink.storage.azure.net",
+      "blob.core.windows.net"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Key vault",
+     "options": [
+      "privatelink.vault.azure.net",
+      "privatelink.vaultcore.azure.net",
+      "privatelink.keyvault.azure.com"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Azure SQL Database",
+     "options": [
+      "privatelink.sql.azure.net",
+      "privatelink.sqlserver.windows.net",
+      "privatelink.database.windows.net"
+     ],
+     "correct": 2
+    }
+   ],
+   "explanation": "The recommended zone names are privatelink.blob.core.windows.net for blob, privatelink.vaultcore.azure.net for Key Vault and privatelink.database.windows.net for Azure SQL Database. Automatic record creation only works with these recommended names. Overriding a public zone such as blob.core.windows.net breaks resolution of other public resources.",
+   "reason": "Use the documented privatelink zone for each service so records are created automatically.",
+   "learn": {
+    "title": "Azure Private Endpoint private DNS zone values",
+    "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+   },
+   "hint": {
+    "text": "Azure creates a CNAME on public DNS that redirects a service's name to a privatelink subdomain, and your private zone overrides that subdomain with the private IP. Zone names follow the service's public suffix with privatelink inserted. Note that Key Vault's zone is based on a different suffix from the one in vault URLs.",
+    "links": [
+     {
+      "title": "Azure services DNS zone configuration",
+      "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q22",
+   "section": "main",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Remote employees use a point-to-site VPN to reach on-premises line-of-business web apps. You need to replace the VPN with identity-centric access so that each app can have its own Conditional Access policy. Users must not need to start a VPN connection.</p><p>What should you implement?</p>",
+   "options": [
+    "Microsoft Entra Private Access with per-app Global Secure Access apps and a private network connector",
+    "Azure Bastion with native client support",
+    "An Azure Virtual WAN with a secured virtual hub",
+    "Azure Front Door with a WAF policy in front of the on-premises apps"
+   ],
+   "correct": 0,
+   "explanation": "Microsoft Entra Private Access replaces VPN access to private apps. The Global Secure Access client tunnels traffic, a private network connector brokers the connection to the internal resource, and each per-app Global Secure Access app is an enterprise application you can target with its own Conditional Access policy. Bastion is for VM RDP/SSH, Virtual WAN is network connectivity, and Front Door publishes apps to the internet.",
+   "reason": "Entra Private Access replaces the VPN, and per-app apps let each app have its own Conditional Access policy.",
+   "optionReasons": [
+    "Correct: VPN-less, identity-based access with per-app Conditional Access.",
+    "Provides RDP/SSH to VMs, not access to web apps.",
+    "Network transit and security; users would still need a VPN client.",
+    "Exposes the apps publicly; doesn't provide private, per-app Conditional Access tunnels."
+   ],
+   "learn": {
+    "title": "Learn about Microsoft Entra Private Access",
+    "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access"
+   },
+   "hint": {
+    "text": "Security Service Edge (SSE) moves access control from the network to identity. A client on the device tunnels traffic for resources you define as private, and a lightweight connector near the app brokers the connection. Defining resources as separate apps lets you attach different access policies to each.",
+    "links": [
+     {
+      "title": "Microsoft Entra Private Access: Quick Access and Global Secure Access apps",
+      "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access#quick-access-and-global-secure-access-apps"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q23",
+   "section": "main",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You plan to use just-in-time (JIT) VM access for Azure VMs in a subscription. Some VMs are reported as <b>Unsupported</b> on the JIT VM access page.</p><p>Microsoft Defender for Servers Plan 2 is enabled on the subscription. The unsupported VMs were deployed by using Azure Resource Manager.</p><p>What is the most likely reason they're unsupported?</p>",
+   "options": [
+    "The VMs don't have a public IP address.",
+    "The VMs have no network security group and aren't protected by an Azure Firewall.",
+    "The VMs use a user-assigned managed identity.",
+    "The VMs aren't onboarded to Azure Arc."
+   ],
+   "correct": 1,
+   "explanation": "JIT works by opening and closing rules on an NSG or Azure Firewall, so a VM with neither is listed as unsupported. Classic deployment would also make a VM unsupported, but these VMs use Resource Manager. A public IP isn't required, managed identities are unrelated, and Azure VMs don't need Azure Arc.",
+   "reason": "JIT needs an NSG or Azure Firewall to open ports on request.",
+   "optionReasons": [
+    "JIT can protect VMs reached through a firewall or private network; a public IP isn't required.",
+    "Correct: JIT has nothing to configure without an NSG or Azure Firewall.",
+    "Identity configuration doesn't affect JIT support.",
+    "Arc is for machines outside Azure; native Azure VMs don't need it."
+   ],
+   "learn": {
+    "title": "Enable just-in-time access",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access#work-with-jit-vm-access-using-microsoft-defender-for-cloud"
+   },
+   "hint": {
+    "text": "Just-in-time access doesn't install anything on the VM; it controls network access by adding and removing allow rules for a limited time. Ask where those rules are written, and what happens if a VM has none of the network controls JIT knows how to modify.",
+    "links": [
+     {
+      "title": "JIT prerequisites",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access#prerequisites"
+     },
+     {
+      "title": "Work with JIT VM access in Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access#work-with-jit-vm-access-using-microsoft-defender-for-cloud"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q24",
+   "section": "main",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You deploy Windows Server 2025 Gen2 VMs with Trusted Launch, <b>Secure Boot</b> and <b>vTPM</b> enabled. Defender for Servers is enabled.</p><p>You need Microsoft Defender for Cloud to remotely validate that each VM booted in a healthy state and to raise an alert if attestation fails.</p><p>What should you do next?</p>",
+   "options": [
+    "Enable Azure Disk Encryption on the OS disk.",
+    "Enable just-in-time VM access.",
+    "Configure Azure Machine Configuration with the Windows security baseline.",
+    "Install the Guest Attestation extension on the VMs."
+   ],
+   "correct": 3,
+   "explanation": "Boot integrity monitoring needs Secure Boot, vTPM and the Guest Attestation extension. With all three, Defender for Cloud performs remote attestation and raises an alert when it fails. Disk encryption, JIT and Machine Configuration baselines address other risks and don't provide attestation.",
+   "reason": "Remote attestation requires the Guest Attestation extension in addition to Secure Boot and vTPM.",
+   "optionReasons": [
+    "Protects data at rest; doesn't attest boot integrity.",
+    "Controls management port exposure; unrelated to boot integrity.",
+    "Audits OS settings; doesn't perform vTPM-based attestation.",
+    "Correct: lets Defender for Cloud attest the boot chain using the vTPM."
+   ],
+   "learn": {
+    "title": "Trusted Launch: Microsoft Defender for Cloud integration",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch#microsoft-defender-for-cloud-integration"
+   },
+   "hint": {
+    "text": "The vTPM records measurements of the boot chain, but something inside the VM has to send them for remote attestation. Defender for Cloud issues a recommendation when a VM has Secure Boot and vTPM on but is missing the component that allows it to attest and monitor boot integrity.",
+    "links": [
+     {
+      "title": "Trusted Launch: vTPM",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch#vtpm"
+     },
+     {
+      "title": "Trusted Launch: Defender for Cloud integration",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch#microsoft-defender-for-cloud-integration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q25",
+   "section": "main",
+   "domain": "cmp",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>Your organization has Azure VMs and AWS EC2 instances connected to Microsoft Defender for Cloud. You want to use <b>agentless machine scanning</b>, which analyzes disk snapshots, to avoid installing more agents.</p><p>Which three findings can agentless scanning provide? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "Software vulnerabilities, through Defender Vulnerability Management",
+    "Plain-text secrets stored on the machines",
+    "Malware, when Defender for Servers Plan 2 is enabled",
+    "Real-time blocking of malicious processes as they start",
+    "Inbound network connections recorded in NSG flow logs"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "completeSolution": true,
+   "explanation": "Agentless scanning takes disk snapshots and analyzes them out of band for software inventory and vulnerabilities, plain-text secrets and, with Defender for Servers Plan 2, malware. Because it scans snapshots, it can't block processes at runtime, which is an EDR capability. Network flow data isn't part of disk scanning.",
+   "reason": "Snapshot-based scanning finds vulnerabilities, secrets and (with Plan 2) malware, but can't act at runtime.",
+   "optionReasons": [
+    "Correct: vulnerability assessment from the disk snapshot.",
+    "Correct: agentless secrets scanning.",
+    "Correct: malware scanning is available with Defender for Servers Plan 2.",
+    "Needs an endpoint agent running on the machine; snapshots can't block processes.",
+    "Network telemetry, not something found on a disk snapshot."
+   ],
+   "learn": {
+    "title": "Agentless machine scanning",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-agentless-data-collection"
+   },
+   "hint": {
+    "text": "Agentless scanning copies a VM's disks as snapshots and analyzes them out of band, then deletes the copy. Anything that can be found by reading the file system and OS configuration is in scope. Anything that requires watching the machine while it runs, or data that never lands on disk, isn't. Note also which finding depends on a specific plan.",
+    "links": [
+     {
+      "title": "Agentless scanning architecture",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-agentless-data-collection#agentless-scanning-architecture"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q26",
+   "section": "main",
+   "domain": "cmp",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>You plan to enable threat protection for AI services (the Defender for AI Services plan) in Microsoft Defender for Cloud for Azure OpenAI deployments in Microsoft Foundry.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "AI threat protection uses Azure AI Content Safety Prompt Shields and Microsoft threat intelligence to raise alerts such as jailbreak attempts.",
+     "correct": true
+    },
+    {
+     "text": "AI threat protection scans image and audio tokens as well as text tokens.",
+     "correct": false
+    },
+    {
+     "text": "Alerts from AI threat protection can be correlated with other incidents in the Microsoft Defender XDR portal.",
+     "correct": true
+    }
+   ],
+   "explanation": "Defender for Cloud's AI threat protection works with Prompt Shields and Microsoft threat intelligence to detect threats like jailbreak, data leakage and credential theft. It currently scans text tokens only. It integrates with Defender XDR so AI alerts can be correlated with other incidents.",
+   "reason": "It uses Prompt Shields and threat intelligence, scans text only, and integrates with Defender XDR.",
+   "learn": {
+    "title": "AI threat protection in Microsoft Defender for Cloud",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection"
+   },
+   "hint": {
+    "text": "Defender for AI Services is a workload protection plan that watches the prompts and responses of generative AI deployments. Read its availability table carefully: it lists which token types are scanned, and the overview explains which Microsoft detection technologies it builds on and where its alerts can be investigated.",
+    "links": [
+     {
+      "title": "AI threat protection: Defender XDR integration",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection#defender-xdr-integration"
+     },
+     {
+      "title": "AI threat protection: availability",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection#availability"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "section": "main",
+   "domain": "cmp",
+   "type": "yesno",
+   "difficulty": "hard",
+   "stem": "<p>You configure Microsoft Defender as an external threat detection provider for Copilot Studio custom agents in the <b>Production</b> Power Platform environment, and leave the default error behavior.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "The configuration automatically applies to new environments that you create later.",
+     "correct": false
+    },
+    {
+     "text": "If the provider doesn't return a decision within one second, the agent proceeds with the tool invocation.",
+     "correct": true
+    },
+    {
+     "text": "Agents in the environment that use classic (non-generative) orchestration are evaluated by the provider before each tool call.",
+     "correct": false
+    }
+   ],
+   "explanation": "External threat detection is configured per environment; there's no tenant-wide setting, so new environments must be configured separately. By default, if no decision arrives within one second the tool call is allowed; you can set the error behavior to block instead. External threat detection is only called for agents that use generative orchestration and is skipped for classic agents.",
+   "reason": "It's per environment, defaults to allow on timeout, and applies only to generative orchestration.",
+   "learn": {
+    "title": "Enable external threat detection for Copilot Studio agents",
+    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#how-it-works"
+   },
+   "hint": {
+    "text": "This real-time protection is called by the agent's orchestrator each time it's about to invoke a tool. Check three details in the documentation: the scope at which the integration is configured, what the agent does when the provider is slow or fails (and which setting changes that), and which kinds of agents trigger the call at all.",
+    "links": [
+     {
+      "title": "External threat detection: how it works",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#how-it-works"
+     },
+     {
+      "title": "Step 2: configure the threat detection system",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#step-2-configure-the-threat-detection-system"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "section": "main",
+   "domain": "cmp",
+   "type": "match",
+   "difficulty": "medium",
+   "stem": "<p>You configure guardrails for a model deployment in Microsoft Foundry that powers a retrieval-augmented agent.</p><p>Match each risk to the guardrail capability that addresses it. Each value may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Prompt Shields for user prompts",
+    "Prompt Shields for documents",
+    "Protected material detection",
+    "Groundedness detection",
+    "A custom blocklist"
+   ],
+   "targets": [
+    {
+     "text": "A user types instructions that try to make the model ignore its system message.",
+     "correct": 0
+    },
+    {
+     "text": "A retrieved web page contains hidden instructions that tell the agent to email data to an attacker.",
+     "correct": 1
+    },
+    {
+     "text": "Responses must never mention the code name of an unreleased product.",
+     "correct": 4
+    },
+    {
+     "text": "Answers must not contain claims that aren't supported by the retrieved source documents.",
+     "correct": 3
+    }
+   ],
+   "explanation": "Prompt Shields for user prompts detects direct jailbreak attempts, and Prompt Shields for documents detects indirect attacks embedded in grounding content. Custom blocklists block specific terms you define. Groundedness detection checks whether responses are supported by source material. Protected material detection targets known copyrighted text and isn't needed here.",
+   "reason": "Direct attacks, indirect attacks, specific terms and unsupported claims each have their own guardrail.",
+   "learn": {
+    "title": "Content filter types",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter#content-filter-types"
+   },
+   "hint": {
+    "text": "Distinguish attacks that arrive in the user's own message from attacks hidden in third-party content the model reads, such as documents or web pages. Classifiers can't know your confidential terms, so you supply them. A separate detector compares an answer with the source material it was given.",
+    "links": [
+     {
+      "title": "Prompt Shields: types of input attacks",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection#types-of-input-attacks"
+     },
+     {
+      "title": "Content filter types",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter#content-filter-types"
+     },
+     {
+      "title": "Groundedness detection: key terms",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/groundedness#key-terms"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q29",
+   "section": "main",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Several business units call the same Azure OpenAI deployment in Microsoft Foundry through Azure API Management. One unit's batch job regularly consumes the whole tokens-per-minute (TPM) quota and causes HTTP 429 errors for the others.</p><p>You need to cap token consumption per consuming application at the gateway.</p><p>What should you configure?</p>",
+   "options": [
+    "A semantic caching policy",
+    "A backend circuit breaker",
+    "An llm-token-limit policy keyed on the subscription ID",
+    "A Private Link connection to the Foundry resource"
+   ],
+   "correct": 2,
+   "explanation": "The LLM token limit policy enforces a TPM limit or token quota per counter key, such as the API Management subscription of each consuming app. Semantic caching reduces calls but doesn't cap usage. A circuit breaker stops sending to unhealthy backends, and Private Link secures the network path only.",
+   "reason": "llm-token-limit enforces per-consumer token limits at the gateway.",
+   "optionReasons": [
+    "Reuses similar completions; it doesn't enforce limits per app.",
+    "Protects against unresponsive backends, not over-consumption by one client.",
+    "Correct: per-consumer TPM limits or quotas based on a counter key.",
+    "Network isolation; no effect on token consumption."
+   ],
+   "learn": {
+    "title": "AI gateway: token rate limiting and quotas",
+    "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities#token-rate-limiting-and-quotas"
+   },
+   "hint": {
+    "text": "A TPM limit set on the model deployment is shared by everyone who calls it. To divide capacity fairly, the gateway must count tokens per caller and enforce a limit for each one. Look for the AI gateway policy that does this and the key it uses to tell callers apart.",
+    "links": [
+     {
+      "title": "AI gateway: token rate limiting and quotas",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities#token-rate-limiting-and-quotas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "section": "main",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Your organization uses Microsoft 365 Copilot and Copilot Studio agents. The compliance team needs to see which users sent sensitive information types in AI prompts, which AI app was used and which sensitive files were referenced in the responses.</p><p>Where in Microsoft Purview Data Security Posture Management (DSPM) for AI should they look?</p>",
+   "options": [
+    "Data risk assessments",
+    "Recommendations",
+    "Activity explorer",
+    "Policies"
+   ],
+   "correct": 2,
+   "explanation": "Activity explorer shows detailed events collected by the DSPM for AI policies, including user, AI app, sensitive information types and sensitive files referenced. Data risk assessments focus on oversharing of SharePoint and Fabric content, Recommendations suggest actions, and Policies show policy status.",
+   "reason": "Activity explorer shows per-interaction details such as user, app and sensitive information.",
+   "optionReasons": [
+    "Finds overshared content in sites and workspaces, not per-prompt activity.",
+    "Lists suggested configuration actions.",
+    "Correct: detailed AI interaction events with sensitive info and referenced files.",
+    "Shows the status of policies, not the events they collected."
+   ],
+   "learn": {
+    "title": "How to use DSPM for AI",
+    "url": "https://learn.microsoft.com/en-us/purview/dspm-for-ai#how-to-use-data-security-posture-management-for-ai"
+   },
+   "hint": {
+    "text": "DSPM for AI has several areas: one suggests what to configure, one tracks the policies you turned on, one scans sites for oversharing, and one lists the individual events those policies collected, with details about each AI interaction. The question asks for event-level detail.",
+    "links": [
+     {
+      "title": "How to use Data Security Posture Management for AI",
+      "url": "https://learn.microsoft.com/en-us/purview/dspm-for-ai#how-to-use-data-security-posture-management-for-ai"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "section": "main",
+   "domain": "pos",
+   "type": "sequence",
+   "difficulty": "medium",
+   "stem": "<p>You need to ingest Common Event Format (CEF) logs from on-premises firewalls into Microsoft Sentinel. You deploy a Linux VM named <b>fwd1</b> in Azure as a log forwarder.</p><p>Which five actions should you perform in sequence?</p>",
+   "actions": [
+    "Install the Common Event Format solution from the Content hub.",
+    "Open the Common Event Format (CEF) via AMA connector and create a data collection rule that targets fwd1.",
+    "Run the forwarder installation script on fwd1.",
+    "Configure the firewalls to send CEF messages to fwd1 on port 514.",
+    "Query the CommonSecurityLog table to verify ingestion.",
+    "Install the legacy Log Analytics agent (MMA) on fwd1.",
+    "Create a custom log table named CEF_CL."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "Install the solution to get the AMA-based connector, create the DCR from the connector page (which installs the Azure Monitor Agent on the forwarder), run the installation script so rsyslog or syslog-ng listens on port 514 and forwards to the agent, point the appliances at the forwarder, then confirm data in CommonSecurityLog. The legacy agent isn't used, and CEF data lands in a standard table, not a custom one.",
+   "reason": "Solution, DCR, forwarder script, device configuration, then verify in CommonSecurityLog.",
+   "learn": {
+    "title": "Ingest syslog and CEF messages with the Azure Monitor Agent",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#configure-the-data-connector"
+   },
+   "hint": {
+    "text": "The AMA-based connectors come from a Content hub solution. Creating the data collection rule from the connector page also deploys the agent to the machine you pick. A forwarder must then be prepared so its syslog daemon listens for other machines, and only after that do the source devices have somewhere to send. CEF data lands in a built-in table.",
+    "links": [
+     {
+      "title": "Configure the data connector",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#configure-the-data-connector"
+     },
+     {
+      "title": "Run the installation script",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#run-the-installation-script"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q32",
+   "section": "main",
+   "domain": "pos",
+   "type": "dropdown",
+   "difficulty": "hard",
+   "stem": "<p>You create a data collection rule by using the Logs Ingestion API for a log forwarder. The rule must collect <b>CEF</b> messages from the <code>local4</code> facility at severity <b>Warning and above</b>.</p><p>How should you complete the data source definition?</p>",
+   "template": "<pre class=\"code\">\"dataSources\": {\n  \"syslog\": [\n    {\n      \"name\": \"CEFStream1\",\n      \"streams\": [ \"{{0}}\" ],\n      \"facilityNames\": [ \"local4\" ],\n      \"logLevels\": [ {{1}} ]\n    }\n  ]\n}</pre>",
+   "dropdowns": [
+    {
+     "label": "Stream",
+     "options": [
+      "Microsoft-Syslog",
+      "Microsoft-CommonSecurityLog",
+      "Microsoft-SecurityEvent",
+      "Custom-CEF_CL"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Log levels",
+     "options": [
+      "\"Warning\"",
+      "\"Warning\", \"Error\", \"Critical\", \"Alert\", \"Emergency\"",
+      "\"Debug\", \"Info\", \"Notice\", \"Warning\"",
+      "\"*\""
+     ],
+     "correct": 1
+    }
+   ],
+   "explanation": "CEF messages use the Microsoft-CommonSecurityLog stream; Microsoft-Syslog is for plain syslog. In a DCR defined through the API, each level to collect is listed explicitly, so Warning and above means Warning, Error, Critical, Alert and Emergency. Listing only Warning would miss higher severities, and the third option collects lower severities instead.",
+   "reason": "Use the CommonSecurityLog stream and list Warning through Emergency.",
+   "learn": {
+    "title": "Examples of facilities and log levels",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#examples-of-facilities-and-log-levels-sections"
+   },
+   "hint": {
+    "text": "In a DCR, the stream name decides which table the data lands in, and CEF and plain syslog have different destination tables. When you write the JSON yourself, the log levels are a list of every severity you want, not a single minimum value; the portal's minimum-level picker expands to the same list.",
+    "links": [
+     {
+      "title": "Configure the data connector (Logs Ingestion API tab)",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#configure-the-data-connector"
+     },
+     {
+      "title": "Examples of facilities and log levels",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#examples-of-facilities-and-log-levels-sections"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q33",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>A penetration test runs against your environment for the next 10 days and generates many Microsoft Sentinel incidents from the analytics rule <b>Brute force against Azure portal</b>.</p><p>You need these incidents to be closed automatically with a reason and comment, and the behavior must stop by itself after the test. The solution must minimize development effort.</p><p>What should you create?</p>",
+   "options": [
+    "A playbook triggered by the incident trigger that closes the incident",
+    "An automation rule with a Change status to Closed action and an expiration date",
+    "A watchlist of tester IP addresses",
+    "A new analytics rule with incident creation disabled"
+   ],
+   "correct": 1,
+   "explanation": "Automation rules can close incidents with a reason and comment without a playbook, can be scoped to a specific analytics rule, and support an expiration date that disables them automatically. A playbook requires building a Logic App, a watchlist alone doesn't close incidents, and creating a new rule doesn't affect the existing one.",
+   "reason": "An automation rule can close incidents without code and expire automatically.",
+   "optionReasons": [
+    "Works, but a Logic App is more effort than needed for a status change.",
+    "Correct: built-in close action plus an automatic expiration date.",
+    "Reference data only; nothing closes the incidents.",
+    "Doesn't change how the existing rule's incidents are handled."
+   ],
+   "learn": {
+    "title": "Automation rules: use cases",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#common-use-cases-and-scenarios"
+   },
+   "hint": {
+    "text": "Microsoft Sentinel has two automation tools: lightweight rules that act on incidents directly, and Logic Apps workflows for complex or external actions. Simple incident changes such as status, owner, tags and severity don't need a workflow. Look for a setting that turns a rule off on a date you choose.",
+    "links": [
+     {
+      "title": "Automation rules: actions",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#actions"
+     },
+     {
+      "title": "Automation rules: common use cases",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#common-use-cases-and-scenarios"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You create a Microsoft Sentinel automation rule that should run the playbook <b>pb-isolate</b> when an incident is created. pb-isolate is in the resource group <b>RG-SOAR</b>, separate from the Sentinel workspace. In the automation rule, pb-isolate appears <b>grayed out</b>.</p><p>You need to allow the automation rule to run pb-isolate.</p><p>What should you do?</p>",
+   "options": [
+    "Assign yourself the Microsoft Sentinel Playbook Operator role on RG-SOAR.",
+    "Change pb-isolate to use the alert trigger instead of the incident trigger.",
+    "Assign the Logic App Contributor role to the SOC analysts.",
+    "Grant Microsoft Sentinel permissions on RG-SOAR by using Manage playbook permissions, signed in with an account that has Owner on RG-SOAR."
+   ],
+   "correct": 3,
+   "explanation": "Automation rules run playbooks with a Microsoft Sentinel service account, which needs explicit permissions on the playbook's resource group. You grant it from Manage playbook permissions, which requires Owner on that resource group. Your own Playbook Operator role doesn't authorize the service account, and an incident-trigger automation rule can only run incident-trigger playbooks.",
+   "reason": "The Sentinel service account must be granted access to the playbook's resource group.",
+   "optionReasons": [
+    "Lets you run playbooks manually; the automation rule uses Sentinel's service account.",
+    "Incident-trigger rules can only run incident-trigger playbooks, so this would break it.",
+    "Lets analysts edit Logic Apps; it doesn't authorize Sentinel.",
+    "Correct: authorizes Sentinel's service account on the resource group."
+   ],
+   "learn": {
+    "title": "Permissions for automation rules to run playbooks",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#permissions-for-automation-rules-to-run-playbooks"
+   },
+   "hint": {
+    "text": "When an automation rule runs a playbook, it doesn't use the identity of the person who created the rule. A special service account does the work, and the playbook list grays out playbooks that this account can't reach. Consider the scope where access is granted and the role required to grant it.",
+    "links": [
+     {
+      "title": "Permissions for automation rules to run playbooks",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#permissions-for-automation-rules-to-run-playbooks"
+     },
+     {
+      "title": "Sentinel roles: additional roles for specific tasks",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles#built-in-azure-roles-for-microsoft-sentinel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q35",
+   "section": "main",
+   "domain": "pos",
+   "type": "match",
+   "difficulty": "medium",
+   "stem": "<p>You assign roles for a Microsoft Sentinel deployment. Assignments are made on the resource group that contains the workspace and playbooks. The solution must follow the principle of least privilege.</p><p>Match each user to the role to assign. Each value may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Microsoft Sentinel Reader",
+    "Microsoft Sentinel Responder",
+    "Microsoft Sentinel Contributor",
+    "Microsoft Sentinel Playbook Operator",
+    "Logic App Contributor"
+   ],
+   "targets": [
+    {
+     "text": "An auditor who must view incidents, data and workbooks but change nothing",
+     "correct": 0
+    },
+    {
+     "text": "A tier-1 analyst who must assign, comment on and close incidents",
+     "correct": 1
+    },
+    {
+     "text": "An engineer who must install Content hub solutions and create analytics rules",
+     "correct": 2
+    },
+    {
+     "text": "A responder who must run existing playbooks manually but not edit them",
+     "correct": 3
+    }
+   ],
+   "explanation": "Reader views data, incidents and workbooks. Responder adds incident management. Contributor adds creating and editing resources and managing Content hub. Playbook Operator can list, view and manually run playbooks. Logic App Contributor can also create and edit playbooks, which is more than the responder needs.",
+   "reason": "Reader views, Responder manages incidents, Contributor manages content, and Playbook Operator runs playbooks.",
+   "learn": {
+    "title": "Built-in Azure roles for Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles#built-in-azure-roles-for-microsoft-sentinel"
+   },
+   "hint": {
+    "text": "Sentinel's built-in roles stack up: each one adds capabilities to the one below it, from viewing, to handling incidents, to creating content. Playbooks are Logic Apps, a separate resource with separate roles: one lets you run playbooks and another lets you build them.",
+    "links": [
+     {
+      "title": "Built-in Azure roles for Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles#built-in-azure-roles-for-microsoft-sentinel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q36",
+   "section": "main",
+   "domain": "pos",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>A SOC analyst must use Microsoft Security Copilot to summarize Microsoft Sentinel incidents. The analyst has no Security Copilot role and no access to the Sentinel workspace.</p><p>You need to grant the minimum access required.</p><p>Which two roles should you assign? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "The Security Administrator Microsoft Entra role",
+    "The Copilot owner role",
+    "The Copilot contributor role",
+    "The Microsoft Sentinel Reader role",
+    "The Microsoft Sentinel Contributor role"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "completeSolution": false,
+   "explanation": "Copilot contributor gives access to the Security Copilot platform and the ability to create sessions, but no access to security data. Because Security Copilot uses on-behalf-of authentication, the analyst also needs a Sentinel role such as Microsoft Sentinel Reader to read incidents. Security Administrator is overprivileged, Copilot owner adds administrative rights, and Sentinel Contributor can also create and edit content.",
+   "reason": "Platform access plus a Sentinel read role is needed, because Security Copilot acts on behalf of the user.",
+   "optionReasons": [
+    "Overprivileged; Microsoft advises against assigning it just for Copilot access.",
+    "Administrative platform role; more than the analyst needs.",
+    "Correct: opens the Security Copilot platform and lets the analyst create sessions.",
+    "Correct: lets plugins read Sentinel incidents on the analyst's behalf.",
+    "Also creates and edits Sentinel content, which isn't needed to read incidents."
+   ],
+   "learn": {
+    "title": "Security Copilot: access the capabilities of Microsoft plugins",
+    "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#access-the-capabilities-of-microsoft-plugins"
+   },
+   "hint": {
+    "text": "Security Copilot roles only open the platform; they grant no access to security data. Plugins query each service on behalf of the signed-in user, so the user's own permissions in that service decide what comes back. Pick the least privileged combination that covers both layers.",
+    "links": [
+     {
+      "title": "Security Copilot roles",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#security-copilot-roles"
+     },
+     {
+      "title": "Access the capabilities of Microsoft plugins",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#access-the-capabilities-of-microsoft-plugins"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q37",
+   "section": "main",
+   "domain": "pos",
+   "type": "yesno",
+   "difficulty": "easy",
+   "stem": "<p>You're configuring role assignments in Microsoft Security Copilot.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+   "statements": [
+    {
+     "text": "Security Copilot owner and contributor are Microsoft Entra roles that you manage in the Microsoft Entra admin center.",
+     "correct": false
+    },
+    {
+     "text": "A user who opens a shared session link must have access to the plugin data that was used to generate the responses.",
+     "correct": false
+    },
+    {
+     "text": "Security Copilot supports assigning its roles to role-assignable groups.",
+     "correct": true
+    }
+   ],
+   "explanation": "Security Copilot roles are defined and managed within Security Copilot and aren't Microsoft Entra roles. Viewing a shared session needs only the Copilot contributor role; plugin access isn't re-evaluated for the viewer. Security Copilot supports assigning permissions to role-assignable groups.",
+   "reason": "Copilot roles are not Entra roles, shared sessions aren't re-authorized against plugins, and role-assignable groups are supported.",
+   "learn": {
+    "title": "Understand authentication in Microsoft Security Copilot",
+    "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#assign-roles"
+   },
+   "hint": {
+    "text": "Security Copilot keeps its own lightweight role model, separate from directory roles and from each service's data permissions. Shared sessions are read-only snapshots of prompts and responses, so think about whether the viewer's access to the original data is checked again. The documentation also says which kind of group can receive Copilot roles.",
+    "links": [
+     {
+      "title": "Security Copilot roles",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#security-copilot-roles"
+     },
+     {
+      "title": "Shared sessions",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/authentication#shared-sessions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You enable Microsoft Defender for Cloud on a new Azure subscription. Only the foundational CSPM capabilities are enabled, so the Microsoft cloud security benchmark (MCSB) is the only standard on the Regulatory compliance dashboard.</p><p>You have the Resource Policy Contributor and Security Admin roles. When you try to add <b>ISO 27001:2013</b> to the dashboard, the option isn't available.</p><p>What should you do first?</p>",
+   "options": [
+    "Assign yourself the Security Reader role.",
+    "Assign the ISO 27001 initiative by using Azure Policy at the management group scope.",
+    "Export compliance data to a Log Analytics workspace.",
+    "Enable at least one paid Defender for Cloud plan on the subscription."
+   ],
+   "correct": 3,
+   "explanation": "MCSB is enabled by default, but non-default compliance standards can be added only when at least one paid plan is enabled in Defender for Cloud. You already hold the minimum roles (Resource Policy Contributor and Security Admin); Security Reader can't even read policy compliance data. Continuous export doesn't add standards.",
+   "reason": "Adding non-default standards requires at least one paid Defender plan.",
+   "optionReasons": [
+    "Lower privilege than you already have, and it can't read policy compliance data.",
+    "The dashboard still won't offer the standard while no paid plan is enabled.",
+    "Exports existing data; doesn't change which standards are available.",
+    "Correct: a paid plan unlocks non-default compliance standards."
+   ],
+   "learn": {
+    "title": "Improve regulatory compliance: before you start",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard#before-you-start"
+   },
+   "hint": {
+    "text": "The default benchmark comes with the free foundational posture capabilities. The Regulatory compliance documentation lists prerequisites for going beyond the default standard: both role requirements and a licensing condition. Compare what the scenario says you already have with that list.",
+    "links": [
+     {
+      "title": "Improve regulatory compliance: before you start",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard#before-you-start"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q39",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>A Linux log forwarder sends both syslog and CEF messages to Microsoft Sentinel through the Azure Monitor Agent. The exhibit shows part of the data collection rule.</p><p>Analysts report that every firewall event appears twice: once in the Syslog table and once in the CommonSecurityLog table.</p><p>What should you change?</p>",
+   "exhibits": [
+    {
+     "title": "dcr-forwarder.json (excerpt)",
+     "type": "code",
+     "content": "\"syslog\": [\n  { \"name\": \"CEFStream\",\n    \"streams\": [ \"Microsoft-CommonSecurityLog\" ],\n    \"facilityNames\": [ \"local4\" ],\n    \"logLevels\": [ \"Warning\", \"Error\", \"Critical\", \"Alert\", \"Emergency\" ] },\n  { \"name\": \"SyslogStream\",\n    \"streams\": [ \"Microsoft-Syslog\" ],\n    \"facilityNames\": [ \"auth\", \"local4\", \"daemon\" ],\n    \"logLevels\": [ \"Warning\", \"Error\", \"Critical\", \"Alert\", \"Emergency\" ] }\n]"
+    }
+   ],
+   "options": [
+    "Remove local4 from the SyslogStream facility list so the CEF facility isn't collected by both streams.",
+    "Change the CEFStream log levels to Emergency only.",
+    "Install the legacy Log Analytics agent alongside the Azure Monitor Agent.",
+    "Create a second DCR that contains only the CEFStream definition."
+   ],
+   "correct": 0,
+   "explanation": "Using the same facility for both syslog and CEF messages can duplicate ingestion, because each stream collects the same messages. Keeping local4 only in the CEF stream removes the duplicates. Lowering levels would lose data, a legacy agent would add more duplicates, and splitting into another DCR still collects local4 twice.",
+   "reason": "The same facility is collected by both streams; keep each facility in only one stream.",
+   "optionReasons": [
+    "Correct: each facility is then collected by one stream only.",
+    "Drops most CEF events and the Syslog duplicates remain.",
+    "A second agent would increase duplication.",
+    "Both rules would still collect local4, so events are still duplicated."
+   ],
+   "learn": {
+    "title": "Ingest syslog and CEF messages with AMA",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#configure-the-data-connector"
+   },
+   "hint": {
+    "text": "Look at the facility names listed under each stream in the exhibit. The connector guidance warns about a specific configuration that leads to the same message being ingested into more than one table. Whatever you change must remove the overlap without dropping firewall events from the table you want them in.",
+    "links": [
+     {
+      "title": "Configure the data connector: select facilities and severities",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama#configure-the-data-connector"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your Microsoft Sentinel workspace is onboarded to the Microsoft Defender portal, so incident creation rules in Sentinel are disabled. A scheduled analytics rule generates alerts that must be sent to an external ticketing system that creates one ticket per alert.</p><p>Which automation trigger should run the playbook?</p>",
+   "options": [
+    "When incident is created",
+    "When incident is updated",
+    "When alert is created",
+    "A scheduled Logic Apps recurrence trigger"
+   ],
+   "correct": 2,
+   "explanation": "Alert-triggered automation is intended for alerts from analytics rules that don't create incidents, which is the case when a workspace is onboarded to the Defender portal. A playbook triggered by the alert can send it to the ticketing system. Incident triggers wouldn't map one ticket per alert, and polling on a schedule adds delay and complexity.",
+   "reason": "Use alert-triggered automation for alerts from rules that don't create incidents in Sentinel.",
+   "optionReasons": [
+    "Incidents can group several alerts, so this doesn't give one ticket per alert.",
+    "Fires on incident changes, not on each new alert.",
+    "Correct: runs per alert from Scheduled or NRT rules.",
+    "Polling adds delay and duplicates work that a trigger already does."
+   ],
+   "learn": {
+    "title": "Incident-based or alert-based automation?",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#triggers"
+   },
+   "hint": {
+    "text": "Incidents are case files that can group several alerts, and most automation should be built around them. The documentation describes when alert-based automation is the better fit, including when incident creation happens outside Sentinel and when an external system needs a record for each individual alert.",
+    "links": [
+     {
+      "title": "Automation rules: triggers",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules#triggers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q41",
+   "section": "main",
+   "domain": "pos",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>You enable malware scanning in Microsoft Defender for Storage. The SOC wants malware alerts to appear as incidents next to other alerts in Microsoft Sentinel, where existing automation rules handle them.</p><p>What should you do?</p>",
+   "options": [
+    "Read the blob index tags on each blob from a scheduled Sentinel analytics rule.",
+    "Connect Microsoft Defender for Cloud alerts to Microsoft Sentinel by using the data connector.",
+    "Configure an Event Grid subscription that writes events to a storage queue.",
+    "Enable SQL auditing on the storage account."
+   ],
+   "correct": 1,
+   "explanation": "Defender for Storage raises Defender for Cloud security alerts when malware is found, and those alerts can be streamed continuously to Microsoft Sentinel by using the connector. Sentinel then creates incidents that existing automation rules can process. Index tags aren't a security event source, a storage queue doesn't reach Sentinel by itself, and SQL auditing is unrelated.",
+   "reason": "Malware findings are Defender for Cloud alerts, which the Sentinel connector streams into Sentinel.",
+   "optionReasons": [
+    "Tags aren't ingested into Sentinel and aren't tamper-resistant.",
+    "Correct: streams Defender for Cloud alerts into Sentinel as alerts and incidents.",
+    "Gets events to a queue, not into Sentinel incidents.",
+    "Auditing for databases, not storage malware alerts."
+   ],
+   "learn": {
+    "title": "Malware scan results: Defender for Cloud security alerts",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#malware-scan-results"
+   },
+   "hint": {
+    "text": "A malware detection in storage produces a security alert in Defender for Cloud. The documentation explains how those alerts can be exported continuously to a SIEM, and Sentinel has a native way to receive them so they become part of its incident queue.",
+    "links": [
+     {
+      "title": "Malware scan results",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning#malware-scan-results"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "section": "case-fabrikam",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You need to meet the Copilot rollout requirement for the <b>HR-Archive</b> site.</p><p>What should you use?</p>",
+   "options": [
+    "Apply a CanNotDelete lock to the SharePoint site.",
+    "Use SharePoint Restricted Content Discovery for HR-Archive.",
+    "Run a custom data risk assessment every week.",
+    "Create a retention policy that deletes content older than three years."
+   ],
+   "correct": 1,
+   "explanation": "Restricted Content Discovery excludes listed SharePoint sites from Microsoft 365 Copilot without changing site permissions, which meets the requirement while HR cleans up access. A data risk assessment identifies oversharing but doesn't stop Copilot from using the site. Azure locks don't apply to SharePoint, and deleting content isn't acceptable for an archive that must be kept.",
+   "reason": "Restricted Content Discovery stops Copilot from surfacing the site without changing its permissions.",
+   "optionReasons": [
+    "Azure resource locks don't apply to SharePoint content.",
+    "Correct: excludes the site from Copilot discovery while permissions stay as they are.",
+    "Identifies oversharing but doesn't block Copilot.",
+    "Deletes content, conflicting with the requirement to keep the archive."
+   ],
+   "learn": {
+    "title": "DSPM for AI: data risk assessments",
+    "url": "https://learn.microsoft.com/en-us/purview/dspm-for-ai#how-to-use-data-security-posture-management-for-ai"
+   },
+   "hint": {
+    "text": "The data risk assessment flyout in DSPM for AI offers several remediation options for an overshared site. Some change labels, some change retention, and one removes the site from Copilot's reach entirely without touching who can open it in SharePoint. Match that to a requirement that forbids changing permissions for now.",
+    "links": [
+     {
+      "title": "How to use DSPM for AI (Protect tab remediation options)",
+      "url": "https://learn.microsoft.com/en-us/purview/dspm-for-ai#how-to-use-data-security-posture-management-for-ai"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "section": "case-fabrikam",
+   "domain": "cmp",
+   "type": "sequence",
+   "difficulty": "hard",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You need to configure real-time protection for the Copilot Studio agents in the <b>Fab-Prod</b> environment to meet the agent security requirements.</p><p>Which four actions should you perform in sequence?</p>",
+   "actions": [
+    "Register a single-tenant Microsoft Entra application and copy its App ID.",
+    "Add a federated identity credential to the application by using the Other issuer scenario and the encoded tenant ID and endpoint as the subject.",
+    "In the Power Platform admin center, open Security &gt; Threat detection &gt; Additional threat detection and set up Fab-Prod with the App ID and the Defender endpoint.",
+    "Set the error behavior to Block the query and save.",
+    "Create a client secret for the application and paste it into Copilot Studio.",
+    "Run a PowerShell command to enable threat detection for all environments in the tenant."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "The agent authenticates to the provider with a Microsoft Entra app that uses a federated identity credential, so you register the app and add the FIC first. Then you connect the Fab-Prod environment in the Power Platform admin center and set the error behavior to block, because the requirement says tool calls must not proceed when the provider doesn't answer. Client secrets aren't used, and there's no tenant-wide enablement.",
+   "reason": "Register the app, add the FIC, connect the environment in PPAC, then set error behavior to Block.",
+   "learn": {
+    "title": "Configure an external threat detection system",
+    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#configure-an-external-threat-detection-system"
+   },
+   "hint": {
+    "text": "The integration uses secret-less authentication between the agent and the provider, so an identity with the right trust must exist before the environment can be connected. Saving the environment configuration fails if that identity isn't set up correctly. Also remember the default behavior when the provider doesn't answer in time, and compare it with the case requirement.",
+    "links": [
+     {
+      "title": "Step 1: configure a Microsoft Entra application",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#step-1-configure-a-microsoft-entra-application"
+     },
+     {
+      "title": "Step 2: configure the threat detection system",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider#step-2-configure-the-threat-detection-system"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "section": "case-fabrikam",
+   "domain": "cmp",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You deploy the AI gateway in Azure API Management (<b>apim-fab</b>) in front of the Foundry resource <b>fab-foundry</b>. You need to meet the AI platform requirements.</p><p>What should you configure for each requirement?</p>",
+   "template": "<table class=\"ddt\"><tr><th>Requirement</th><th>Configuration</th></tr>\n<tr><td>apim-fab authenticates to fab-foundry without API keys</td><td>{{0}}</td></tr>\n<tr><td>Each app is limited to its own token budget</td><td>{{1}}</td></tr>\n<tr><td>Prompts are moderated before they reach the model</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Authentication",
+     "options": [
+      "A managed identity for apim-fab with an RBAC role on fab-foundry",
+      "A named value that stores the fab-foundry key",
+      "A client certificate on the backend"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Token budget",
+     "options": [
+      "The llm-emit-token-metric policy",
+      "The llm-token-limit policy keyed on the subscription",
+      "Semantic caching"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Prompt moderation",
+     "options": [
+      "A content safety policy that uses Azure AI Content Safety",
+      "A backend circuit breaker",
+      "A round-robin load balancer"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "The AI gateway can use managed identities to authenticate to Azure AI services, removing API keys. The LLM token limit policy enforces per-consumer TPM limits or quotas; the emit-token-metric policy only measures. Content safety policies moderate prompts by using Azure AI Content Safety; circuit breakers and load balancers address resiliency.",
+   "reason": "Managed identity for keyless access, llm-token-limit for budgets, content safety policy for moderation.",
+   "learn": {
+    "title": "AI gateway: security and safety",
+    "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities#security-and-safety"
+   },
+   "hint": {
+    "text": "The AI gateway groups its capabilities into security, scalability, resiliency and observability. Keyless access relies on the gateway's own Entra identity. Measuring token use is different from enforcing a limit on it. Moderating prompts calls an Azure AI service built for that purpose.",
+    "links": [
+     {
+      "title": "AI gateway: security and safety",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities#security-and-safety"
+     },
+     {
+      "title": "AI gateway: token rate limiting and quotas",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities#token-rate-limiting-and-quotas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "section": "case-fabrikam",
+   "domain": "cmp",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You need to meet the threat detection requirement for the <b>fab-foundry</b> deployments.</p><p>What should you enable?</p>",
+   "options": [
+    "The Defender for AI Services plan in Microsoft Defender for Cloud",
+    "Defender CSPM on the subscription",
+    "Defender for Servers Plan 2",
+    "Microsoft Purview DSPM for AI one-click policies"
+   ],
+   "correct": 0,
+   "explanation": "The Defender for AI Services plan provides threat protection for generative AI deployments, raising alerts for jailbreak, data leakage and credential theft that are correlated in Defender XDR. Defender CSPM covers posture, Defender for Servers protects machines, and DSPM for AI focuses on data security and compliance rather than runtime threat alerts.",
+   "reason": "Defender for AI Services raises runtime threat alerts for AI deployments and integrates with Defender XDR.",
+   "optionReasons": [
+    "Correct: AI threat protection with alerts in Defender XDR.",
+    "Posture management; doesn't raise runtime jailbreak alerts.",
+    "Protects VMs, not AI model deployments.",
+    "Data security and compliance insights, not workload threat alerts."
+   ],
+   "learn": {
+    "title": "AI threat protection in Microsoft Defender for Cloud",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection"
+   },
+   "hint": {
+    "text": "Defender for Cloud offers posture management plus separate workload protection plans for each resource type. Runtime detection of attacks against model deployments, with alerts flowing to the unified XDR portal, comes from the plan dedicated to that workload type.",
+    "links": [
+     {
+      "title": "AI threat protection in Defender for Cloud",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection"
+     },
+     {
+      "title": "AI threat protection: Defender XDR integration",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection#defender-xdr-integration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "section": "case-fabrikam",
+   "domain": "idn",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You need to create a Conditional Access policy that meets the requirement for the procurement agents.</p><p>What should the policy target?</p>",
+   "options": [
+    "The users and groups who sponsor the procurement agents",
+    "The FabProcurement agent identity blueprint",
+    "All agent users",
+    "A dynamic group that contains the procurement agents' service principals"
+   ],
+   "correct": 1,
+   "explanation": "The procurement agents run without a signed-in user and use their own agent identities. A policy that targets an agent identity blueprint applies to every agent identity created from it, including future ones, which meets the requirement with a single policy. Policies on sponsors don't apply to app-only tokens, agent users are a different token subject, and group-based scoping isn't the supported way to target agent identities.",
+   "reason": "A blueprint-targeted policy covers all current and future agent identities created from it.",
+   "optionReasons": [
+    "App-only tokens are issued to the agent identity, not to sponsors.",
+    "Correct: covers every agent identity from the blueprint, including new ones.",
+    "Targets agents' user accounts, not agent identities using app-only access.",
+    "Not the supported targeting method and wouldn't automatically include new agents."
+   ],
+   "learn": {
+    "title": "Conditional Access policies and agent identity blueprints",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#conditional-access-policies-and-agent-identity-blueprints"
+   },
+   "hint": {
+    "text": "First identify the access pattern: the case says these agents act with no user present. That tells you whose token is being issued. Then look for a way to target a whole <i>class</i> of agents, so new agents created from the same template are covered without editing the policy.",
+    "links": [
+     {
+      "title": "Agent access patterns",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#agent-access-patterns"
+     },
+     {
+      "title": "Conditional Access policies and agent identity blueprints",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id#conditional-access-policies-and-agent-identity-blueprints"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c6",
+   "section": "case-fabrikam",
+   "domain": "pos",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>Refer to the Fabrikam case study.</p><p>You need to assign roles to the <b>SOC-Tier1</b> group to meet the SOC requirements. The solution must follow the principle of least privilege.</p><p>Which two roles should you assign on the Sentinel resource group? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Microsoft Sentinel Responder",
+    "Microsoft Sentinel Playbook Operator",
+    "Microsoft Sentinel Contributor",
+    "Logic App Contributor",
+    "Owner"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "explanation": "Microsoft Sentinel Responder lets analysts view data and manage incidents, and Microsoft Sentinel Playbook Operator lets them run existing playbooks manually. Contributor would let them create analytics rules and install content, Logic App Contributor would let them edit playbooks, and Owner is far beyond what's needed.",
+   "reason": "Responder for incident management plus Playbook Operator to run playbooks.",
+   "optionReasons": [
+    "Correct: manage incidents without editing content.",
+    "Correct: list and run playbooks without editing them.",
+    "Also creates and edits analytics rules and solutions.",
+    "Can create and modify playbooks, which the case forbids.",
+    "Full control, including role assignments."
+   ],
+   "learn": {
+    "title": "Built-in Azure roles for Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles#built-in-azure-roles-for-microsoft-sentinel"
+   },
+   "hint": {
+    "text": "Split the requirement into two parts: what the analysts do with incidents, and what they do with playbooks. Sentinel's roles for incidents build on each other, and playbooks, being Logic Apps, have their own run-only and edit roles. Choose the lowest role that covers each part.",
+    "links": [
+     {
+      "title": "Built-in Azure roles for Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles#built-in-azure-roles-for-microsoft-sentinel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "section": "series-storage",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p><b>Solution:</b> You create a private endpoint for the <b>blob</b> subresource of st-research in Subnet1, integrate it with the private DNS zone <code>privatelink.blob.core.windows.net</code> linked to VNet1, and set <b>Public network access</b> to <b>Disabled</b> on st-research.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 0,
+   "shuffleOptions": false,
+   "explanation": "<p>The private endpoint gives st-research a private IP in VNet1, and the linked privatelink.blob.core.windows.net zone makes the existing blob FQDN resolve to that IP. Disabling public network access rejects all requests to the public endpoint. This meets the goal.</p>",
+   "reason": "A blob private endpoint with the right DNS zone plus disabled public access meets every requirement.",
+   "learn": {
+    "title": "Azure Private Endpoint private DNS zone values",
+    "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+   },
+   "hint": {
+    "text": "<p>Ask three questions: does traffic from VM1 use a private IP address, does the existing storage name resolve to that address without changing the app, and is the public endpoint closed to everyone?</p>",
+    "links": [
+     {
+      "title": "Azure services DNS zone configuration",
+      "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "section": "series-storage",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p><b>Solution:</b> You enable a <b>Microsoft.Storage service endpoint</b> on Subnet1 and add a virtual network rule for Subnet1 to the st-research firewall. You set the default action to <b>Deny</b>.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>A service endpoint keeps traffic on the Azure backbone and lets the firewall allow Subnet1, but VM1 still connects to the storage account's <b>public</b> endpoint IP address. The requirement is that VM1 reaches st-research over a private IP address in VNet1. This doesn't meet the goal.</p>",
+   "reason": "Service endpoints still use the public endpoint IP, not a private IP in VNet1.",
+   "learn": {
+    "title": "Azure Private Endpoint private DNS zone values",
+    "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+   },
+   "hint": {
+    "text": "<p>Compare how service endpoints and private endpoints work. One restricts which subnets can reach a public service address; the other gives the service an address inside your VNet. Check which one the requirement calls for.</p>",
+    "links": [
+     {
+      "title": "Azure Private Endpoint private DNS zone values",
+      "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "section": "series-storage",
+   "domain": "net",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p><b>Solution:</b> You create a private endpoint for the <b>blob</b> subresource of st-research in Subnet1, create the private DNS zone <code>privatelink.vaultcore.azure.net</code>, link it to VNet1, and set <b>Public network access</b> to <b>Disabled</b>.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>privatelink.vaultcore.azure.net is the zone for Azure Key Vault. Blob endpoints need privatelink.blob.core.windows.net, so st-research.blob.core.windows.net doesn't resolve to the private endpoint IP. With public access disabled, VM1 can't connect. This doesn't meet the goal.</p>",
+   "reason": "The DNS zone is for Key Vault, so the blob FQDN doesn't resolve to the private IP.",
+   "learn": {
+    "title": "Azure Private Endpoint private DNS zone values",
+    "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+   },
+   "hint": {
+    "text": "<p>A private endpoint only helps if the client resolves the service's normal name to the endpoint's private IP. Each service and subresource has its own recommended private DNS zone name. Check whether the zone in this solution matches the blob service.</p>",
+    "links": [
+     {
+      "title": "Azure services DNS zone configuration",
+      "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#azure-services-dns-zone-configuration"
+     }
+    ]
+   }
+  }
+ ]
+}

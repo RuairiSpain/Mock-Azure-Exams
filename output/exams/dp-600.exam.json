@@ -1,0 +1,2440 @@
+{
+ "$schema": "https://example.org/mock-exam.schema.json",
+ "schemaVersion": "1.2",
+ "exam": {
+  "code": "DP-600",
+  "title": "Implementing Analytics Solutions Using Microsoft Fabric",
+  "certification": "Microsoft Certified: Fabric Analytics Engineer Associate",
+  "provider": "Microsoft",
+  "level": "Intermediate",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "durationMinutes": 100,
+  "skillsMeasuredAsOf": "2026-10-19",
+  "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+  "language": "en",
+  "version": "1.0.0",
+  "author": "Generated with Copilot Cowork",
+  "description": "Practice exam for DP-600: Implementing Analytics Solutions Using Microsoft Fabric. 52 questions in three sections: a standard section, a Tailwind Traders case study and a repeated-scenario series. Includes T-SQL, KQL, DAX and PySpark exhibits, and every question has a learning hint with links to Microsoft Learn.",
+  "disclaimer": "Unofficial practice exam. The questions are original and written against the published DP-600 skills outline (skills measured as of 19 October 2026) and current Microsoft Learn documentation. They are not actual exam content. Microsoft Fabric changes frequently; check the linked documentation for the latest behavior.",
+  "settings": {
+   "allowPause": true,
+   "allowRestart": true,
+   "allowStop": true,
+   "allowGiveUp": true,
+   "allowLearnSearch": true,
+   "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+   "allowHints": true,
+   "defaultConfidence": "sure"
+  },
+  "selection": {
+   "mode": "all"
+  }
+ },
+ "domains": [
+  {
+   "id": "maintain",
+   "name": "Maintain a data analytics solution",
+   "weight": "25-30%",
+   "studyLinks": [
+    {
+     "title": "Roles in workspaces in Microsoft Fabric",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces"
+    },
+    {
+     "title": "Introduction to deployment pipelines",
+     "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines"
+    },
+    {
+     "title": "What is Microsoft Fabric Git integration?",
+     "url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+    },
+    {
+     "title": "Semantic model connectivity with the XMLA endpoint",
+     "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools"
+    }
+   ]
+  },
+  {
+   "id": "prepare",
+   "name": "Prepare data",
+   "weight": "45-50%",
+   "studyLinks": [
+    {
+     "title": "Microsoft Fabric decision guide: choose a data store",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store"
+    },
+    {
+     "title": "OneLake shortcuts",
+     "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts"
+    },
+    {
+     "title": "Dimensional modeling in Fabric Data Warehouse: dimension tables",
+     "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+    },
+    {
+     "title": "summarize operator (KQL)",
+     "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "name": "Implement and manage semantic models",
+   "weight": "25-30%",
+   "studyLinks": [
+    {
+     "title": "Direct Lake overview",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+    },
+    {
+     "title": "How Direct Lake works",
+     "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works"
+    },
+    {
+     "title": "Create calculation groups",
+     "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+    },
+    {
+     "title": "Configure incremental refresh and real-time data",
+     "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "title": "Section 1",
+   "type": "standard"
+  },
+  {
+   "id": "case-tailwind",
+   "title": "Case study: Tailwind Traders",
+   "type": "caseStudy",
+   "caseStudy": {
+    "title": "Tailwind Traders",
+    "tabs": [
+     {
+      "title": "Overview",
+      "content": "<h3>Overview</h3><p>Tailwind Traders is a home-improvement retailer with 640 stores in five sales regions. The company is moving its analytics platform to <b>Microsoft Fabric</b>. A central BI team builds the data platform and semantic models; regional managers and store managers consume reports.</p>"
+     },
+     {
+      "title": "Existing environment",
+      "content": "<h3>Existing environment</h3><ul><li>All workspaces are on a single <b>F64</b> capacity. A deployment pipeline has three stages, mapped to the workspaces <b>Sales-Dev</b>, <b>Sales-Test</b> and <b>Sales-Prod</b>. Each workspace contains a lakehouse named <b>LH_Sales</b> and a semantic model named <b>SM_Sales</b>.</li><li>LH_Sales has medallion layers. The gold layer has the Delta tables <code>FactSales</code> (2.1 billion rows), <code>DimProduct</code>, <code>DimStore</code> and <code>DimDate</code>. DimStore includes a ManagerUPN column.</li><li>A pipeline named <b>PL_Nightly</b> runs from 01:00 to about 05:00. Its Spark notebooks append to FactSales in many small batches.</li><li>SM_Sales uses <b>Direct Lake on SQL analytics endpoints</b> over LH_Sales. All settings are at their defaults, including <b>Keep your Direct Lake data up to date</b> and a Direct Lake behavior of <b>Automatic</b>.</li><li>An eventhouse named <b>EH_Stores</b> contains a KQL database named <b>StoreTelemetry</b>. A table named <b>StoreHourly</b> holds hourly footfall and energy readings per store.</li><li>Regional managers belong to the Microsoft Entra security group <b>RegionalManagers</b> and have the <b>Viewer</b> role in Sales-Prod. BI developers are <b>Contributors</b> in all three workspaces.</li></ul>"
+     },
+     {
+      "title": "Requirements",
+      "content": "<h3>Data freshness</h3><ul><li>Reports on SM_Sales must never show partly loaded data from PL_Nightly. New data must appear only after the whole nightly load has completed successfully.</li></ul><h3>Security</h3><ul><li>Each regional manager must see only sales for the stores they manage. The rule must be defined once, in SM_Sales, and must not cause DirectQuery fallback.</li></ul><h3>Store telemetry</h3><ul><li>Hourly data from StoreHourly must be available as a table in SM_Sales. The data must not be copied by another ingestion process, and SM_Sales must keep its current Direct Lake configuration.</li></ul><h3>Deployment</h3><ul><li>After each deployment to the Production stage, SM_Sales must read from LH_Sales in Sales-Prod, not from the Test lakehouse, with no manual edits after deployment.</li></ul><h3>Cost</h3><ul><li>Avoid increasing capacity spend where a configuration or maintenance change solves a problem.</li></ul>"
+     },
+     {
+      "title": "Problem statements",
+      "content": "<h3>Problem statements</h3><ul><li>Since FactSales started receiving many small appends, report visuals on SM_Sales have become much slower. The Direct Lake refresh history shows <i>refresh succeeded with warning</i>.</li><li>Store managers sometimes see totals for the current day change several times during the night.</li></ul>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series-rls",
+   "title": "Repeated-scenario questions",
+   "type": "repeatedScenario",
+   "scenario": {
+    "content": "<p>You have a Fabric warehouse named <b>WH_Retail</b> with the tables <code>FactSales</code>, <code>DimRegion</code> and <code>UserRegion</code>. UserRegion has one row per manager and region, with the columns UPN and RegionID.</p><p>A semantic model named <b>SM_Retail</b> uses <b>Direct Lake on SQL analytics endpoints</b> over WH_Retail. Its Direct Lake behavior is <b>Automatic</b>.</p><p>Regional sales managers are members of the security group <b>RegionalManagers</b>. You need each manager to see only the sales rows for their own regions in reports built on SM_Retail. Queries must stay in Direct Lake mode, and you must minimize administrative effort when managers change regions.</p>"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>You have a Fabric workspace named <b>Sales</b> that contains a lakehouse, notebooks and pipelines.</p><p>A data engineer named User1 must be able to create notebooks, run them and write data to the lakehouse. User1 must <b>not</b> be able to add other people to the workspace. The solution must follow the principle of least privilege.</p><p>Which workspace role should you assign to User1?</p>",
+   "options": [
+    "Viewer",
+    "Member",
+    "Contributor",
+    "Admin"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Viewers can read and view execution output but can't create, write or run notebooks.",
+    "Members can add members and others with lower permissions, which User1 must not do.",
+    "Correct: Contributors create and run notebooks and write lakehouse data, but can't manage access.",
+    "Admins can add or remove people and delete the workspace: far more than needed."
+   ],
+   "explanation": "<p>The <b>Contributor</b> role can create and modify items, execute notebooks and pipelines, and write lakehouse data. It can't add people to the workspace. <b>Member</b> and <b>Admin</b> can add people, so they exceed least privilege. <b>Viewer</b> can't create or run notebooks.</p>",
+   "reason": "Contributor is the lowest role that can create and run notebooks and write data without managing workspace access.",
+   "learn": {
+    "title": "Roles in workspaces in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces#microsoft-fabric-workspace-roles"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>The four Fabric workspace roles form a ladder. Each step adds capabilities: reading content, then creating and running items, then managing who has access, then managing the workspace itself. Find the lowest step that includes <i>create and execute</i> but stops before <i>add people</i>.</p>",
+    "links": [
+     {
+      "title": "Roles in workspaces: Microsoft Fabric workspace roles",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces#microsoft-fabric-workspace-roles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>You have a Fabric workspace that contains a warehouse named <b>WH1</b>, a lakehouse and several semantic models.</p><p>A finance analyst must be able to query every table and view in WH1 by using T-SQL from SQL Server Management Studio. The analyst must <b>not</b> see any other item in the workspace and must <b>not</b> read the underlying files by using Spark.</p><p>What should you do?</p>",
+   "options": [
+    "Add the analyst to the Viewer role of the workspace.",
+    "Share WH1 with the analyst and select <b>Read all data using Apache Spark</b>.",
+    "Share WH1 with the analyst without selecting any additional permissions.",
+    "Share WH1 with the analyst and select <b>Read all data using SQL</b>."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "A workspace role grants access to every item in the workspace.",
+    "This grants ReadAll, which is file access through Spark, the opposite of the requirement.",
+    "Read alone lets the analyst connect, but they can't query any table or view without further GRANTs.",
+    "Correct: ReadData lets the analyst read all tables and views with T-SQL, for this warehouse only."
+   ],
+   "explanation": "<p>Sharing a single item gives access only to that item. The default <b>Read</b> permission is like CONNECT: the recipient can connect but can't query objects. <b>Read all data using SQL</b> adds ReadData, which is like <code>db_datareader</code>. <b>Read all data using Apache Spark</b> adds ReadAll for OneLake file access, which the analyst must not have. A workspace role would show every item.</p>",
+   "reason": "Item sharing with ReadData gives T-SQL read access to one warehouse without workspace-wide or Spark access.",
+   "learn": {
+    "title": "Share your warehouse and manage permissions",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions#fabric-security-roles"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Fabric has two layers: workspace roles, which apply to every item in the workspace, and item permissions, which you grant by sharing one item. When you share a warehouse, each checkbox adds a different permission. One maps to the SQL engine, like a database reader role. Another maps to file-level access through OneLake and Spark. With no checkbox selected, the recipient can only connect.</p>",
+    "links": [
+     {
+      "title": "Share your warehouse: Fabric security roles",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions#fabric-security-roles"
+     },
+     {
+      "title": "Data security in OneLake: share items and set item-level permissions",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security#manage-control-plane-permissions-with-workspace-and-item-roles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q3",
+   "section": "main",
+   "domain": "maintain",
+   "type": "multi",
+   "stem": "<p>You have a Fabric warehouse that contains a table named <code>dbo.Customers</code> with the columns CustomerID, Name, Email and CreditCard.</p><p>Users in the <b>SupportAgents</b> database role must never be able to query the CreditCard column. Users in the <b>Marketing</b> database role can query every column, but must see email addresses in an obfuscated form such as <code>aXXX@XXXX.com</code>. Both groups are Viewers in the workspace.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Run <code>GRANT SELECT ON dbo.Customers(CustomerID, Name, Email) TO SupportAgents;</code>",
+    "Run <code>ALTER TABLE dbo.Customers ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');</code>",
+    "Create a security policy with a filter predicate on dbo.Customers.",
+    "Apply the <b>Highly Confidential</b> sensitivity label to the warehouse.",
+    "Grant the <b>UNMASK</b> permission to the Marketing role."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: column-level security with a column list blocks any query that references CreditCard.",
+    "Correct: the email() masking function shows only the first letter and a constant suffix to non-privileged users.",
+    "A filter predicate restricts rows, not columns.",
+    "A sensitivity label classifies and protects the item; it doesn't hide individual columns in query results.",
+    "UNMASK would let Marketing see real email addresses, which breaks the requirement."
+   ],
+   "explanation": "<p><b>Column-level security</b> is implemented with GRANT on a column list. Queries that touch a column that isn't granted fail with a permission error. <b>Dynamic data masking</b> with the <code>email()</code> function returns <code>aXXX@XXXX.com</code> to users who lack UNMASK. Admins, Members and Contributors see unmasked data, so it matters that both groups are Viewers. Row-level security filters rows, and sensitivity labels classify content.</p>",
+   "reason": "Column-level GRANT hides CreditCard from support agents, and an email() mask obfuscates Email for Marketing.",
+   "learn": {
+    "title": "Column-level security in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Fabric Data Warehouse has three complementary data protection features. One makes a column inaccessible to a role, so the query fails. One returns a disguised value while the column stays queryable. One filters rows. Masks apply only to users without the UNMASK or CONTROL permission, and workspace Admins, Members and Contributors have CONTROL by design.</p>",
+    "links": [
+     {
+      "title": "Column-level security: restrict access to certain columns",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security#restrict-access-to-certain-columns-to-certain-users"
+     },
+     {
+      "title": "Dynamic data masking functions",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking#dynamic-data-masking-functions"
+     },
+     {
+      "title": "Permissions for dynamic data masking",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking#permissions-for-dynamic-data-masking"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q4",
+   "section": "main",
+   "domain": "maintain",
+   "type": "yesno",
+   "stem": "<p>You have a Fabric warehouse named <b>WH1</b>. You run the T-SQL script shown in the exhibit.</p><p>A Power BI semantic model named <b>Sales</b> uses <b>Direct Lake on SQL analytics endpoints</b> and reads <code>sales.Orders</code> from WH1. The model's Direct Lake behavior is set to <b>Automatic</b>.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "A user who is a Contributor in the workspace and queries <code>sales.Orders</code> by using T-SQL sees every row.",
+     "correct": false
+    },
+    {
+     "text": "DAX queries from the Sales semantic model against <code>sales.Orders</code> fall back to DirectQuery.",
+     "correct": true
+    },
+    {
+     "text": "To change the logic in <code>Security.fn_RepFilter</code>, you must first drop the <code>SalesFilter</code> policy.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Security policies apply to <b>all users</b>, including dbo and workspace Admins, Members and Contributors, unless the predicate is written to exempt them. This predicate only exempts <code>manager@contoso.com</code>. When the SQL endpoint enforces row-level security, Direct Lake on SQL falls back to DirectQuery (with Automatic behavior) so that the rules are honored. The policy is schema-bound, so the function can't be altered while the policy references it. You drop the policy, alter the function, then re-create the policy.</p>",
+   "reason": "The policy filters everyone except the named manager, causes Direct Lake on SQL fallback, and locks the function until it is dropped.",
+   "learn": {
+    "title": "Row-level security in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
+   },
+   "difficulty": "medium",
+   "exhibits": [
+    {
+     "title": "WH1 security script",
+     "type": "code",
+     "content": "CREATE SCHEMA Security;\nGO\nCREATE FUNCTION Security.fn_RepFilter(@SalesRep AS varchar(100))\n    RETURNS TABLE\nWITH SCHEMABINDING\nAS\n    RETURN SELECT 1 AS fn_result\n    WHERE @SalesRep = USER_NAME()\n       OR USER_NAME() = 'manager@contoso.com';\nGO\nCREATE SECURITY POLICY SalesFilter\n    ADD FILTER PREDICATE Security.fn_RepFilter(SalesRep)\n    ON sales.Orders\n    WITH (STATE = ON);\nGO"
+    }
+   ],
+   "hint": {
+    "text": "<p>Look at whom the predicate function returns rows for: workspace roles aren't mentioned anywhere in it. Then consider how a semantic model that reads through the SQL analytics endpoint can honor rules that exist only in the SQL engine. Finally, remember what SCHEMABINDING implies for objects that a policy depends on.</p>",
+    "links": [
+     {
+      "title": "Row-level security: permissions",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security#permissions"
+     },
+     {
+      "title": "Row-level security: examples",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security#examples"
+     },
+     {
+      "title": "How Direct Lake works: DirectQuery fallback",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q5",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>Your organization has a semantic model named <b>Corporate Finance</b>. A member of the data governance team has reviewed the model and confirmed that it meets the organization's quality standards and is authoritative for use across the company.</p><p>You need to make sure that report authors can easily identify the model as trustworthy in the OneLake catalog and in Power BI Desktop.</p><p>Which endorsement should be applied to the model?</p>",
+   "options": [
+    "Promoted",
+    "Certified",
+    "Master data",
+    "A Confidential sensitivity label"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Promoted means the item's creators think it's ready to reuse; no authorized review is involved.",
+    "Correct: Certified means an organization-authorized reviewer confirmed it meets quality standards.",
+    "Master data marks a core, single-source-of-truth data item such as a customer list, not a reviewed model.",
+    "Sensitivity labels classify and protect data; they aren't endorsement badges."
+   ],
+   "explanation": "<p>Fabric has three endorsement badges. <b>Promoted</b> can be set by anyone with write permission on the item. <b>Certified</b> can be applied only by users the Fabric administrator authorizes, after a review against quality standards. <b>Master data</b> marks the authoritative source for a type of business data. Here, an authorized reviewer validated the model, which is certification.</p>",
+   "reason": "Certification records that an authorized reviewer confirmed the item meets organizational quality standards.",
+   "learn": {
+    "title": "Endorsement overview",
+    "url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Endorsement badges differ in <i>who</i> can apply them and <i>what</i> they assert. One is self-service and expresses the creator's opinion. One requires an administrator-designated reviewer and asserts quality and authority. One asserts that the data is the core reference source for a business entity.</p>",
+    "links": [
+     {
+      "title": "Endorsement overview",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q6",
+   "section": "main",
+   "domain": "maintain",
+   "type": "match",
+   "stem": "<p>You are implementing governance for a Fabric tenant. Match each requirement to the feature that meets it.</p><p>Each feature may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Promoted endorsement",
+    "Certified endorsement",
+    "Master data endorsement",
+    "Sensitivity label",
+    "Impact analysis",
+    "Deployment rule"
+   ],
+   "targets": [
+    {
+     "text": "Classify a lakehouse so that Microsoft Purview protection follows the data into exported files.",
+     "correct": 3
+    },
+    {
+     "text": "Before renaming a warehouse column, list the downstream items in other workspaces and email their contacts.",
+     "correct": 4
+    },
+    {
+     "text": "Mark the Customer lakehouse as the authoritative single source of truth for customer data.",
+     "correct": 2
+    },
+    {
+     "text": "Let a model's author signal, without an approval process, that the model is ready for reuse.",
+     "correct": 0
+    }
+   ],
+   "explanation": "<p><b>Sensitivity labels</b> from Microsoft Purview Information Protection classify items and protect them against leakage. <b>Impact analysis</b> lists affected downstream items and workspaces and can notify their contacts. <b>Master data</b> marks the core source for business data such as customer lists. <b>Promoted</b> can be applied by any user with write permission, so no approval is involved. Certification needs an authorized reviewer, and deployment rules change settings between pipeline stages.</p>",
+   "reason": "Labels protect data, impact analysis finds and notifies dependents, master data marks the source of truth, and promotion is self-service.",
+   "learn": {
+    "title": "Impact analysis",
+    "url": "https://learn.microsoft.com/en-us/fabric/governance/impact-analysis"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Sort the requirements into three kinds of need. Some are about <i>protection</i> of data wherever it travels. Some are about <i>trust signals</i>, and these differ in who can grant them and what they mean. One is about understanding <i>dependencies</i> before a change.</p>",
+    "links": [
+     {
+      "title": "Apply sensitivity labels to Fabric items",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/apply-sensitivity-labels"
+     },
+     {
+      "title": "Endorsement overview",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+     },
+     {
+      "title": "Impact analysis: notify contacts",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/impact-analysis#notify-contacts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q7",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>You plan to change the data type of a column in a lakehouse table named <b>DimProduct</b>. Semantic models, dataflows and reports in several other workspaces depend on the lakehouse, and you don't have access to all of those workspaces.</p><p>You need to identify every potentially affected downstream item and inform the people responsible for them before you make the change. The solution must minimize effort.</p><p>What should you do?</p>",
+   "options": [
+    "Open impact analysis for the lakehouse, view <b>All downstream items</b>, and use <b>Notify contacts</b>.",
+    "Ask a Fabric administrator to export the activity log for the lakehouse.",
+    "Connect the workspace to Git and compare branches before you commit the change.",
+    "Open the lineage view of each workspace and email each workspace admin."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: impact analysis shows all downstream items across workspaces and emails their contact lists.",
+    "The activity log records past user operations, not dependencies.",
+    "Git compares item definitions; it doesn't find dependent items in other workspaces.",
+    "Workspace lineage is scoped to one workspace, and emailing admins manually takes more effort."
+   ],
+   "explanation": "<p><b>Impact analysis</b> needs write permission on the item. It lists direct children or all downstream items and workspaces. Items you can't access appear as <i>Limited access</i> but are still counted. <b>Notify contacts</b> sends a message to the contact lists of every affected workspace, including workspaces you can't access. Lineage views and Git don't provide cross-workspace notification.</p>",
+   "reason": "Impact analysis lists every downstream item, even where you lack access, and notifies the affected workspaces' contacts.",
+   "learn": {
+    "title": "Impact analysis",
+    "url": "https://learn.microsoft.com/en-us/fabric/governance/impact-analysis"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Fabric has a built-in feature for checking the downstream impact of a change. It can switch between direct children and every dependent item, groups results by type or workspace, and hides the names of items you can't open while still counting them. It can also message the contact lists of affected workspaces.</p>",
+    "links": [
+     {
+      "title": "Impact analysis: impact analysis pane",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/impact-analysis#impact-analysis-pane"
+     },
+     {
+      "title": "Impact analysis: privacy",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/impact-analysis#privacy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>You have a deployment pipeline with Development, Test and Production stages. A semantic model named <b>Sales</b> imports data from an Azure SQL database.</p><p>You create a data source rule on the Sales model in the <b>Production</b> stage so that it uses the production database. After you save the rule, the Sales model in the Production workspace still queries the test database.</p><p>What should you do?</p>",
+   "options": [
+    "Refresh the Sales semantic model in the Production workspace.",
+    "Re-create the rule in the Development stage.",
+    "Deploy the Sales model from the Test stage to the Production stage.",
+    "Change the data source credentials of the Sales model in the Production workspace."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "A refresh reuses the current connection; it doesn't apply a pending rule.",
+    "Deployment rules can't be created in the development stage.",
+    "Correct: rules take effect only the next time you deploy to the stage where they're defined.",
+    "Credentials authenticate the existing connection; they don't change which database is used."
+   ],
+   "explanation": "<p>A deployment rule is defined on the <b>target</b> stage. It takes effect only the <b>next time you deploy</b> content to that stage. Until you deploy from Test to Production, the model keeps its current data source. Rules can't be created in the first stage, and refreshing or changing credentials doesn't rebind the source.</p>",
+   "reason": "Deployment rules apply only when content is next deployed to the stage where the rule is defined.",
+   "learn": {
+    "title": "Create deployment rules",
+    "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules#considerations-and-limitations"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Deployment rules don't edit items that already exist in a stage. They change items while content is copied into that stage during a deployment. Ask what operation applies the rule, and where in the pipeline rules can be defined.</p>",
+    "links": [
+     {
+      "title": "Create deployment rules: create a deployment rule",
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules#create-a-deployment-rule"
+     },
+     {
+      "title": "Create deployment rules: considerations and limitations",
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules#considerations-and-limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q9",
+   "section": "main",
+   "domain": "maintain",
+   "type": "sequence",
+   "stem": "<p>You have a Fabric workspace named <b>Sales-Dev</b> that contains a report and a semantic model. You are a workspace admin. Your team uses an Azure DevOps Git repository.</p><p>You need to put the workspace under version control so that a developer can edit the report and model locally in Power BI Desktop and then publish the changes back to Sales-Dev through Git.</p><p>Which five actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Connect Sales-Dev to a branch of the Azure DevOps repository from the workspace settings.",
+    "Commit the workspace items to the connected branch from the Source control pane.",
+    "Clone the repository locally and open the report's <code>definition.pbir</code> file in Power BI Desktop.",
+    "Save the changes in Power BI Desktop, and then commit and push them to the branch.",
+    "In Sales-Dev, select <b>Update all</b> in the Source control pane.",
+    "Export the report as a .pbix file and upload it to the repository.",
+    "Publish the report from Power BI Desktop directly to Sales-Dev."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "<p>Git integration works at workspace level. An admin connects the workspace to a branch, and the first commit writes the item definitions to the repository as a Power BI project (PBIP) folder structure. A Git-connected workspace doesn't contain a .pbip file, so the developer opens <code>definition.pbir</code> in the report folder, which also opens the model. After the developer pushes changes, the workspace pulls them with <b>Update</b>. Uploading a .pbix or publishing from Desktop bypasses source control.</p>",
+   "reason": "Connect, commit, clone and open definition.pbir, push the changes, then update the workspace from Git.",
+   "learn": {
+    "title": "Power BI Desktop projects: frequently asked questions",
+    "url": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview#frequently-asked-questions"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Think about the round trip: the workspace must first be linked to a branch and its content written to the repository. The developer then works on a local copy of the text-based project files. Changes come back to the service by syncing from the branch, not by publishing. Remember that a Git-connected workspace stores no .pbip shortcut file, so look for the file in the report folder that opens both report and model.</p>",
+    "links": [
+     {
+      "title": "What is Microsoft Fabric Git integration?",
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+     },
+     {
+      "title": "Power BI Desktop projects: open a Power BI project",
+      "url": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview#open-a-power-bi-project"
+     },
+     {
+      "title": "Power BI Desktop projects: frequently asked questions",
+      "url": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview#frequently-asked-questions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q10",
+   "section": "main",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>Your semantic models are in a workspace on a Fabric F64 capacity. A modeler uses Tabular Editor to connect to the workspace through the XMLA endpoint. The modeler can browse the model and run DAX queries, but saving metadata changes to the model fails.</p><p>The tenant setting <b>Allow XMLA endpoints and Analyze in Excel with on-premises semantic models</b> is enabled. The modeler is a Contributor in the workspace.</p><p>What should you do so that the modeler can save changes?</p>",
+   "options": [
+    "Set the <b>XMLA Endpoint</b> setting of the capacity's semantic model workload to <b>Read Write</b>.",
+    "Grant the modeler Build permission on the semantic model.",
+    "Enable the tenant setting <b>Users can work with semantic models in Excel using a live connection</b>.",
+    "Add the modeler to the Admin role of the workspace."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: the endpoint is read-only by default; write operations need Read Write on the capacity.",
+    "Build permission gives read access like a database reader; it doesn't allow metadata writes.",
+    "This setting controls Analyze in Excel, not XMLA write access.",
+    "Contributors already have write permission on semantic models, so the role isn't the blocker."
+   ],
+   "explanation": "<p>By default the XMLA endpoint of a capacity is <b>read-only</b>: tools can query data and metadata but can't change them. A capacity admin must set the <b>XMLA Endpoint</b> workload setting to <b>Read Write</b>. Workspace Contributors and above already have Write permission on semantic models, which equals Analysis Services database admin, so changing roles or Build permission doesn't help.</p>",
+   "reason": "The capacity's XMLA endpoint is read-only until a capacity admin sets it to Read Write.",
+   "learn": {
+    "title": "Semantic model connectivity with the XMLA endpoint: enable XMLA read-write",
+    "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#enable-xmla-read-write"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Three separate settings and permissions control XMLA access: a tenant switch, a capacity workload setting, and the user's permission on the model. The symptom here is that reads work but writes don't, so ask which of these defaults to allowing only queries.</p>",
+    "links": [
+     {
+      "title": "XMLA endpoint: enable XMLA read-write",
+      "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#enable-xmla-read-write"
+     },
+     {
+      "title": "XMLA endpoint: security",
+      "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#security"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "section": "main",
+   "domain": "maintain",
+   "type": "dropdown",
+   "stem": "<p>Contoso, Ltd. uses the tenant domain <b>contoso.com</b>. A consultant from Fabrikam (fabrikam.com) is invited to the Contoso tenant as a B2B guest and has Write permission on the semantic models in the Contoso workspace <b>Sales Analytics</b>.</p><p>The consultant must connect to the workspace from SQL Server Management Studio (SSMS) to run TMSL scripts.</p><p>How should the consultant complete the connection? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Setting</th><th>Value</th></tr><tr><td>Server type</td><td>Analysis Services</td></tr><tr><td>Server name</td><td><code>powerbi://api.powerbi.com/v1.0/{{0}}/{{1}}</code></td></tr><tr><td>Authentication</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Tenant segment",
+     "options": [
+      "myorg",
+      "contoso.com",
+      "fabrikam.com",
+      "common"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Workspace segment",
+     "options": [
+      "Sales Analytics",
+      "Sales%20Analytics",
+      "Sales_Analytics",
+      "SalesAnalytics.Workspace"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Authentication",
+     "options": [
+      "Active Directory - Universal with MFA",
+      "Windows Authentication",
+      "SQL Server Authentication"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>A workspace connection URL has the form <code>powerbi://api.powerbi.com/v1.0/[tenant name]/[workspace name]</code>. <code>myorg</code> works only for users in their <b>home</b> tenant. A B2B guest must specify the tenant that hosts the workspace, here contoso.com. Workspace names must be URI encoded, so a space becomes <code>%20</code>. SSMS connects with <b>Active Directory - Universal with MFA</b>.</p>",
+   "reason": "Guests name the host tenant (contoso.com), the workspace name is URI-encoded, and SSMS uses Universal with MFA.",
+   "learn": {
+    "title": "XMLA endpoint: connecting to a Premium workspace",
+    "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#connecting-to-a-premium-workspace"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The workspace URL acts like an Analysis Services server name. Its tenant segment has a shortcut that only resolves to the signed-in user's <i>own</i> tenant, which matters for guests. The workspace name is part of a URL, so reserved characters must be encoded as defined in RFC 3986. SSMS uses Microsoft Entra interactive sign-in for these connections.</p>",
+    "links": [
+     {
+      "title": "XMLA endpoint: connecting to a Premium workspace",
+      "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#connecting-to-a-premium-workspace"
+     },
+     {
+      "title": "XMLA endpoint: connect with SSMS",
+      "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools#connect-with-ssms"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "section": "main",
+   "domain": "maintain",
+   "type": "multi",
+   "stem": "<p>You manage report standards for a team of Power BI authors. You need to provide two reusable assets:</p><ul><li>A file that starts a new report with the standard report pages, data model, measures and Power Query queries, but contains <b>no data</b>.</li><li>A file that opens Power BI Desktop with a connection to the warehouse's SQL analytics endpoint already set, so authors only choose the tables to load.</li></ul><p>Which two file types should you create? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "A Power BI template (.pbit) file",
+    "A Power BI data source (.pbids) file",
+    "A Power BI Desktop (.pbix) file",
+    "A Power BI project (.pbip) file",
+    "A report definition (.pbir) file"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: a template has pages, model definition and queries but no data.",
+    "Correct: a .pbids file holds one data source connection and opens the Navigator so you can pick tables.",
+    "A .pbix file contains the imported data, which the first requirement rules out.",
+    "A .pbip file points to a project folder for source control; it isn't a distribution template.",
+    "A .pbir file opens one report in a project folder; it doesn't predefine a connection for new reports."
+   ],
+   "explanation": "<p>A <b>.pbit</b> template contains report pages, the data model definition and all queries, without data. A <b>.pbids</b> file contains one data source connection. When an author opens it, Power BI Desktop prompts for credentials and opens the Navigator. Project files (.pbip, .pbir) are for source control and editing, not for distributing starting points.</p>",
+   "reason": "A .pbit template gives layout, model and queries without data; a .pbids file pre-defines one data connection.",
+   "learn": {
+    "title": "Create and use report templates in Power BI Desktop",
+    "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates#creating-report-templates"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Power BI has several file formats for reuse. One captures the report and model <i>definition</i> without data and prompts for parameters when opened. Another, a small JSON file, captures only a <i>connection</i> and then lets the author choose what to load. The project formats exist mainly for version control.</p>",
+    "links": [
+     {
+      "title": "Create and use report templates in Power BI Desktop",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates#creating-report-templates"
+     },
+     {
+      "title": "Data sources in Power BI Desktop: use PBIDS files to get data",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources#use-pbids-files-to-get-data"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q13",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>Your analytics team has many years of experience building SQL Server data warehouses. They need a Fabric data store for a star schema that they will load with T-SQL stored procedures, including multi-table transactions. Report consumers will query it with T-SQL and Power BI.</p><p>Which data store should you use?</p>",
+   "options": [
+    "Warehouse",
+    "Lakehouse",
+    "Eventhouse",
+    "Cosmos DB in Fabric"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Fabric Data Warehouse supports T-SQL DDL/DML, stored procedures and multi-table transactions.",
+    "A lakehouse is best for Spark-centric data engineering; its SQL analytics endpoint is read-only for tables.",
+    "An eventhouse is for streaming, high-granularity event data analyzed with KQL.",
+    "Cosmos DB in Fabric is a NoSQL operational database."
+   ],
+   "explanation": "<p>The Fabric decision guide recommends <b>Fabric Data Warehouse</b> for enterprise data warehousing, SQL-based BI and full SQL transaction support. The team's skills (T-SQL) and the need for multi-table transactions decide it. A lakehouse suits Spark and data engineering. An eventhouse suits streaming events. Cosmos DB in Fabric is for NoSQL workloads.</p>",
+   "reason": "T-SQL skills and multi-table transactions point to Fabric Data Warehouse.",
+   "learn": {
+    "title": "Microsoft Fabric decision guide: choose a data store",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>The decision guide lists two main factors for choosing between Fabric data stores: the team's skill set and whether you need multi-table transactions. Match the team's language and the transactional ETL pattern to the store whose primary language is T-SQL with full read/write support.</p>",
+    "links": [
+     {
+      "title": "Microsoft Fabric decision guide: choose a data store",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q14",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A manufacturer streams JSON telemetry from 40,000 machines every second. Engineers need interactive, ad hoc analysis over time-series data at fine granularity, including the last few minutes of events.</p><p>Which Fabric data store should you use to land and analyze the telemetry?</p>",
+   "options": [
+    "Warehouse",
+    "SQL database in Fabric",
+    "Lakehouse",
+    "Eventhouse"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "A warehouse is designed for SQL-based BI and batch loading, not high-frequency event ingestion.",
+    "SQL database in Fabric is for operational OLTP workloads.",
+    "A lakehouse is suited to batch data engineering; it's not optimized for interactive analytics on streaming events.",
+    "Correct: an eventhouse is built for streaming, high-granularity event data with interactive KQL analytics."
+   ],
+   "explanation": "<p>The decision guide recommends an <b>eventhouse</b> for streaming event data and high-granularity (time, space, detail) activity data in JSON or text, for interactive analytics. Its KQL databases support time-series functions and fast queries over recent data. The other stores target BI warehousing, OLTP or batch data engineering.</p>",
+   "reason": "Streaming, high-granularity telemetry for interactive analysis is the eventhouse use case.",
+   "learn": {
+    "title": "Microsoft Fabric decision guide: choose a data store",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Fabric's decision guide maps each data store to an ideal use case. Look for the store whose description mentions streaming event data, fine granularity in time or detail, and interactive analytics, and whose primary query language is designed for logs and time series.</p>",
+    "links": [
+     {
+      "title": "Microsoft Fabric decision guide: choose a data store",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store"
+     },
+     {
+      "title": "Introduction to Fabric Real-Time hub",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q15",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>You have an eventhouse that contains a KQL database named <b>Telemetry</b>. A table named <b>DeviceEvents</b> holds the last 90 days of events.</p><p>You need to use DeviceEvents as a table in a Direct Lake semantic model. The solution must avoid building a separate ingestion process and must not duplicate storage costs.</p><p>What should you do first?</p>",
+   "options": [
+    "Add a lakehouse destination to the eventstream that feeds DeviceEvents.",
+    "Create a shortcut in the KQL database that points to a lakehouse.",
+    "Turn on OneLake availability for the DeviceEvents table.",
+    "Create a pipeline with a Copy activity that exports DeviceEvents to a warehouse nightly."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "This creates a second ingestion path and a second copy of the data.",
+    "This points the KQL database at lakehouse data, the wrong direction.",
+    "Correct: OneLake availability exposes the table in Delta Lake format for Direct Lake, at no extra storage cost.",
+    "A nightly copy adds an ingestion process, duplicates data and adds latency."
+   ],
+   "explanation": "<p>Turning on <b>OneLake availability</b> for a KQL database or table creates a logical copy of the data in Delta Lake format. Other Fabric engines can then query it, including Power BI Direct Lake. There's no extra storage cost. Adding a lakehouse destination or a Copy activity duplicates ingestion and storage. A KQL shortcut points the other way.</p>",
+   "reason": "OneLake availability publishes KQL table data as Delta tables that Direct Lake can read, with no extra storage cost.",
+   "learn": {
+    "title": "Turn on OneLake availability for an eventhouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Direct Lake reads Delta tables in OneLake. Most Fabric stores write Delta by default, but KQL databases make their data available in OneLake only when you opt in. Look for the setting that publishes KQL data in Delta format without another pipeline or extra storage cost.</p>",
+    "links": [
+     {
+      "title": "Turn on OneLake availability for an eventhouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability#how-onelake-availability-works-for-kql-databases"
+     },
+     {
+      "title": "Direct Lake overview: comparison of storage modes",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#comparison-of-storage-modes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "section": "main",
+   "domain": "prepare",
+   "type": "yesno",
+   "stem": "<p>You turned on OneLake availability for a KQL database named <b>Ops</b> in an eventhouse, and you applied the option to existing tables.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "While OneLake availability is turned on, you can't rename tables in Ops.",
+     "correct": true
+    },
+    {
+     "text": "While OneLake availability is turned on, you can't add a column to a table in Ops.",
+     "correct": false
+    },
+    {
+     "text": "Data that the Ops data retention policy removes is also removed from the OneLake copy.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>While OneLake availability is on, you can't rename tables, alter column types, apply row-level security, or delete, truncate or purge data. <b>Adding or deleting columns is supported.</b> The database's data retention policy also applies to the data in OneLake, so expired data is removed from both. To do a blocked task, turn availability off, do the task, and turn it on again.</p>",
+   "reason": "Renames are blocked, adding columns is allowed, and the retention policy also applies to the OneLake copy.",
+   "learn": {
+    "title": "Turn on OneLake availability for an eventhouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability#how-onelake-availability-works-for-kql-databases"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>OneLake availability keeps a Delta Lake representation in sync with the KQL table. Operations that would break the link between the two, such as renaming or rewriting existing data, are restricted. Schema changes that sync can simply follow are allowed. Retention is a policy of the source database, so think about whether the synced copy keeps data the source has dropped.</p>",
+    "links": [
+     {
+      "title": "OneLake availability: how it works for KQL databases",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability#how-onelake-availability-works-for-kql-databases"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>Your company stores curated sales data as Delta tables in an Azure Data Lake Storage Gen2 account. You have a Fabric lakehouse named <b>LH1</b>.</p><p>Analysts must query the sales data by using the SQL analytics endpoint of LH1. The data must not be copied into OneLake.</p><p>What should you do?</p>",
+   "options": [
+    "Create a shortcut at the top level of the <b>Tables</b> section of LH1 that points to the Delta folder.",
+    "Create a shortcut in the <b>Files</b> section of LH1 that points to the Delta folder.",
+    "Create a Copy job that loads the Delta folder into LH1 every hour.",
+    "Create a shortcut in a subfolder of the <b>Tables</b> section named <code>Tables/sales/</code>."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: a Delta-format target in Tables is recognized as a table and is queryable from the SQL endpoint.",
+    "Table discovery doesn't happen in Files, so the SQL endpoint won't show the data as a table.",
+    "A Copy job copies the data, which breaks the requirement.",
+    "Shortcuts in Tables can be created only at the top level, not in subdirectories."
+   ],
+   "explanation": "<p>A shortcut is like a symbolic link, so no data is copied. When a shortcut in the <b>Tables</b> section points to Delta data, the lakehouse synchronizes the table metadata and the SQL analytics endpoint can query it. Shortcuts in Tables must be at the top level. Shortcuts in <b>Files</b> can go anywhere, but no table discovery happens there.</p>",
+   "reason": "A top-level Tables shortcut to Delta data is discovered as a table and is queryable from the SQL endpoint without copying.",
+   "learn": {
+    "title": "OneLake shortcuts: where can I create shortcuts?",
+    "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#where-can-i-create-shortcuts"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A lakehouse has two top-level areas that treat shortcuts differently. In one, the lakehouse looks for supported table formats and registers what it finds as tables, but only at a single folder level. In the other, there's no table discovery. Ask which area makes the data visible to the SQL analytics endpoint.</p>",
+    "links": [
+     {
+      "title": "OneLake shortcuts: where can I create shortcuts?",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#where-can-i-create-shortcuts"
+     },
+     {
+      "title": "OneLake shortcuts: where can I access shortcuts?",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#where-can-i-access-shortcuts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A lakehouse named <b>LH1</b> contains a shortcut at <code>Files/Raw</code> that points to the <code>landing</code> container of an ADLS Gen2 account. You have write permissions on the storage account.</p><p>In the Lakehouse explorer, you delete the folder <code>Files/Raw/2024</code>.</p><p>What is the result?</p>",
+   "options": [
+    "Only the folder reference in OneLake is removed; the 2024 directory remains in ADLS Gen2.",
+    "The delete fails because shortcuts to external storage are read-only.",
+    "The whole shortcut is removed and the landing container is unaffected.",
+    "The 2024 directory is deleted from the landing container in ADLS Gen2."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Only deleting the shortcut object itself leaves the target untouched; this deletes a folder inside it.",
+    "ADLS Gen2 shortcuts aren't read-only when you have write permissions at the target.",
+    "Deleting a folder inside the shortcut doesn't remove the shortcut object.",
+    "Correct: deleting content inside a shortcut deletes it at the target when you have permission there."
+   ],
+   "explanation": "<p>Shortcuts don't cascade deletes: deleting the <b>shortcut</b> (<code>Files/Raw</code>) leaves the target unchanged. But if you delete a <b>file or folder inside</b> a shortcut and you have delete permission in the target, the item is deleted from the target too. Here the 2024 directory is removed from the ADLS Gen2 container.</p>",
+   "reason": "Deleting a folder inside a shortcut deletes it in the target storage when you have permission there.",
+   "learn": {
+    "title": "OneLake shortcuts: how do shortcuts handle deletions?",
+    "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#how-do-shortcuts-handle-deletions"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>A shortcut behaves like a symbolic link. Compare deleting the <i>link itself</i> with deleting something you reach <i>through</i> the link. The second operation runs against the target storage with your identity, so your permissions there decide what happens.</p>",
+    "links": [
+     {
+      "title": "OneLake shortcuts: how do shortcuts handle deletions?",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#how-do-shortcuts-handle-deletions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "section": "main",
+   "domain": "prepare",
+   "type": "match",
+   "stem": "<p>You are helping analysts discover data in Microsoft Fabric. Match each task to the experience that you should use.</p><p>Each experience may be used once, more than once, or not at all.</p>",
+   "values": [
+    "OneLake catalog: Explore tab",
+    "OneLake catalog: Govern tab",
+    "OneLake catalog: Secure tab",
+    "Real-Time hub",
+    "Workspace lineage view"
+   ],
+   "targets": [
+    {
+     "text": "Browse all lakehouses and semantic models that you can access across workspaces, and filter by endorsement.",
+     "correct": 0
+    },
+    {
+     "text": "Find eventstream outputs and KQL tables across the tenant and subscribe to Azure Blob Storage events.",
+     "correct": 3
+    },
+    {
+     "text": "Review workspace roles and OneLake security roles for items in one place.",
+     "correct": 2
+    },
+    {
+     "text": "See governance insights and recommended actions for the data you own.",
+     "correct": 1
+    }
+   ],
+   "explanation": "<p>The <b>OneLake catalog</b> has three tabs. <b>Explore</b> finds and inspects items. <b>Govern</b> shows governance health and recommended actions. <b>Secure</b> centralizes workspace roles and OneLake security roles. <b>Real-Time hub</b> is the tenant-wide place for streaming data: it lists streams and KQL tables and provides connectors for Fabric and Azure events. Lineage view is scoped to one workspace.</p>",
+   "reason": "Explore finds items, Govern shows governance health, Secure manages roles, and Real-Time hub is for streams and events.",
+   "learn": {
+    "title": "OneLake catalog overview: choose the right experience",
+    "url": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview#choose-the-right-experience"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Fabric has two tenant-wide discovery hubs. One covers items at rest (lakehouses, warehouses, semantic models) and splits its work into finding, governing and securing. The other covers data in motion: streams, KQL tables, and Fabric or Azure events.</p>",
+    "links": [
+     {
+      "title": "OneLake catalog overview",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview#choose-the-right-experience"
+     },
+     {
+      "title": "Introduction to Fabric Real-Time hub",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q20",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>You are working in the SQL analytics endpoint of a lakehouse. You need to create an object that joins three Delta tables and that analysts can query by name.</p><p>Which object can you create directly in the SQL analytics endpoint?</p>",
+   "options": [
+    "A table, by using CREATE TABLE AS SELECT",
+    "A view",
+    "A trigger",
+    "A table, by using SELECT … INTO"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Creating tables isn't supported in the SQL analytics endpoint; only in a warehouse.",
+    "Correct: you can create views, functions and procedures on top of the lakehouse Delta tables.",
+    "Triggers aren't supported in Fabric Data Warehouse or the SQL analytics endpoint.",
+    "SELECT … INTO also creates a table, which the endpoint doesn't allow."
+   ],
+   "explanation": "<p>The SQL analytics endpoint of a lakehouse is read-only for tables. Creating, altering and dropping tables, and INSERT/UPDATE/DELETE, are supported only in a Warehouse. You <b>can</b> create T-SQL <b>views</b>, functions and stored procedures that reference the Delta tables. Triggers aren't supported.</p>",
+   "reason": "The SQL analytics endpoint allows views, functions and procedures over Delta tables, but not tables.",
+   "learn": {
+    "title": "T-SQL surface area in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>In a lakehouse, Spark owns the Delta tables, so the SQL engine there doesn't create or modify tables. It can still store logic objects that read from the existing tables. Also check the list of statements that Fabric's SQL engine doesn't support at all.</p>",
+    "links": [
+     {
+      "title": "T-SQL surface area in Fabric Data Warehouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+     },
+     {
+      "title": "T-SQL surface area: limitations",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q21",
+   "section": "main",
+   "domain": "prepare",
+   "type": "dropdown",
+   "stem": "<p>You have a Fabric warehouse with a staging table named <code>stg.Customer</code> and a dimension table named <code>dbo.DimCustomer</code>. You need a stored procedure that implements a type 1 slowly changing dimension:</p><ul><li>Existing customers whose email changed must be overwritten.</li><li>New customers must be inserted.</li></ul><p>How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">CREATE PROCEDURE dbo.usp_LoadDimCustomer\nAS\nBEGIN\n    {{0}} dbo.DimCustomer AS tgt\n    USING stg.Customer AS src\n        ON tgt.CustomerID = src.CustomerID\n    WHEN MATCHED AND tgt.Email &lt;&gt; src.Email THEN\n        {{1}} SET tgt.Email = src.Email\n    WHEN NOT MATCHED {{2}} THEN\n        INSERT (CustomerID, CustomerName, Email)\n        VALUES (src.CustomerID, src.CustomerName, src.Email);\nEND</pre>",
+   "dropdowns": [
+    {
+     "label": "Statement",
+     "options": [
+      "MERGE INTO",
+      "INSERT INTO",
+      "UPDATE",
+      "UPSERT INTO"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Matched action",
+     "options": [
+      "UPDATE",
+      "MERGE",
+      "ALTER",
+      "REPLACE"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Not matched clause",
+     "options": [
+      "BY TARGET",
+      "BY SOURCE",
+      "ON SOURCE",
+      "IN TARGET"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>MERGE is generally available in Fabric Data Warehouse. <code>MERGE INTO … USING … ON</code> compares the target with the source. <code>WHEN MATCHED … THEN UPDATE SET</code> overwrites the changed attribute (SCD type 1). <code>WHEN NOT MATCHED BY TARGET THEN INSERT</code> adds rows that exist only in the source. <code>BY SOURCE</code> would act on target rows missing from staging, such as deletions.</p>",
+   "reason": "MERGE INTO with WHEN MATCHED … UPDATE and WHEN NOT MATCHED BY TARGET … INSERT implements an SCD type 1 upsert.",
+   "learn": {
+    "title": "T-SQL surface area in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>One T-SQL statement can compare a source with a target and update, insert or delete in a single pass, and Fabric Data Warehouse supports it. Type 1 changes overwrite attributes in place. Think about which side a <i>new</i> customer is missing from: the source or the target.</p>",
+    "links": [
+     {
+      "title": "T-SQL surface area in Fabric Data Warehouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+     },
+     {
+      "title": "Dimensional modeling: manage historical change",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#manage-historical-change"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q22",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A Fabric notebook loads order changes into a Spark DataFrame named <code>df</code> with the columns OrderID, Status, Amount and ModifiedDate. The data contains several versions of some orders.</p><p>You need to keep only the <b>most recent</b> version of each order (highest ModifiedDate) and keep all columns.</p><p>Which code should you use? (The exhibit shows the import statements.)</p>",
+   "options": [
+    "<code>df_out = df.dropDuplicates([\"OrderID\"])</code>",
+    "<code>w = Window.partitionBy(\"OrderID\").orderBy(F.col(\"ModifiedDate\").desc())<br>df_out = df.withColumn(\"rn\", F.row_number().over(w)).filter(\"rn = 1\").drop(\"rn\")</code>",
+    "<code>df_out = df.distinct()</code>",
+    "<code>df_out = df.groupBy(\"OrderID\").agg(F.max(\"ModifiedDate\"))</code>"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "dropDuplicates keeps an arbitrary row per OrderID, not necessarily the latest.",
+    "Correct: row_number over each OrderID ordered by ModifiedDate descending keeps exactly the latest row.",
+    "distinct removes only rows that are identical in every column.",
+    "This returns only OrderID and the maximum date; Status and Amount are lost."
+   ],
+   "explanation": "<p>To keep the latest row per key with all columns, rank the rows inside each key with a window function and keep rank 1. <code>dropDuplicates</code> doesn't guarantee which duplicate survives. <code>distinct</code> only removes full-row duplicates. A <code>groupBy</code> with <code>max</code> loses the other columns unless you join back.</p>",
+   "reason": "A row_number window ordered by ModifiedDate descending keeps exactly the newest row per OrderID with all columns.",
+   "learn": {
+    "title": "Dimensional modeling: dimension table size (deduplication)",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#dimension-table-size"
+   },
+   "difficulty": "medium",
+   "exhibits": [
+    {
+     "title": "Notebook imports",
+     "type": "code",
+     "content": "from pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n\ndf = spark.read.table(\"bronze.order_changes\")\ndf.printSchema()\n# root\n#  |-- OrderID: integer\n#  |-- Status: string\n#  |-- Amount: decimal(18,2)\n#  |-- ModifiedDate: timestamp"
+    }
+   ],
+   "hint": {
+    "text": "<p>Deduplication has two parts: deciding <i>which</i> rows count as duplicates (the key) and deciding <i>which</i> duplicate to keep (an ordering). Methods that only look at the key, or that compare whole rows, don't let you control which version survives. Aggregations keep only what you aggregate.</p>",
+    "links": [
+     {
+      "title": "Dimensional modeling: dimension table size",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#dimension-table-size"
+     },
+     {
+      "title": "Optimize Delta Lake tables with V-order",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q23",
+   "section": "main",
+   "domain": "prepare",
+   "type": "multi",
+   "stem": "<p>You load a fact table named <code>FactSales</code> in a Fabric warehouse. About 2% of source sales rows have no customer, so their CustomerKey is NULL. Reports must include those sales, and an inner join from FactSales to <code>DimCustomer</code> must not drop them.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Insert a row into DimCustomer with the surrogate key <b>-1</b> and the name <b>Unknown</b>.",
+    "During the fact load, replace a NULL or unmatched CustomerKey with <b>-1</b>.",
+    "Delete the fact rows that have a NULL CustomerKey.",
+    "Create an enforced foreign key constraint from FactSales to DimCustomer.",
+    "Store the customer name directly in FactSales instead of a key."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: a special 'Unknown' member gives orphaned facts a valid dimension row.",
+    "Correct: mapping missing keys to the unknown member keeps every fact row joinable.",
+    "Deleting rows loses sales, which breaks the requirement to include them.",
+    "Fabric Warehouse supports only NOT ENFORCED foreign keys, and this wouldn't fix the NULLs.",
+    "Putting descriptive attributes in the fact table breaks star schema design."
+   ],
+   "explanation": "<p>A common dimensional pattern adds <b>special dimension members</b>, for example -1 for Unknown, which is a lookup failure during the fact load. The ETL then maps NULL or unmatched business keys to that surrogate key. Every fact row stays joinable and is reported under Unknown. Fabric Warehouse foreign keys can't be enforced, so the ETL process must handle integrity.</p>",
+   "reason": "An Unknown dimension member plus mapping missing keys to it keeps every fact row joinable and reportable.",
+   "learn": {
+    "title": "Dimensional modeling: special dimension members",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#special-dimension-members"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>In a star schema, every fact row should point to a real dimension row, even when the source doesn't know the value. Dimensional modeling guidance reserves certain surrogate key values for states like missing, unknown or not applicable. Think about what has to exist in the dimension and what the load process must do with the fact rows.</p>",
+    "links": [
+     {
+      "title": "Dimensional modeling: special dimension members",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#special-dimension-members"
+     },
+     {
+      "title": "Dimensional modeling: foreign keys",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#foreign-keys"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q24",
+   "section": "main",
+   "domain": "prepare",
+   "type": "multi",
+   "stem": "<p>You are designing a star schema in a lakehouse for a Direct Lake semantic model. The source system has normalized <code>Product</code>, <code>Subcategory</code> and <code>Category</code> tables. Product attributes such as list price change occasionally, and analysts must report historical sales by the product attributes that were valid at the time of sale.</p><p>Which two design choices should you make? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Denormalize Product, Subcategory and Category into a single DimProduct table.",
+    "Add an integer surrogate key to DimProduct and track attribute history as SCD type 2.",
+    "Relate the Subcategory and Category tables to the fact table with many-to-many relationships.",
+    "Use the source ProductID as the only key in DimProduct and overwrite changes.",
+    "Add calculated columns in the semantic model to derive Category from Subcategory."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: dimensions should normally be denormalized, and model hierarchies need columns from one table.",
+    "Correct: SCD type 2 needs a surrogate key because the natural key repeats across versions.",
+    "Many-to-many relationships between dimension and fact tables are unnecessary and confusing here.",
+    "Overwriting (type 1) loses the historical attribute values that analysts need.",
+    "Direct Lake semantic models don't support calculated columns on Direct Lake tables, so derive columns upstream."
+   ],
+   "explanation": "<p>Dimension tables should almost always be <b>denormalized</b>, and a model hierarchy can only use columns from one table. SCD <b>type 2</b> keeps history by inserting a new version row, which requires a <b>surrogate key</b> because the natural ProductID repeats. Direct Lake doesn't support calculated columns on Direct Lake tables, so derive attributes in the lakehouse.</p>",
+   "reason": "Flatten the snowflake into one DimProduct and use a surrogate key with SCD type 2 to keep history.",
+   "learn": {
+    "title": "Dimensional modeling: dimension tables",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#denormalization-vs-normalization"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Consider two separate questions. First, how many tables should one business entity use in a star schema, given how model hierarchies work? Second, which slowly changing dimension type preserves the values that were valid at the time of sale, and what kind of key does it need when the same business key appears more than once?</p>",
+    "links": [
+     {
+      "title": "Dimensional modeling: denormalization vs. normalization",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#denormalization-vs-normalization"
+     },
+     {
+      "title": "Dimensional modeling: surrogate key",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#surrogate-key"
+     },
+     {
+      "title": "Dimensional modeling: manage historical change",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#manage-historical-change"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q25",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A KQL table named <b>Telemetry</b> has the columns DeviceId (string), EventTime (datetime) and Temperature (real).</p><p>You need a query that returns the number of events for each device in 5-minute intervals.</p><p>Which query should you use?</p>",
+   "options": [
+    "<code>Telemetry | summarize Events = count() by DeviceId, EventTime</code>",
+    "<code>Telemetry | summarize Events = count() by bin(EventTime, 5m)</code>",
+    "<code>Telemetry | summarize Events = count() by DeviceId, bin(EventTime, 5m)</code>",
+    "<code>Telemetry | extend Events = count() by DeviceId, bin(EventTime, 5m)</code>"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Grouping by the raw timestamp creates one group per distinct time, not 5-minute buckets.",
+    "This counts events per interval for all devices together; DeviceId is missing.",
+    "Correct: summarize count() grouped by DeviceId and a 5-minute bin of EventTime.",
+    "extend adds a calculated column per row; it can't aggregate with a by clause."
+   ],
+   "explanation": "<p>The <b>summarize</b> operator groups rows by the <code>by</code> expressions and computes aggregations per group. To group a datetime into fixed intervals, use <code>bin(EventTime, 5m)</code>, because automatic time binning isn't supported. The query must group by both DeviceId and the bin.</p>",
+   "reason": "summarize count() by DeviceId and bin(EventTime, 5m) counts events per device per 5-minute interval.",
+   "learn": {
+    "title": "summarize operator (KQL)",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>In KQL, aggregation always uses one operator with a <code>by</code> clause listing every grouping column. A raw timestamp has almost as many distinct values as there are rows, so to get fixed-width intervals you must round it with a binning function. Make sure every dimension in the requirement appears in the grouping.</p>",
+    "links": [
+     {
+      "title": "summarize operator (KQL)",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q26",
+   "section": "main",
+   "domain": "prepare",
+   "type": "dropdown",
+   "stem": "<p>A KQL table named <b>Telemetry</b> has the columns DeviceId, Timestamp and Temperature.</p><p>You need to return the 10 devices with the highest average temperature over the <b>last 7 days</b>, but only devices whose average is above 80. The results must show the highest average first.</p><p>How should you complete the query? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">Telemetry\n| where Timestamp &gt; ago({{0}})\n| {{1}} AvgTemp = avg(Temperature), Readings = count() by DeviceId\n| {{2}} AvgTemp &gt; 80\n| {{3}} AvgTemp desc\n| take 10</pre>",
+   "dropdowns": [
+    {
+     "label": "Time span",
+     "options": [
+      "7d",
+      "7days",
+      "-7d",
+      "P7D"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Aggregation operator",
+     "options": [
+      "summarize",
+      "project",
+      "extend",
+      "make-series"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Filter operator",
+     "options": [
+      "where",
+      "having",
+      "filter",
+      "top"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Sort operator",
+     "options": [
+      "sort by",
+      "sort",
+      "rank by",
+      "group by"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p><code>ago(7d)</code> uses a KQL timespan literal. <b>summarize</b> computes the average and count per device. KQL has no HAVING clause: you filter aggregated results with another <b>where</b> after summarize. <b>sort by … desc</b> orders the rows before <code>take 10</code>. <code>project</code> and <code>extend</code> don't aggregate, and <code>make-series</code> builds arrays.</p>",
+   "reason": "Use ago(7d), summarize … by DeviceId, a second where on the aggregate, then sort by … desc.",
+   "learn": {
+    "title": "summarize operator (KQL)",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>KQL is a pipeline: each operator takes the previous result as input. That's why there's no special post-aggregation filter keyword; you reuse the ordinary row filter after the aggregation step. Timespans use short literals such as <code>1h</code> or <code>2d</code>.</p>",
+    "links": [
+     {
+      "title": "summarize operator (KQL)",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A semantic model contains <code>'Product'[Category]</code>, <code>'Date'[Year]</code> and the measure <code>[Total Sales]</code>.</p><p>You need to write a DAX query in DAX query view that returns each product category with its 2025 sales, and only categories with 2025 sales greater than 1,000,000.</p><p>Which query should you use? The exhibit shows the candidate queries.</p>",
+   "options": [
+    "Query A",
+    "Query B",
+    "Query C",
+    "Query D"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Query A has no year filter, so it returns sales for all years.",
+    "Query B passes a Boolean measure condition as a SUMMARIZECOLUMNS filter argument; filter arguments must be tables.",
+    "Query C returns a scalar measure; EVALUATE needs a table expression.",
+    "Correct: TREATAS filters the year inside SUMMARIZECOLUMNS, and an outer FILTER keeps rows above 1,000,000."
+   ],
+   "explanation": "<p>A DAX query uses <code>EVALUATE</code> followed by a table expression. <b>SUMMARIZECOLUMNS</b> takes group-by columns, optional <b>filter tables</b> (such as <code>TREATAS({2025}, 'Date'[Year])</code>) and name/expression pairs. A filter on the measure result must be applied to the returned table, for example with an outer <code>FILTER</code>. Query A ignores the year, Query B misuses a filter argument, and Query C isn't a table.</p>",
+   "reason": "SUMMARIZECOLUMNS with a TREATAS year filter, wrapped in FILTER on the measure, returns the required rows.",
+   "learn": {
+    "title": "SUMMARIZECOLUMNS function (DAX)",
+    "url": "https://learn.microsoft.com/en-us/dax/summarizecolumns-function-dax"
+   },
+   "difficulty": "hard",
+   "exhibits": [
+    {
+     "title": "Candidate DAX queries",
+     "type": "code",
+     "content": "-- Query A\nEVALUATE\nFILTER(\n    ADDCOLUMNS(VALUES('Product'[Category]), \"Sales\", [Total Sales]),\n    [Sales] > 1000000\n)\n\n-- Query B\nEVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    TREATAS({2025}, 'Date'[Year]),\n    [Total Sales] > 1000000,\n    \"Sales\", [Total Sales]\n)\n\n-- Query C\nEVALUATE\nCALCULATE([Total Sales], 'Date'[Year] = 2025)\n\n-- Query D\nEVALUATE\nFILTER(\n    SUMMARIZECOLUMNS(\n        'Product'[Category],\n        TREATAS({2025}, 'Date'[Year]),\n        \"Sales\", [Total Sales]\n    ),\n    [Sales] > 1000000\n)"
+    }
+   ],
+   "hint": {
+    "text": "<p>DAX query view needs <code>EVALUATE</code> followed by a table. SUMMARIZECOLUMNS accepts three kinds of arguments in order: columns to group by, filter <i>tables</i> applied before grouping, and name/expression pairs. A condition on a measure's result can't be a filter table, so it has to be applied after the summary is built.</p>",
+    "links": [
+     {
+      "title": "SUMMARIZECOLUMNS function (DAX)",
+      "url": "https://learn.microsoft.com/en-us/dax/summarizecolumns-function-dax"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "section": "main",
+   "domain": "prepare",
+   "type": "sequence",
+   "stem": "<p>You are building a nightly load for a star schema in a Fabric warehouse. Source files land as Parquet in a lakehouse. The schema has the dimensions DimCustomer and DimProduct, which use surrogate keys, and the fact table FactSales.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Load the source data into staging tables in the warehouse.",
+    "Upsert DimCustomer and DimProduct from staging, assigning surrogate keys to new members.",
+    "Insert into FactSales from staging, looking up each surrogate key from the dimensions.",
+    "Refresh (frame) the Direct Lake semantic model so it uses the new data.",
+    "Load FactSales before the dimensions so that new customers are created automatically.",
+    "Add enforced foreign key constraints so the load rejects orphaned facts."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "<p>Stage the raw data first. Process <b>dimensions before facts</b>, so that every business key has a surrogate key the fact load can look up. Then load the fact table with key lookups (mapping misses to an unknown member). Finally refresh the Direct Lake model, a fast metadata-only framing operation, so reports see the completed load. Fabric Warehouse foreign keys can't be enforced, and loading facts first leaves keys unresolved.</p>",
+   "reason": "Stage, load dimensions, load facts with surrogate key lookups, then frame the semantic model.",
+   "learn": {
+    "title": "Dimensional modeling: dimension tables",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#surrogate-key"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A fact row stores surrogate keys that only exist after the dimension rows are created, so think about dependencies between the tables. The semantic model should switch to the new data only once the whole load is consistent. Check whether the warehouse can enforce referential integrity for you.</p>",
+    "links": [
+     {
+      "title": "Dimensional modeling: surrogate key",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#surrogate-key"
+     },
+     {
+      "title": "How Direct Lake works: framing",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#framing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q29",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A business analyst who doesn't write SQL uses the visual query editor in a Fabric warehouse. They merge <code>FactSale</code> with <code>DimCity</code> and apply filters.</p><p>The analyst needs to make the result reusable by name for other reports. The data must <b>not</b> be copied.</p><p>What should the analyst do?</p>",
+   "options": [
+    "Select <b>Save as table</b>.",
+    "Select <b>Download Excel file</b>.",
+    "Select <b>Visualize results</b>.",
+    "Select <b>Save as view</b>."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Save as table runs CREATE TABLE AS SELECT, which copies the data.",
+    "An Excel download is a one-time extract, not a reusable named object.",
+    "Visualize results builds a report from the current result; it doesn't persist query logic.",
+    "Correct: Save as view stores the query logic as a view without copying data."
+   ],
+   "explanation": "<p>The visual query editor can persist a query in two ways. <b>Save as view</b> creates a T-SQL view that stores the query definition, so no data is copied. <b>Save as table</b> uses CREATE TABLE AS SELECT and materializes the results. The editor runs only read-only SELECT queries built from Power Query steps that support query folding.</p>",
+   "reason": "A view stores the query logic and is queryable by name without copying data.",
+   "learn": {
+    "title": "Query using the visual query editor",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>The visual query editor generates T-SQL from Power Query steps. When you persist a result, the choice is between keeping the <i>logic</i> and evaluating it at query time, or <i>materializing</i> the rows into a new object. Only one of these avoids copying data.</p>",
+    "links": [
+     {
+      "title": "Query using the visual query editor",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor"
+     },
+     {
+      "title": "Visual query editor: limitations",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor#limitations-with-visual-query-editor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "section": "main",
+   "domain": "prepare",
+   "type": "yesno",
+   "stem": "<p>You are writing T-SQL for a Fabric Data Warehouse named <b>WH1</b> and for the SQL analytics endpoint of a lakehouse named <b>LH1</b>.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "You can run TRUNCATE TABLE against a table in WH1.",
+     "correct": true
+    },
+    {
+     "text": "A PRIMARY KEY constraint that you add to a WH1 table prevents duplicate key values from being inserted.",
+     "correct": false
+    },
+    {
+     "text": "You can run an INSERT statement against a Delta table through the SQL analytics endpoint of LH1.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p>TRUNCATE TABLE is supported in Warehouse. PRIMARY KEY, UNIQUE and FOREIGN KEY constraints can be added only with <b>NOT ENFORCED</b>, so they don't stop duplicates; your ETL must handle that. The SQL analytics endpoint is read-only for tables: DML and table DDL are supported only in Warehouse.</p>",
+   "reason": "TRUNCATE works in Warehouse, constraints aren't enforced, and the lakehouse SQL endpoint is read-only for tables.",
+   "learn": {
+    "title": "T-SQL surface area in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Fabric's SQL engine has two personalities: a full read/write warehouse and a read-only endpoint over Spark-managed Delta tables. Also note how keys behave in Fabric's distributed warehouse: they can be declared for tooling and the optimizer, but there's a mandatory option about enforcement.</p>",
+    "links": [
+     {
+      "title": "T-SQL surface area in Fabric Data Warehouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+     },
+     {
+      "title": "Dimensional modeling: foreign keys",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#foreign-keys"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>In one Fabric workspace you have a warehouse named <b>WH_Sales</b> and a lakehouse named <b>LH_CRM</b>. LH_CRM contains a Delta table named <code>dbo.Customer</code>.</p><p>From the WH_Sales query editor, you need to join <code>dbo.FactSales</code> to the LH_CRM customer table in a single query. The solution must not copy data.</p><p>What should you do?</p>",
+   "options": [
+    "Create a linked server from WH_Sales to LH_CRM.",
+    "Reference the table by using the three-part name <code>LH_CRM.dbo.Customer</code> in the query.",
+    "Use OPENROWSET to read the Parquet files of the Customer table.",
+    "Create a pipeline that copies dbo.Customer into WH_Sales before the query runs."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Linked servers aren't a feature of Fabric Data Warehouse.",
+    "Correct: cross-database queries use three-part names to join warehouses and lakehouse SQL endpoints.",
+    "OPENROWSET reads files directly and skips the Delta table definition; three-part naming is simpler and supported.",
+    "Copying data breaks the requirement."
+   ],
+   "explanation": "<p>Warehouses, SQL analytics endpoints of lakehouses and mirrored databases share OneLake storage. In the same workspace you can write <b>cross-database queries</b> with <b>three-part names</b> (<code>item.schema.table</code>) and join them in one T-SQL statement, with no data movement.</p>",
+   "reason": "Three-part names let one T-SQL query join a warehouse with a lakehouse's SQL endpoint without copying data.",
+   "learn": {
+    "title": "Mirroring: cross-database queries",
+    "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview#cross-database-queries"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>All Fabric SQL items in a workspace store data in OneLake and are exposed through the same SQL engine, so they can be addressed like databases on one server. Think about the standard SQL naming convention that adds a database qualifier in front of schema.table.</p>",
+    "links": [
+     {
+      "title": "Mirroring: cross-database queries",
+      "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview#cross-database-queries"
+     },
+     {
+      "title": "Fabric decision guide: choose a data store (scenario 1)",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store#scenarios"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q32",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>Your company runs an order-processing application on Azure SQL Database. Analysts need the order tables in OneLake as Delta tables, kept continuously in sync within minutes, for Direct Lake reports.</p><p>The solution must minimize development effort and must not require you to build or schedule ETL pipelines.</p><p>What should you use?</p>",
+   "options": [
+    "Mirroring",
+    "A Dataflow Gen2 with scheduled refresh",
+    "A OneLake shortcut",
+    "A pipeline with a Copy activity"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Mirroring continuously replicates the database into OneLake Delta tables without ETL.",
+    "A dataflow is an ETL process that you must build and schedule.",
+    "OneLake shortcuts point to storage such as ADLS or S3, not to an Azure SQL database.",
+    "A Copy activity pipeline is ETL that you must build and schedule."
+   ],
+   "explanation": "<p><b>Mirroring</b> continuously replicates data and metadata from sources such as Azure SQL Database into OneLake in Delta format. Changes can be published within seconds, it's fully managed, and the replication compute is free. Direct Lake can read mirrored tables. Dataflows and pipelines are ETL you must build and schedule. Shortcuts reference file or table storage, not a relational database engine.</p>",
+   "reason": "Mirroring is a managed, near real-time replication of Azure SQL Database into OneLake Delta tables with no ETL.",
+   "learn": {
+    "title": "What is Mirroring in Fabric?",
+    "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Fabric has a turnkey feature that connects to an operational database, reads its changes and keeps Delta copies of the tables up to date in OneLake. You don't write or schedule any pipelines. Compare that with options that you build and schedule, and with options that only point at file storage.</p>",
+    "links": [
+     {
+      "title": "What is Mirroring in Fabric?",
+      "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview#why-use-mirroring-in-fabric"
+     },
+     {
+      "title": "Mirroring: types of mirroring",
+      "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview#types-of-mirroring"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q33",
+   "section": "main",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>A KQL table named <b>DeviceStatus</b> receives a row every time a device reports. Each row has DeviceId, ReportedAt, FirmwareVersion, Battery and Status.</p><p>You need a query that returns the <b>latest complete row</b> (all columns) for each device.</p><p>Which query should you use?</p>",
+   "options": [
+    "<code>DeviceStatus | summarize max(ReportedAt) by DeviceId</code>",
+    "<code>DeviceStatus | distinct DeviceId</code>",
+    "<code>DeviceStatus | top 1 by ReportedAt desc</code>",
+    "<code>DeviceStatus | summarize arg_max(ReportedAt, *) by DeviceId</code>"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "max returns only the timestamp, not the other columns.",
+    "distinct returns only the list of device IDs.",
+    "top 1 returns the single latest row across all devices, not one per device.",
+    "Correct: arg_max returns the whole row with the maximum ReportedAt for each DeviceId."
+   ],
+   "explanation": "<p><b>arg_max(ExprToMaximize, *)</b>, used with <code>summarize … by</code>, returns the row that maximizes the expression in each group, and <code>*</code> returns all columns. <code>max()</code> returns only the maximum value. <code>top</code> doesn't group, and <code>distinct</code> loses the other columns.</p>",
+   "reason": "summarize arg_max(ReportedAt, *) by DeviceId returns the full latest row for each device.",
+   "learn": {
+    "title": "arg_max() aggregation function",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function?view=microsoft-fabric"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>KQL has an aggregation function that doesn't just return the maximum value but the whole row where that maximum occurs. It's used with summarize and a wildcard for the columns to return. Compare that with a function that returns only the extreme value.</p>",
+    "links": [
+     {
+      "title": "arg_max() aggregation function",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function?view=microsoft-fabric"
+     },
+     {
+      "title": "summarize operator",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator?view=microsoft-fabric"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "section": "main",
+   "domain": "prepare",
+   "type": "dropdown",
+   "stem": "<p>You are writing a Fabric notebook that cleans a DataFrame named <code>df_raw</code> and writes it to the managed table <code>silver.Orders</code> in the attached lakehouse. The code must:</p><ul><li>Remove rows that have no OrderID.</li><li>Replace missing Region values with <code>Unknown</code>.</li><li>Add the new rows to the existing Delta table without replacing existing rows.</li></ul><p>How should you complete the code? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">df_clean = (df_raw\n    .dropna(subset=[\"{{0}}\"])\n    .fillna({\"Region\": \"Unknown\"}))\n\ndf_clean.write.format(\"{{1}}\").mode(\"{{2}}\").saveAsTable(\"silver.Orders\")</pre>",
+   "dropdowns": [
+    {
+     "label": "Column",
+     "options": [
+      "OrderID",
+      "Region",
+      "*"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Format",
+     "options": [
+      "delta",
+      "parquet",
+      "csv"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Save mode",
+     "options": [
+      "append",
+      "overwrite",
+      "ignore",
+      "error"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p><code>dropna(subset=[\"OrderID\"])</code> removes rows with a null OrderID only. <code>fillna</code> replaces null Region values. Lakehouse tables are Delta tables, so write with <code>format(\"delta\")</code>. <code>mode(\"append\")</code> adds rows. <code>overwrite</code> would replace the table, <code>ignore</code> would skip the write because the table exists, and <code>error</code> would fail.</p>",
+   "reason": "dropna on OrderID, fillna Region, then write in delta format with append mode.",
+   "learn": {
+    "title": "Optimize Delta Lake tables with V-order: controlling V-order on write operations",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order#control-v-order-writes"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Managed lakehouse tables in Fabric use the Delta Lake format. The DataFrame writer's save mode decides what happens when the table already exists: add, replace, silently skip or raise an error. The null-handling step should drop only rows that are missing the key, not rows missing any column.</p>",
+    "links": [
+     {
+      "title": "Optimize Delta Lake tables with V-order",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order#control-v-order-writes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q35",
+   "section": "main",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>You have a lakehouse on an F64 capacity. Its gold layer has Delta tables with 1.2 billion sales rows, updated by Spark jobs every 15 minutes.</p><p>You need a semantic model that delivers import-like query performance, shows new data without scheduled full data refreshes, and avoids copying the data into the model.</p><p>Which storage mode should you use for the fact table?</p>",
+   "options": [
+    "Import",
+    "DirectQuery",
+    "Dual",
+    "Direct Lake"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Import copies the data into the model and needs scheduled refreshes.",
+    "DirectQuery sends every query to the source, which is usually slower than VertiPaq.",
+    "Dual is a hybrid of Import and DirectQuery and still imports a copy.",
+    "Correct: Direct Lake loads Delta columns on demand into VertiPaq without copying the data."
+   ],
+   "explanation": "<p><b>Direct Lake</b> is built for large Delta tables in OneLake. Queries are served by the VertiPaq engine (import-like performance), and a Direct Lake refresh only frames metadata, so no data is copied. Automatic updates keep the model in sync when Delta tables change. Import needs data refreshes, and DirectQuery federates every query to the source.</p>",
+   "reason": "Direct Lake gives VertiPaq performance over OneLake Delta tables with metadata-only refresh.",
+   "learn": {
+    "title": "Direct Lake overview",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Compare the storage modes on two axes: which engine answers queries (in-memory or the source), and whether the model holds its own copy of the data that must be refreshed. One mode uses the in-memory engine but reads column data directly from Delta files in OneLake when queries need it.</p>",
+    "links": [
+     {
+      "title": "Direct Lake overview",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+     },
+     {
+      "title": "Direct Lake overview: key concepts and terminology",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#key-concepts-and-terminology"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q36",
+   "section": "main",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>You are designing a new semantic model with these requirements:</p><ul><li>Use Delta tables from a lakehouse in the <b>Sales</b> workspace and a warehouse in the <b>Finance</b> workspace.</li><li>Add a small budget table imported from an Excel file in SharePoint.</li><li>Queries must never fall back to DirectQuery.</li></ul><p>Which table storage mode should you use for the lakehouse and warehouse tables?</p>",
+   "options": [
+    "Direct Lake on OneLake",
+    "DirectQuery",
+    "Direct Lake on SQL analytics endpoints",
+    "Import"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Direct Lake on OneLake can use several Fabric sources, adds Import tables, and never falls back.",
+    "DirectQuery federates every query to the sources and loses in-memory performance.",
+    "Direct Lake on SQL uses a single data source and can't be combined with other storage modes in the model.",
+    "Importing large Delta tables duplicates data and needs scheduled refreshes."
+   ],
+   "explanation": "<p><b>Direct Lake on OneLake</b> can use Delta tables from one or more Fabric items. Semantic models with these tables can also have Import tables from other data sources. It runs only in DirectLakeOnly mode, so it never falls back to DirectQuery. <b>Direct Lake on SQL analytics endpoints</b> is limited to a single Fabric source, can fall back, and can't form a composite model.</p>",
+   "reason": "Direct Lake on OneLake supports multiple Fabric sources plus Import tables and never falls back to DirectQuery.",
+   "learn": {
+    "title": "Direct Lake overview: key concepts and terminology",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#key-concepts-and-terminology"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The two Direct Lake options differ in how they reach the data. One goes through a single item's SQL analytics endpoint, which it also uses for permission checks and as a fallback path. The other reads Delta tables in OneLake directly from any number of items. Consider which one can be mixed with tables in other storage modes.</p>",
+    "links": [
+     {
+      "title": "Direct Lake overview: key concepts and terminology",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#key-concepts-and-terminology"
+     },
+     {
+      "title": "Direct Lake overview: comparison of storage modes",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#comparison-of-storage-modes"
+     },
+     {
+      "title": "Use composite models in Power BI",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q37",
+   "section": "main",
+   "domain": "models",
+   "type": "dropdown",
+   "stem": "<p>You manage a semantic model that uses <b>Direct Lake on SQL analytics endpoints</b>. You need to configure the model for each scenario below, and identify which tables fall back to DirectQuery and why.</p><p>How should you complete the configuration? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Scenario</th><th>Direct Lake behavior</th></tr><tr><td>Development: any query that can't use Direct Lake must return an error.</td><td>{{0}}</td></tr><tr><td>Performance testing: measure how the model performs if every query uses DirectQuery.</td><td>{{1}}</td></tr><tr><td>Production: reports must keep working even if a table can't be loaded in Direct Lake mode.</td><td>{{2}}</td></tr></table><pre class=\"code\">// DAX query to list each table's fallback reason\nEVALUATE {{3}}</pre>",
+   "dropdowns": [
+    {
+     "label": "Development",
+     "options": [
+      "Automatic",
+      "DirectLakeOnly",
+      "DirectQueryOnly"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Performance testing",
+     "options": [
+      "Automatic",
+      "DirectLakeOnly",
+      "DirectQueryOnly"
+     ],
+     "correct": 2
+    },
+    {
+     "label": "Production",
+     "options": [
+      "Automatic",
+      "DirectLakeOnly",
+      "DirectQueryOnly"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Diagnostic function",
+     "options": [
+      "TABLETRAITS()",
+      "COLUMNSTATISTICS()",
+      "USERPRINCIPALNAME()"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>The <b>DirectLakeBehavior</b> property applies only to Direct Lake on SQL analytics endpoints. <b>Automatic</b> (the default) silently falls back, so production reports keep working. <b>DirectLakeOnly</b> raises an error, which helps you find problems during development. <b>DirectQueryOnly</b> forces DirectQuery so you can measure fallback performance. <code>EVALUATE TABLETRAITS()</code> returns a DirectLakeFallbackInfo column with each table's fallback reason.</p>",
+   "reason": "DirectLakeOnly for development, DirectQueryOnly to measure fallback, Automatic for production, and TABLETRAITS() to diagnose.",
+   "learn": {
+    "title": "How Direct Lake works: DirectQuery fallback",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The model-level fallback setting has three values: let queries fall back silently, never fall back (fail instead), or always use the fallback path. Match each one to the goal of each environment. Microsoft documents a DAX function that reports per-table traits, including why a table isn't using Direct Lake.</p>",
+    "links": [
+     {
+      "title": "How Direct Lake works: DirectQuery fallback",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "section": "main",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>A Sales table stores one row per order line with the columns Quantity and UnitPrice. The measure in the exhibit returns correct values for each order line, but the <b>total</b> in a table visual is far higher than the sum of the rows.</p><p>Which measure definition returns the correct revenue at every level?</p>",
+   "options": [
+    "<code>Revenue = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])</code>",
+    "<code>Revenue = SUM(Sales[Quantity]) * AVERAGE(Sales[UnitPrice])</code>",
+    "<code>Revenue = CALCULATE(SUM(Sales[Quantity]) * SUM(Sales[UnitPrice]))</code>",
+    "<code>Revenue = SUM(Sales[Quantity] * Sales[UnitPrice])</code>"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: SUMX multiplies quantity by price row by row, then adds the results.",
+    "Multiplying total quantity by average price is wrong when prices differ.",
+    "CALCULATE doesn't change the logic: it still multiplies two totals.",
+    "SUM accepts only a column reference, not an expression."
+   ],
+   "explanation": "<p>The exhibit multiplies <i>totals</i>: SUM(Quantity) × SUM(UnitPrice). At the grand total this multiplies two large sums. An <b>iterator</b> such as <b>SUMX</b> evaluates the expression for each row of the table and then sums the results, so every level aggregates correctly. SUM accepts only a column, and averaging the price changes the meaning.</p>",
+   "reason": "SUMX evaluates Quantity × UnitPrice per row and sums the results, so totals stay correct.",
+   "learn": {
+    "title": "SUMX function (DAX)",
+    "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+   },
+   "difficulty": "easy",
+   "exhibits": [
+    {
+     "title": "Current measure",
+     "type": "code",
+     "content": "Revenue =\nSUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )"
+    }
+   ],
+   "hint": {
+    "text": "<p>Ask whether the multiplication should happen <i>before</i> or <i>after</i> aggregation. DAX has a family of 'X' functions that take a table and an expression, evaluate the expression in each row's context, and then aggregate the results.</p>",
+    "links": [
+     {
+      "title": "SUMX function (DAX)",
+      "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q39",
+   "section": "main",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>A semantic model has a Date table with the columns <code>'Date'[Fiscal Year]</code> and <code>'Date'[Month Number]</code>, and a measure named <code>[Total Sales]</code>.</p><p>You need a measure that returns the <b>running total</b> of sales by month that <b>restarts at the beginning of each fiscal year</b>. The exhibit shows four candidate measures.</p><p>Which measure should you use?</p>",
+   "options": [
+    "Measure A",
+    "Measure B",
+    "Measure C",
+    "Measure D"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Measure A has no PARTITIONBY, so the running total never restarts for a new fiscal year.",
+    "Measure B covers only the current and two previous months, which is a 3-month moving total.",
+    "Correct: the window runs from the first row (1, ABS) to the current row (0, REL) within each fiscal year.",
+    "Measure D returns only the previous month's sales."
+   ],
+   "explanation": "<p><b>WINDOW</b> returns the rows between a start and an end position. <code>1, ABS</code> means the first row of the partition, and <code>0, REL</code> means the current row, so the window grows month by month. <b>PARTITIONBY('Date'[Fiscal Year])</b> restarts the window each fiscal year. Without PARTITIONBY the total never resets. <code>-2, REL</code> gives a moving window, and OFFSET returns a single row.</p>",
+   "reason": "WINDOW(1, ABS, 0, REL, …, PARTITIONBY(Fiscal Year)) builds a year-to-date running total that restarts each year.",
+   "learn": {
+    "title": "WINDOW function (DAX)",
+    "url": "https://learn.microsoft.com/en-us/dax/window-function-dax"
+   },
+   "difficulty": "hard",
+   "exhibits": [
+    {
+     "title": "Candidate measures",
+     "type": "code",
+     "content": "-- Measure A\nRT A = SUMX(\n    WINDOW(1, ABS, 0, REL,\n        ALLSELECTED('Date'[Fiscal Year], 'Date'[Month Number])),\n    [Total Sales])\n\n-- Measure B\nRT B = SUMX(\n    WINDOW(-2, REL, 0, REL,\n        ALLSELECTED('Date'[Fiscal Year], 'Date'[Month Number]),\n        PARTITIONBY('Date'[Fiscal Year])),\n    [Total Sales])\n\n-- Measure C\nRT C = SUMX(\n    WINDOW(1, ABS, 0, REL,\n        ALLSELECTED('Date'[Fiscal Year], 'Date'[Month Number]),\n        PARTITIONBY('Date'[Fiscal Year])),\n    [Total Sales])\n\n-- Measure D\nRT D = CALCULATE([Total Sales],\n    OFFSET(-1,\n        ALLSELECTED('Date'[Fiscal Year], 'Date'[Month Number]),\n        PARTITIONBY('Date'[Fiscal Year])))"
+    }
+   ],
+   "hint": {
+    "text": "<p>DAX window functions describe a frame of rows relative to the current row. Positions can be absolute (from the start or end of a partition) or relative (offsets from the current row). A partition defines where the frame resets. For a running total, consider where the frame should start and end, and what should make it start again.</p>",
+    "links": [
+     {
+      "title": "WINDOW function (DAX)",
+      "url": "https://learn.microsoft.com/en-us/dax/window-function-dax"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "section": "main",
+   "domain": "models",
+   "type": "match",
+   "stem": "<p>You are enhancing a Power BI semantic model. Match each requirement to the feature that you should implement.</p><p>Each feature may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Field parameter",
+    "Calculation group",
+    "Dynamic format string for a measure",
+    "FORMAT function in the measure",
+    "Calculated column"
+   ],
+   "targets": [
+    {
+     "text": "Report readers pick from a slicer whether a bar chart shows Sales, Margin or Units.",
+     "correct": 0
+    },
+    {
+     "text": "Apply YTD, Prior Year and YoY % calculations to any existing measure without creating duplicate measures.",
+     "correct": 1
+    },
+    {
+     "text": "Show a converted amount with the currency symbol of the selected country while the measure stays numeric for charts.",
+     "correct": 2
+    }
+   ],
+   "explanation": "<p><b>Field parameters</b> let readers change the measures or dimensions in a visual from a slicer. <b>Calculation groups</b> define calculation items that use SELECTEDMEASURE() and apply to any explicit measure, which removes redundant measures. <b>Dynamic format strings</b> change the format with a DAX expression while keeping the numeric data type. FORMAT returns text, which breaks charts.</p>",
+   "reason": "Field parameters swap fields, calculation groups reuse logic across measures, and dynamic format strings change formats while staying numeric.",
+   "learn": {
+    "title": "Create calculation groups",
+    "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Three modeling features change what a report shows without new measures for every combination. One lets a reader swap which fields a visual uses. One applies a reusable expression on top of whichever measure is in context. One changes only how a value is displayed. Remember that the DAX function that formats values turns numbers into text.</p>",
+    "links": [
+     {
+      "title": "Use field parameters in Power BI reports",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters#create-a-field-parameter"
+     },
+     {
+      "title": "Create calculation groups",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+     },
+     {
+      "title": "Create dynamic format strings for measures",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q41",
+   "section": "main",
+   "domain": "models",
+   "type": "yesno",
+   "stem": "<p>You are adding calculation groups to a semantic model in Power BI Desktop.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Adding a calculation group requires the model's <b>Discourage implicit measures</b> property to be turned on.",
+     "correct": true
+    },
+    {
+     "text": "Calculation items are applied to implicit measures created by dragging a numeric column into a visual.",
+     "correct": false
+    },
+    {
+     "text": "When a model has several calculation groups, the <b>precedence</b> property controls the order in which they're applied to a measure.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Calculation items apply only to <b>explicit measures</b>, so Power BI requires <b>Discourage implicit measures</b> to be on before you add a calculation group. With it on, columns can't be dropped into visuals as values. Implicit measures that already exist keep working, but calculation items don't apply to them. When there are several calculation groups, <b>precedence</b> sets the order of evaluation.</p>",
+   "reason": "Calculation groups require discouraging implicit measures, don't affect implicit measures, and use precedence for ordering.",
+   "learn": {
+    "title": "Create calculation groups",
+    "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups#add-a-new-calculation-group-in-model-view"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A calculation item wraps the measure in context through a placeholder function. That only works if the thing being wrapped is a named measure, not an aggregation the visual creates on the fly. Think about what Power BI has to block so that every value in a visual is a named measure, and about how the engine resolves several wrappers that apply at once.</p>",
+    "links": [
+     {
+      "title": "Create calculation groups: add a new calculation group",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups#add-a-new-calculation-group-in-model-view"
+     },
+     {
+      "title": "Create calculation groups: setting precedence",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups#setting-calculation-group-precedence"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q42",
+   "section": "main",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>A bank's semantic model has the tables <b>Customer</b>, <b>Account</b>, <b>AccountCustomer</b> (a bridge with one row per customer-account pair) and <b>Transaction</b>. These one-to-many relationships use single-direction filtering:</p><ul><li>Customer[CustomerID] → AccountCustomer[CustomerID]</li><li>Account[AccountID] → AccountCustomer[AccountID]</li><li>Account[AccountID] → Transaction[AccountID]</li></ul><p>A table visual that groups Transaction[Amount] by Customer shows the same total for every customer.</p><p>What should you do?</p>",
+   "options": [
+    "Create a many-to-many relationship directly between Customer and Account, and delete the bridge table.",
+    "Set the cross-filter direction of the relationship between Account and AccountCustomer to <b>Both</b>.",
+    "Set the cross-filter direction of the relationship between Account and Transaction to <b>Both</b>.",
+    "Hide the AccountCustomer table from report view."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Relating dimension tables directly with many-to-many cardinality isn't recommended, and dimension IDs should be on the one side.",
+    "Correct: a bidirectional bridge relationship lets the Customer filter reach Account and then Transaction.",
+    "The filter must flow from AccountCustomer to Account; this relationship already flows from Account to Transaction.",
+    "Hiding the bridge is good practice but doesn't change how filters propagate."
+   ],
+   "explanation": "<p>The Customer filter reaches AccountCustomer, but the Account–AccountCustomer relationship filters only from Account to the bridge. The filter stops and every customer sees the grand total. Guidance for many-to-many dimensions: keep the bridge, use one-to-many relationships, and set <b>one bidirectional relationship</b> (Account–bridge) so the filter continues to the fact table. Customer totals then become non-additive, which is expected.</p>",
+   "reason": "Making the bridge-to-Account relationship bidirectional lets the Customer filter flow on to Transaction.",
+   "learn": {
+    "title": "Many-to-many relationship guidance: relate many-to-many dimensions",
+    "url": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many#relate-many-to-many-dimensions"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Trace the filter path from Customer to Transaction one relationship at a time, following each arrow's direction. Find the relationship where the filter would have to move against its arrow. The guidance for bridging tables keeps all relationships one-to-many and changes only one of them.</p>",
+    "links": [
+     {
+      "title": "Many-to-many relationship guidance: relate many-to-many dimensions",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many#relate-many-to-many-dimensions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q43",
+   "section": "main",
+   "domain": "models",
+   "type": "sequence",
+   "stem": "<p>You build an Import semantic model in Power BI Desktop for a 400-million-row sales table. The model will exceed 10 GB in the service, and only the last 10 days of data change.</p><p>You need to publish the model to a workspace on an F64 capacity and load all history as efficiently as possible.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Create RangeStart and RangeEnd parameters, filter the table with them, and define an incremental refresh policy.",
+    "Publish the model to the workspace.",
+    "In the semantic model settings, turn on <b>Large semantic model storage format</b>.",
+    "Run an initial manual refresh to create partitions and load the history.",
+    "Download the published model as a .pbix file to verify the partitions.",
+    "Republish the model from Power BI Desktop after each schema change."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "<p>The incremental refresh policy is defined in Power BI Desktop. After you publish, turn on the <b>Large semantic model storage format</b> <i>before</i> the first refresh, so the model can grow past the default limit and refresh performs well. The first refresh creates partitions and loads history, and later refreshes only process recent partitions. You can't download the model as .pbix after publishing, and republishing from Desktop removes existing partitions.</p>",
+   "reason": "Define the policy, publish, enable large storage format, then run the initial refresh.",
+   "learn": {
+    "title": "Large semantic models: enable large semantic models",
+    "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models#enable-large-semantic-models"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Separate the steps you take in Power BI Desktop from those in the service. The storage format setting matters most before the model first fills with history. Remember what you can't do once a model with an incremental refresh policy is in the service: get the file back, or publish over it without losing partitions.</p>",
+    "links": [
+     {
+      "title": "Large semantic models: enable large semantic models",
+      "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models#enable-large-semantic-models"
+     },
+     {
+      "title": "Incremental refresh: publish",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview#publish"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q44",
+   "section": "main",
+   "domain": "models",
+   "type": "multi",
+   "stem": "<p>You are configuring incremental refresh for a table named <b>FactOrders</b> that is imported from an Azure SQL database. The table has an OrderDate column of the datetime data type. Real-time DirectQuery partitions aren't required.</p><p>Which two actions are required before you can define the incremental refresh policy? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Create two Power Query parameters of type Date/Time named exactly <code>RangeStart</code> and <code>RangeEnd</code>.",
+    "Filter FactOrders so that OrderDate is greater than or equal to RangeStart and less than RangeEnd.",
+    "Turn on the <b>Detect data changes</b> setting.",
+    "Move the workspace to a capacity that supports real-time DirectQuery partitions.",
+    "Create two Text parameters named <code>StartDate</code> and <code>EndDate</code>."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: incremental refresh uses the reserved, case-sensitive Date/Time parameters RangeStart and RangeEnd.",
+    "Correct: the table must be filtered on its date column with these parameters (>= start and < end).",
+    "Detect data changes is an optional refinement of the policy.",
+    "Incremental refresh without real-time data is supported for Pro, PPU and Premium models.",
+    "Other names or data types aren't recognized by the incremental refresh policy."
+   ],
+   "explanation": "<p>Incremental refresh relies on two Power Query <b>Date/Time</b> parameters with the reserved, case-sensitive names <b>RangeStart</b> and <b>RangeEnd</b>. The table must be filtered with them (one boundary inclusive, the other exclusive). Without that filter, the incremental refresh toggle isn't available. Detect data changes is optional, and Premium is required only for the real-time DirectQuery partition.</p>",
+   "reason": "RangeStart/RangeEnd Date/Time parameters plus a filter on the date column are the prerequisites for the policy.",
+   "learn": {
+    "title": "Incremental refresh: create parameters",
+    "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview#create-parameters"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The service manages partitions by substituting date boundaries into your query at refresh time. That only works if it finds parameters with specific reserved names and types, and if your query uses them to filter the date column so that each row falls into exactly one partition. Options that refine or extend the policy aren't prerequisites.</p>",
+    "links": [
+     {
+      "title": "Incremental refresh: create parameters",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview#create-parameters"
+     },
+     {
+      "title": "Incremental refresh: filter data",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview#filter-data"
+     },
+     {
+      "title": "Incremental refresh: supported plans",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview#supported-plans"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "section": "case-tailwind",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p>You need to meet the data freshness requirement for <b>SM_Sales</b>.</p><p>What should you do?</p>",
+   "options": [
+    "Set the Direct Lake behavior of SM_Sales to <b>DirectQueryOnly</b>.",
+    "Configure incremental refresh on FactSales in SM_Sales.",
+    "Turn off <b>Keep your Direct Lake data up to date</b> for SM_Sales and add a semantic model refresh activity at the end of PL_Nightly.",
+    "Convert FactSales in SM_Sales to Import mode and schedule a refresh at 06:00."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "DirectQuery always shows the latest data, including partly loaded data, and is slower.",
+    "Direct Lake tables don't support model partitions or incremental refresh policies.",
+    "Correct: with automatic updates off, framing happens only when the pipeline finishes, so consumers see only complete loads.",
+    "Import copies 2.1 billion rows every night and still needs a fixed schedule that may not match the end of the load."
+   ],
+   "explanation": "<p>With <b>Keep your Direct Lake data up to date</b> on (the default), the model frames whenever Delta tables change, so partly loaded data can appear during the 01:00–05:00 window. Turn it off and trigger a refresh (framing) as the last step of PL_Nightly. Queries then see the Delta table versions from the last successful framing until the whole load is complete. Framing is metadata-only, so it takes seconds.</p>",
+   "reason": "Turning off automatic updates and framing at the end of the pipeline exposes only completed nightly loads.",
+   "learn": {
+    "title": "How Direct Lake works: automatic updates",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#automatic-updates"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Direct Lake queries see Delta tables as of the last <i>framing</i> operation. Framing can be triggered automatically whenever data changes, or under your control on a schedule or programmatically. Decide which trigger guarantees that consumers never see a partly completed ETL run.</p>",
+    "links": [
+     {
+      "title": "How Direct Lake works: framing",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#framing"
+     },
+     {
+      "title": "How Direct Lake works: automatic updates",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#automatic-updates"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "section": "case-tailwind",
+   "domain": "prepare",
+   "type": "single",
+   "stem": "<p>You need to resolve the FactSales performance problem. The solution must minimize cost.</p><p>What should you do first?</p>",
+   "options": [
+    "Scale the capacity from F64 to F128.",
+    "Partition the FactSales Delta table by StoreID.",
+    "Run OPTIMIZE on the FactSales Delta table to compact the small Parquet files, and then refresh SM_Sales.",
+    "Set the Direct Lake behavior of SM_Sales to <b>DirectLakeOnly</b>."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "A larger SKU raises guardrails but doubles capacity cost; fix the table layout first.",
+    "Partitioning by a high-cardinality column creates even more small files.",
+    "Correct: compaction reduces the file count below the guardrail, so the table stays in Direct Lake mode.",
+    "Turning off fallback makes queries fail instead of running slowly; it doesn't fix the cause."
+   ],
+   "explanation": "<p>On F64, a Direct Lake table may have at most 5,000 Parquet files and 5,000 row groups. FactSales exceeds that, so queries fall back to DirectQuery (Automatic behavior) and run slowly. The documented fix is to run <b>OPTIMIZE</b> (and VACUUM) to reduce Parquet files and row groups, and to scale up the SKU only if the table still exceeds the limits. Then refresh the model so it frames the compacted files.</p>",
+   "reason": "Compacting the Delta table with OPTIMIZE brings it under the F64 guardrails without buying more capacity.",
+   "learn": {
+    "title": "How Direct Lake works: DirectQuery fallback",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+   },
+   "difficulty": "hard",
+   "exhibits": [
+    {
+     "title": "TABLETRAITS() output for SM_Sales (excerpt)",
+     "type": "text",
+     "content": "Table         DirectLakeFallbackInfo\n-----------   ---------------------------------------------------------------\nDimDate       None\nDimProduct    None\nDimStore      None\nFactSales     ParquetFilesExceedGuardrail (files: 18,412; limit: 5,000)"
+    }
+   ],
+   "hint": {
+    "text": "<p>Look at which guardrail the exhibit reports and where the excess comes from: many small writes create many small files. Direct Lake guardrails per SKU limit files, row groups and rows per table. Microsoft's fix list says what to try before buying a larger SKU.</p>",
+    "links": [
+     {
+      "title": "Direct Lake overview: Fabric capacity requirements",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#fabric-capacity-requirements"
+     },
+     {
+      "title": "How Direct Lake works: DirectQuery fallback",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+     },
+     {
+      "title": "Optimize Delta Lake tables with V-order",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "section": "case-tailwind",
+   "domain": "maintain",
+   "type": "yesno",
+   "stem": "<p>You are evaluating ways to meet the regional security requirement for SM_Sales.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Creating a role in SM_Sales with the filter <code>DimStore[ManagerUPN] = USERPRINCIPALNAME()</code> and adding the RegionalManagers group as a member meets the requirement.",
+     "correct": true
+    },
+    {
+     "text": "Creating a T-SQL security policy on the SQL analytics endpoint of LH_Sales meets the requirement.",
+     "correct": false
+    },
+    {
+     "text": "The role in SM_Sales also restricts the data that the BI developers in Sales-Prod can see.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p>A dynamic RLS role defined once in the model, with <code>USERPRINCIPALNAME()</code>, filters each Viewer to their own stores. The Microsoft Entra security group can be a role member. SQL-endpoint RLS would cause DirectQuery fallback for this Direct Lake on SQL model, which breaks the requirement. Semantic model RLS applies only to users with Viewer permissions, not to workspace Admins, Members or Contributors such as the BI developers.</p>",
+   "reason": "Dynamic model RLS meets the requirement; SQL-endpoint RLS causes fallback; RLS doesn't apply to Contributors.",
+   "learn": {
+    "title": "Row-level security (RLS) with Power BI: use RLS with workspaces",
+    "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#use-rls-with-workspaces-in-power-bi"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Compare where each security option is enforced and how a Direct Lake on SQL model reacts to rules that exist only in the SQL engine. Also check whom semantic model roles apply to: people who can edit the model aren't filtered.</p>",
+    "links": [
+     {
+      "title": "RLS with Power BI: common DAX filter patterns",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#common-dax-filter-patterns-for-rls-roles"
+     },
+     {
+      "title": "RLS with Power BI: use RLS with workspaces",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#use-rls-with-workspaces-in-power-bi"
+     },
+     {
+      "title": "How Direct Lake works: DirectQuery fallback",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "section": "case-tailwind",
+   "domain": "maintain",
+   "type": "single",
+   "stem": "<p>You need to meet the deployment requirement for SM_Sales in the Production stage.</p><p>What should you configure?</p>",
+   "options": [
+    "A data source rule on SM_Sales in the Development stage.",
+    "A default lakehouse rule on SM_Sales in the Production stage.",
+    "A parameter rule on SM_Sales in the Test stage.",
+    "A data source rule on SM_Sales in the Production stage."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Deployment rules can't be created in the development stage.",
+    "Default lakehouse rules apply only to notebooks.",
+    "A rule in Test changes the Test copy, not Production, and SM_Sales has no parameter to override.",
+    "Correct: Direct Lake on SQL models support data source rules, defined in the target stage."
+   ],
+   "explanation": "<p>Rules are defined on the <b>target</b> stage, here Production, and take effect on the next deployment. For Direct Lake semantic models, <b>Direct Lake on SQL</b> supports <b>data source rules</b> to rebind to another SQL analytics endpoint. Direct Lake on OneLake needs M parameters and parameter rules instead. Default lakehouse rules are only for notebooks, and rules can't be created in the development stage.</p>",
+   "reason": "A data source rule in the Production stage rebinds the Direct Lake on SQL model to LH_Sales in Sales-Prod.",
+   "learn": {
+    "title": "Direct Lake overview: considerations and limitations",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#considerations-and-limitations"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Deployment rules have three types (data source, parameter and default lakehouse) and each applies to certain item types. Rules live on the stage that receives content. For Direct Lake models, the supported rule type depends on which Direct Lake option the model uses, and the case study says which one SM_Sales uses.</p>",
+    "links": [
+     {
+      "title": "Create deployment rules",
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules"
+     },
+     {
+      "title": "Direct Lake overview: considerations and limitations",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#considerations-and-limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "section": "case-tailwind",
+   "domain": "prepare",
+   "type": "dropdown",
+   "stem": "<p>You need to meet the store telemetry requirement for SM_Sales.</p><p>Which action should you perform in each item? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Item</th><th>Action</th></tr><tr><td>EH_Stores (KQL database StoreTelemetry)</td><td>{{0}}</td></tr><tr><td>LH_Sales</td><td>{{1}}</td></tr><tr><td>SM_Sales</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "EH_Stores",
+     "options": [
+      "Turn on OneLake availability for the StoreHourly table",
+      "Add a lakehouse destination to the eventstream",
+      "Create a materialized view"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "LH_Sales",
+     "options": [
+      "Create a shortcut in the Tables section to StoreHourly",
+      "Create a shortcut in the Files section to StoreHourly",
+      "Run a Copy job that loads StoreHourly every hour"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "SM_Sales",
+     "options": [
+      "Add the StoreHourly table by using Edit tables, then refresh",
+      "Add StoreHourly as an Import table",
+      "Add StoreHourly as a DirectQuery table to the KQL database"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>Turning on <b>OneLake availability</b> exposes StoreHourly as a Delta table without another ingestion path or extra storage cost. SM_Sales is Direct Lake on SQL over <b>one</b> source (LH_Sales), so the data must appear in LH_Sales: a <b>Tables</b> shortcut makes it a discovered Delta table with no copy. Then add it to the model and refresh (frame). Import or DirectQuery tables can't be combined with Direct Lake on SQL tables, and copying breaks the no-copy requirement.</p>",
+   "reason": "Publish the KQL table to OneLake, shortcut it into LH_Sales Tables, then add it to the Direct Lake model and refresh.",
+   "learn": {
+    "title": "Turn on OneLake availability for an eventhouse",
+    "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Work backwards from the model. A Direct Lake on SQL model can read only from the single item it's bound to, and only from Delta tables that item exposes. So the telemetry must be available as Delta in OneLake and then made to appear inside that one item, without copying it.</p>",
+    "links": [
+     {
+      "title": "Turn on OneLake availability for an eventhouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability"
+     },
+     {
+      "title": "OneLake shortcuts: where can I create shortcuts?",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#where-can-i-create-shortcuts"
+     },
+     {
+      "title": "Direct Lake overview: comparison of storage modes",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#comparison-of-storage-modes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "section": "series-rls",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> In WH_Retail, you create an inline table-valued function that joins <code>dbo.UserRegion</code> on <code>USER_NAME()</code>. You then create a security policy that adds a filter predicate on <code>dbo.FactSales</code>.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>SQL row-level security on the warehouse does filter rows. However, Direct Lake on SQL analytics endpoints can't load tables with SQL RLS in Direct Lake mode, so queries <b>fall back to DirectQuery</b>. That breaks the requirement that queries stay in Direct Lake mode.</p>",
+   "reason": "Warehouse RLS forces Direct Lake on SQL models to fall back to DirectQuery.",
+   "learn": {
+    "title": "How Direct Lake works: DirectQuery fallback",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Check the list of conditions that must all be true for a Direct Lake on SQL model to stay in Direct Lake mode. Security defined inside the SQL engine is one of the things it checks.</p>",
+    "links": [
+     {
+      "title": "How Direct Lake works: DirectQuery fallback",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works#directquery-fallback"
+     },
+     {
+      "title": "Row-level security in Fabric Data Warehouse",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "section": "series-rls",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> In SM_Retail, you relate UserRegion to DimRegion and create a role with the DAX filter <code>UserRegion[UPN] = USERPRINCIPALNAME()</code> on UserRegion. You enable <b>Apply security filter in both directions</b> on that relationship, and you add the RegionalManagers security group to the role.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 0,
+   "shuffleOptions": false,
+   "explanation": "<p>Semantic model RLS is evaluated by the model, so the Direct Lake tables aren't affected by SQL-endpoint security checks and queries stay in Direct Lake mode. <code>USERPRINCIPALNAME()</code> returns the signed-in user's UPN in the service. The bidirectional security filter carries the UserRegion filter through DimRegion to FactSales. Managers are Viewers, so RLS applies to them. When managers change, only the UserRegion rows or group membership change.</p>",
+   "reason": "Dynamic model RLS filters each Viewer by UPN and keeps the model in Direct Lake mode.",
+   "learn": {
+    "title": "Row-level security (RLS) with Power BI",
+    "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#common-dax-filter-patterns-for-rls-roles"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Consider where this rule is evaluated and whether that triggers any fallback condition. Then check that the filter can reach the fact table from a mapping table that sits on the 'many' side of a relationship, and that the users are in a workspace role that RLS applies to.</p>",
+    "links": [
+     {
+      "title": "RLS with Power BI: common DAX filter patterns",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#common-dax-filter-patterns-for-rls-roles"
+     },
+     {
+      "title": "RLS with Power BI: bi-directional cross-filtering with RLS",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#bi-directional-cross-filtering-with-rls"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "section": "series-rls",
+   "domain": "models",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You add the RegionalManagers group to the <b>Contributor</b> role of the workspace. In SM_Retail, you create the dynamic role <code>UserRegion[UPN] = USERPRINCIPALNAME()</code> and add the group to the role.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>Semantic model RLS applies only to users with <b>Viewer</b> permissions. Workspace Admins, Members and Contributors can edit the semantic model, so RLS isn't applied to them, and the managers would see every region.</p>",
+   "reason": "RLS doesn't apply to Contributors, so the managers would see all rows.",
+   "learn": {
+    "title": "RLS with Power BI: use RLS with workspaces",
+    "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#use-rls-with-workspaces-in-power-bi"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Row-level security only filters people who can't change the model. Ask whether the workspace role in this solution gives edit rights on semantic models.</p>",
+    "links": [
+     {
+      "title": "RLS with Power BI: use RLS with workspaces",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security#use-rls-with-workspaces-in-power-bi"
+     }
+    ]
+   }
+  }
+ ]
+}

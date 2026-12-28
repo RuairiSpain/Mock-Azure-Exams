@@ -1,0 +1,2438 @@
+{
+  "$schema": "https://example.org/mock-exam.schema.json",
+  "schemaVersion": "1.2",
+  "exam": {
+    "code": "AZ-700",
+    "title": "Designing and Implementing Microsoft Azure Networking Solutions",
+    "certification": "Microsoft Certified: Azure Network Engineer Associate",
+    "provider": "Microsoft",
+    "level": "Intermediate",
+    "passingScore": 700,
+    "maxScore": 1000,
+    "durationMinutes": 100,
+    "skillsMeasuredAsOf": "2026-07-27",
+    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700",
+    "language": "en",
+    "version": "1.0.0",
+    "author": "Generated with Copilot Cowork",
+    "description": "Practice exam for AZ-700: Designing and Implementing Microsoft Azure Networking Solutions. 50 questions in three sections: a standard section, a Litware case study and a repeated-scenario series. Covers routing, hybrid connectivity (VPN, ExpressRoute, Virtual WAN), load balancing and application delivery, private access and network security, with route-table, NSG, CLI and topology exhibits. Every question has a learning hint with links to Microsoft Learn.",
+    "disclaimer": "Unofficial practice exam. The questions are original and written against the published AZ-700 skills outline (skills measured as of 27 July 2026) and current Microsoft Learn documentation. They are not actual exam content. Azure networking changes often; check the linked documentation for current limits and features.",
+    "settings": {
+      "allowPause": true,
+      "allowRestart": true,
+      "allowStop": true,
+      "allowGiveUp": true,
+      "allowLearnSearch": true,
+      "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+      "allowHints": true,
+      "defaultConfidence": "sure"
+    },
+    "selection": {
+      "mode": "all"
+    }
+  },
+  "domains": [
+    {
+      "id": "core",
+      "name": "Design and implement core networking infrastructure",
+      "weight": "25-30%",
+      "studyLinks": [
+        {
+          "title": "Azure virtual network traffic routing",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview"
+        },
+        {
+          "title": "What is Azure DNS Private Resolver?",
+          "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"
+        },
+        {
+          "title": "What is Azure Virtual Network Manager?",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview"
+        }
+      ]
+    },
+    {
+      "id": "conn",
+      "name": "Design, implement, and manage connectivity services",
+      "weight": "20-25%",
+      "studyLinks": [
+        {
+          "title": "About VPN Gateway SKUs",
+          "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus"
+        },
+        {
+          "title": "ExpressRoute circuits and peering",
+          "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings"
+        },
+        {
+          "title": "Azure Virtual WAN overview",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "name": "Design and implement application delivery services",
+      "weight": "15-20%",
+      "studyLinks": [
+        {
+          "title": "Azure Load Balancer SKUs",
+          "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus"
+        },
+        {
+          "title": "Azure Application Gateway features",
+          "url": "https://learn.microsoft.com/en-us/azure/application-gateway/features"
+        },
+        {
+          "title": "What is Azure Front Door?",
+          "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview"
+        }
+      ]
+    },
+    {
+      "id": "priv",
+      "name": "Design and implement private access to Azure services",
+      "weight": "10-15%",
+      "studyLinks": [
+        {
+          "title": "Azure Private Endpoint private DNS zone values",
+          "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
+        },
+        {
+          "title": "What is Azure Private Link service?",
+          "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview"
+        },
+        {
+          "title": "Virtual network service endpoints",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "Design and implement Azure network security services",
+      "weight": "15-20%",
+      "studyLinks": [
+        {
+          "title": "Azure network security groups overview",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+        },
+        {
+          "title": "Choose the right Azure Firewall SKU",
+          "url": "https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku"
+        },
+        {
+          "title": "Web Application Firewall on Application Gateway",
+          "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "main",
+      "title": "Section 1",
+      "type": "standard"
+    },
+    {
+      "id": "case-litware",
+      "title": "Case study: Litware, Inc.",
+      "type": "caseStudy",
+      "caseStudy": {
+        "title": "Litware, Inc.",
+        "tabs": [
+          {
+            "title": "Overview",
+            "content": "<h3>Overview</h3><p>Litware, Inc. is a manufacturing company. Its headquarters and main datacenter are in <b>Madrid</b>, and it has a regional office in <b>Singapore</b>. Litware is moving its line-of-business applications to Azure. The first Azure region is West Europe; Southeast Asia will follow.</p><p>The network team wants to minimize administrative effort and avoid deploying infrastructure on virtual machines when a managed service is available.</p>"
+          },
+          {
+            "title": "Existing environment",
+            "content": "<h3>On-premises</h3><ul><li>Madrid datacenter: 192.168.0.0/16. Two Windows Server DNS servers host the <code>litware.local</code> zone.</li><li>Singapore office: 172.20.0.0/16.</li></ul><h3>ExpressRoute</h3><table><thead><tr><th>Circuit</th><th>Type</th><th>Peering location</th><th>SKU tier</th><th>Bandwidth</th></tr></thead><tbody><tr><td>ER-MAD</td><td>Provider</td><td>Amsterdam</td><td>Standard</td><td>1 Gbps</td></tr><tr><td>ER-SIN</td><td>Provider</td><td>Singapore</td><td>Standard</td><td>500 Mbps</td></tr></tbody></table><h3>Azure (West Europe)</h3><table><thead><tr><th>Virtual network</th><th>Address space</th><th>Contents</th></tr></thead><tbody><tr><td>Hub-WE</td><td>10.100.0.0/16</td><td>ExpressRoute gateway (ErGw1AZ) connected to ER-MAD and ER-SIN; Azure Firewall Standard in AzureFirewallSubnet (private IP 10.100.0.4); Azure DNS Private Resolver with an inbound endpoint at 10.100.4.4</td></tr><tr><td>Spoke-App</td><td>10.101.0.0/16</td><td>Application virtual machines</td></tr><tr><td>Spoke-Data</td><td>10.102.0.0/16</td><td>Private endpoint for the storage account <b>litwaredata</b> (blob)</td></tr></tbody></table><p>Spoke-App and Spoke-Data are peered with Hub-WE and use the hub's gateway. The private DNS zone privatelink.blob.core.windows.net is linked to all three virtual networks.</p><p>The public <b>Orders</b> web app runs on Azure App Service in West Europe and Southeast Asia.</p>"
+          },
+          {
+            "title": "Requirements",
+            "content": "<h3>Connectivity requirements</h3><ul><li>The Madrid and Singapore sites must exchange traffic through the existing ExpressRoute circuits over the Microsoft network. No new WAN circuits may be ordered.</li></ul><h3>Name resolution requirements</h3><ul><li>Servers in Madrid must resolve <code>litwaredata.blob.core.windows.net</code> to the IP address of its private endpoint.</li><li>No DNS servers may be deployed as virtual machines in Azure.</li></ul><h3>Application delivery requirements</h3><ul><li>Orders must have a single global HTTPS entry point with edge acceleration and Microsoft-managed WAF rules.</li><li>The App Service apps must not accept traffic from the public internet.</li></ul><h3>Security requirements</h3><ul><li>All internet-bound traffic from the spoke workload subnets must pass through the hub firewall.</li><li>The firewall must decrypt and inspect outbound TLS traffic and use signature-based intrusion detection and prevention (IDPS).</li></ul>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "series-transit",
+      "title": "Repeated-scenario questions",
+      "type": "repeatedScenario",
+      "scenario": {
+        "content": "<p>You have a hub virtual network named Hub1 that contains a route-based VPN gateway named VNG1. VNG1 has a site-to-site connection to an on-premises network (10.50.0.0/16). The on-premises VPN device is already configured to send traffic for 10.1.0.0/16 through the tunnel.</p><p>A virtual network named Spoke1 (10.1.0.0/16) is peered with Hub1 and contains a virtual machine named VM1. Spoke1 has no gateway.</p><p>You need VM1 to communicate with on-premises servers through VNG1. The solution must not deploy any additional gateways.</p>"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>You have a virtual network named VNet1 (10.1.0.0/16) that is peered with VNet2 (10.2.0.0/16). VNet1 also contains a VPN gateway that connects to an on-premises network.</p><p>A virtual machine named VM1 is in Subnet1 of VNet1. The exhibit shows the effective routes for the network interface of VM1.</p><p>VM1 sends a packet to 10.2.5.20, which is the IP address of a virtual machine in VNet2.</p><p>Where does Azure send the packet?</p>",
+      "options": [
+        "To the network virtual appliance at 10.1.0.4",
+        "To the VPN gateway",
+        "The packet is dropped",
+        "Directly to VNet2 over the virtual network peering"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: 10.2.5.0/24 is the longest prefix that matches 10.2.5.20, and it points to the appliance.",
+        "The gateway route covers only 192.168.0.0/16, which doesn't contain 10.2.5.20.",
+        "No route with next hop None matches the destination.",
+        "The peering route is a /16; a more specific route exists for the destination."
+      ],
+      "explanation": "<p>Azure picks a route by <b>longest prefix match</b> first. Three routes contain 10.2.5.20: 0.0.0.0/0, 10.2.0.0/16 (peering) and 10.2.5.0/24 (user-defined). The /24 is the most specific, so the packet goes to the virtual appliance at 10.1.0.4. The source priority order (user, then BGP, then system) only breaks ties between routes with the <i>same</i> prefix.</p>",
+      "reason": "The /24 user-defined route is the longest matching prefix, so the packet goes to the appliance at 10.1.0.4.",
+      "learn": {
+        "title": "How Azure selects routes for traffic routing",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#how-azure-selects-routes-for-traffic-routing"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>When several routes in a subnet's route table contain the destination address, Azure first compares how specific each prefix is. The route source (user, BGP or system) matters only when two routes have exactly the same prefix. Find every row in the exhibit whose prefix contains the destination, then compare their lengths.</p>",
+        "links": [
+          {
+            "title": "Virtual network traffic routing: how Azure selects routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#how-azure-selects-routes-for-traffic-routing"
+          },
+          {
+            "title": "Network Watcher next hop: next hop types",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/next-hop-overview#next-hop-types"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "Effective routes – VM1-nic",
+          "type": "html",
+          "content": "<table><thead><tr><th>Source</th><th>State</th><th>Address prefix</th><th>Next hop type</th><th>Next hop IP</th></tr></thead><tbody><tr><td>Default</td><td>Active</td><td>10.1.0.0/16</td><td>Virtual network</td><td></td></tr><tr><td>Default</td><td>Active</td><td>10.2.0.0/16</td><td>VNet peering</td><td></td></tr><tr><td>Virtual network gateway</td><td>Active</td><td>192.168.0.0/16</td><td>Virtual network gateway</td><td>10.1.255.4</td></tr><tr><td>User</td><td>Active</td><td>10.2.5.0/24</td><td>Virtual appliance</td><td>10.1.0.4</td></tr><tr><td>User</td><td>Active</td><td>0.0.0.0/0</td><td>Virtual appliance</td><td>10.1.0.4</td></tr><tr><td>Default</td><td>Invalid</td><td>0.0.0.0/0</td><td>Internet</td><td></td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>You have a virtual network named VNet1 that contains a route-based VPN gateway. The gateway has a site-to-site connection to an on-premises datacenter. The on-premises VPN device doesn't support BGP.</p><p>Security policy requires that all internet-bound traffic from the virtual machines in the Web and App subnets of VNet1 is sent to the on-premises datacenter for inspection (forced tunneling).</p><p>What should you do?</p>",
+      "options": [
+        "Associate a NAT gateway with the Web and App subnets.",
+        "Create a route table that has a 0.0.0.0/0 route with the next hop type Virtual network gateway, and associate it with the Web and App subnets.",
+        "Create a route table that has a 0.0.0.0/0 route with the next hop type Virtual network gateway, and associate it with GatewaySubnet.",
+        "Create a route table that has a 0.0.0.0/0 route with the next hop type Internet, and associate it with the Web and App subnets."
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "A NAT gateway provides direct outbound internet access, the opposite of forced tunneling.",
+        "Correct: a user-defined default route on the workload subnets overrides the system Internet route and sends traffic to the VPN gateway.",
+        "A 0.0.0.0/0 route on GatewaySubnet isn't supported and can stop the gateway from working.",
+        "Next hop Internet keeps the default behaviour; nothing is tunnelled on-premises."
+      ],
+      "explanation": "<p>Forced tunneling overrides the system 0.0.0.0/0 → Internet route. Without BGP, you do this with a user-defined route for 0.0.0.0/0 with the next hop type <b>Virtual network gateway</b>, associated with the subnets whose traffic must be tunnelled. Don't associate such a route with GatewaySubnet, because that can prevent the gateway from working.</p>",
+      "reason": "A UDR for 0.0.0.0/0 to the virtual network gateway on the workload subnets forces internet-bound traffic through the tunnel.",
+      "learn": {
+        "title": "Virtual network traffic routing: user-defined routes",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Every subnet starts with a system route that sends 0.0.0.0/0 to the internet. A user-defined route with the same prefix overrides it for the subnets the route table is associated with. Think about which subnets generate the traffic, and note the warning in the documentation about default routes on the subnet that hosts the gateway itself.</p>",
+        "links": [
+          {
+            "title": "Virtual network traffic routing: user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+          },
+          {
+            "title": "VPN Gateway settings: gateway subnet",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#gateway-subnet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "section": "main",
+      "domain": "core",
+      "type": "dropdown",
+      "stem": "<p>You are planning the address space for a new hub virtual network. The hub will host the services listed in the table. For each service, you need to choose the <b>smallest</b> subnet size that meets Microsoft's minimum or recommended size.</p>",
+      "template": "<table class=\"ddt\"><tr><th>Service</th><th>Subnet size</th></tr>\n<tr><td>Azure Bastion (AzureBastionSubnet)</td><td>{{0}}</td></tr>\n<tr><td>VPN gateway, VpnGw2AZ SKU (GatewaySubnet)</td><td>{{1}}</td></tr>\n<tr><td>Azure DNS Private Resolver inbound endpoint</td><td>{{2}}</td></tr>\n<tr><td>Application Gateway Standard_v2 (recommended size for autoscaling)</td><td>{{3}}</td></tr></table>",
+      "dropdowns": [
+        {
+          "label": "Azure Bastion",
+          "options": [
+            "/29",
+            "/28",
+            "/27",
+            "/26",
+            "/24"
+          ],
+          "correct": 3
+        },
+        {
+          "label": "GatewaySubnet",
+          "options": [
+            "/29",
+            "/28",
+            "/27",
+            "/26",
+            "/24"
+          ],
+          "correct": 2
+        },
+        {
+          "label": "DNS Private Resolver",
+          "options": [
+            "/29",
+            "/28",
+            "/27",
+            "/26",
+            "/24"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Application Gateway v2",
+          "options": [
+            "/29",
+            "/28",
+            "/27",
+            "/26",
+            "/24"
+          ],
+          "correct": 4
+        }
+      ],
+      "explanation": "<p>AzureBastionSubnet must be /26 or larger. GatewaySubnet can be /29 only for the Basic SKU; every other VPN gateway SKU needs /27 or larger. A DNS Private Resolver endpoint needs a dedicated subnet between /28 and /24, and /28 is enough. Application Gateway v2 can scale to 125 instances, so Microsoft recommends at least /24.</p>",
+      "reason": "Bastion /26, GatewaySubnet /27, DNS Private Resolver /28 and Application Gateway v2 /24.",
+      "learn": {
+        "title": "Azure Bastion configuration settings: Azure Bastion subnet",
+        "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings#azure-bastion-subnet"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Each service publishes its own minimum. Bastion needs room for scaling host instances. Gateway subnets are tiny only for the legacy entry-level SKU. DNS resolver endpoints need a dedicated subnet but very few addresses. Application Gateway v2 reserves one address per instance and can grow to well over a hundred instances.</p>",
+        "links": [
+          {
+            "title": "Azure Bastion configuration settings: Azure Bastion subnet",
+            "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings#azure-bastion-subnet"
+          },
+          {
+            "title": "VPN Gateway settings: gateway subnet",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#gateway-subnet"
+          },
+          {
+            "title": "Application Gateway infrastructure: virtual network and dedicated subnet",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/configuration-infrastructure#virtual-network-and-dedicated-subnet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>You have an Azure NAT gateway that provides outbound connectivity for a subnet. A partner will allow traffic only from a <b>single</b> CIDR range that you give them. You need six static public IP addresses for outbound SNAT. The solution must minimize the number of unused public IP addresses.</p><p>What size public IP address prefix should you create?</p>",
+      "options": [
+        "/28",
+        "/29",
+        "/30",
+        "/31"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "A /28 holds 16 addresses, which leaves 10 unused.",
+        "Correct: a /29 holds 8 addresses, the smallest prefix size that fits six.",
+        "A /30 holds only 4 addresses.",
+        "A /31 holds only 2 addresses."
+      ],
+      "explanation": "<p>A public IP prefix is a contiguous block of static Standard public IPs, so the partner can allow it with one rule. IPv4 prefix sizes go from /28 (16 addresses) to /31 (2 addresses). Six addresses need a /29 (8 addresses). A /28 is also the largest prefix a NAT gateway can use, because a NAT gateway supports at most 16 public IPs.</p>",
+      "reason": "A /29 (8 addresses) is the smallest prefix that provides six addresses in one CIDR block.",
+      "learn": {
+        "title": "Public IP address prefix: prefix sizes",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix#prefix-sizes"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>A public IP prefix gives you a contiguous, predictable range that a partner can add to an allow list as one entry. Every step in prefix length halves the number of addresses: /31 holds 2, and each shorter prefix doubles that. Pick the smallest block that still holds the number you need.</p>",
+        "links": [
+          {
+            "title": "Public IP address prefix: prefix sizes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix#prefix-sizes"
+          },
+          {
+            "title": "Public IP address prefix: benefits",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix#benefits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "section": "main",
+      "domain": "core",
+      "type": "match",
+      "stem": "<p>You are deploying Azure DNS Private Resolver in a hub virtual network to provide hybrid name resolution between Azure and an on-premises network that uses Windows DNS servers.</p><p>Match each component to the requirement it meets. Each component may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Inbound endpoint",
+        "Outbound endpoint",
+        "DNS forwarding ruleset",
+        "Virtual network link on a private DNS zone",
+        "Azure-provided DNS (168.63.129.16)"
+      ],
+      "targets": [
+        {
+          "text": "On-premises DNS servers need an IP address in Azure to which they can conditionally forward queries for Azure private DNS zones.",
+          "correct": 0
+        },
+        {
+          "text": "You need to define that queries for corp.litware.local are sent to 192.168.10.5 and 192.168.10.6.",
+          "correct": 2
+        },
+        {
+          "text": "Queries that match a forwarding rule must leave Azure through a dedicated, delegated subnet towards on-premises DNS.",
+          "correct": 1
+        },
+        {
+          "text": "Virtual machines in a spoke virtual network must resolve records in privatelink.blob.core.windows.net.",
+          "correct": 3
+        }
+      ],
+      "explanation": "<p>An <b>inbound endpoint</b> gives on-premises DNS servers a private IP address to forward to. An <b>outbound endpoint</b> sends queries out of Azure. A <b>DNS forwarding ruleset</b> holds the domain-to-target-server rules and is linked to virtual networks. A private DNS zone is resolvable only from virtual networks that have a <b>virtual network link</b> to it. 168.63.129.16 can't be reached from on-premises.</p>",
+      "reason": "Inbound endpoint for on-premises forwarders, ruleset for the domain rules, outbound endpoint for the egress path and a VNet link for private zones.",
+      "learn": {
+        "title": "What is Azure DNS Private Resolver?: DNS resolver endpoints and rulesets",
+        "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview#dns-resolver-endpoints-and-rulesets"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Think about direction. Queries that come <i>into</i> Azure from on-premises need a target IP address that is reachable over the hybrid connection. Queries that go <i>out of</i> Azure need an egress point plus a set of rules that say which domains go where. Private DNS zones are separate: a zone answers only for virtual networks connected to it.</p>",
+        "links": [
+          {
+            "title": "DNS Private Resolver: inbound endpoints",
+            "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview#inbound-endpoints"
+          },
+          {
+            "title": "DNS Private Resolver: outbound endpoints",
+            "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview#outbound-endpoints"
+          },
+          {
+            "title": "DNS Private Resolver: DNS forwarding rulesets",
+            "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview#dns-forwarding-rulesets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "section": "main",
+      "domain": "core",
+      "type": "multi",
+      "stem": "<p>You have the hub-and-spoke topology shown in the exhibit. Both spokes are peered only with Hub, and the peerings allow forwarded traffic. NVA1 is a Linux-based firewall with IP forwarding enabled in its operating system.</p><p>You need virtual machines in Spoke1 and Spoke2 to communicate with each other. All spoke-to-spoke traffic must be inspected by NVA1.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Associate route tables with the spoke subnets that send traffic for the other spoke's address space to the next hop type Virtual appliance, 10.0.1.4.",
+        "Enable IP forwarding on the Azure network interface of NVA1.",
+        "Create a virtual network peering between Spoke1 and Spoke2.",
+        "Enable gateway transit on the peerings from Hub to the spokes.",
+        "Associate a route table with the subnet of NVA1 that sends 0.0.0.0/0 to the next hop type Virtual network."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: peering isn't transitive, so each spoke needs a UDR that sends the other spoke's prefix to the NVA.",
+        "Correct: the Azure NIC must allow forwarding of packets that aren't addressed to it.",
+        "A direct peering would carry the traffic without passing through NVA1.",
+        "Gateway transit shares a VPN or ExpressRoute gateway; it doesn't route traffic through an NVA.",
+        "Next hop Virtual network for 0.0.0.0/0 doesn't help spoke-to-spoke routing and would break the NVA's internet path."
+      ],
+      "explanation": "<p>Virtual network peering isn't transitive: Spoke1 has no route to Spoke2 through Hub. Service chaining fixes this with user-defined routes in each spoke that point the other spoke's prefix at the NVA's private IP address. The NVA's Azure network interface must also have <b>IP forwarding</b> enabled, otherwise Azure drops packets whose destination isn't the NIC's own address. Direct spoke peering would bypass inspection.</p>",
+      "reason": "UDRs to the NVA in both spokes, plus Azure NIC IP forwarding, chain spoke-to-spoke traffic through NVA1.",
+      "learn": {
+        "title": "Virtual network peering: service chaining",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#service-chaining"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>A peering only exchanges the address spaces of the two virtual networks it joins; spokes don't learn each other's ranges through the hub. To send traffic through an appliance you need routes that name it as the next hop. Remember that Azure filters packets on a network interface unless the NIC is allowed to forward traffic that isn't addressed to itself, and that this setting is separate from the guest OS setting.</p>",
+        "links": [
+          {
+            "title": "Virtual network peering: service chaining",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#service-chaining"
+          },
+          {
+            "title": "Virtual network traffic routing: user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "Topology",
+          "type": "html",
+          "content": "<table><thead><tr><th>Virtual network</th><th>Address space</th><th>Resources</th><th>Peered with</th></tr></thead><tbody><tr><td>Hub</td><td>10.0.0.0/16</td><td>NVA1 (NIC IP 10.0.1.4) in subnet NvaSubnet 10.0.1.0/24</td><td>Spoke1, Spoke2</td></tr><tr><td>Spoke1</td><td>10.1.0.0/16</td><td>VM1 in subnet Workload 10.1.1.0/24</td><td>Hub</td></tr><tr><td>Spoke2</td><td>10.2.0.0/16</td><td>VM2 in subnet Workload 10.2.1.0/24</td><td>Hub</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>You have a hub virtual network that contains two SD-WAN network virtual appliances (NVAs). The NVAs learn more than 300 branch prefixes, which change frequently.</p><p>You need the virtual machines in the hub and in the peered spokes to learn the branch prefixes automatically, with the NVAs as the next hop. The solution must minimize administrative effort.</p><p>What should you deploy?</p>",
+      "options": [
+        "A route table with one user-defined route per branch prefix",
+        "An Azure NAT gateway in the hub",
+        "Azure Route Server, with BGP peering to the NVAs",
+        "An Azure Virtual Network Manager routing configuration"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Static UDRs for hundreds of changing prefixes mean constant manual updates.",
+        "A NAT gateway provides outbound SNAT and doesn't exchange routes.",
+        "Correct: Route Server exchanges routes with NVAs over BGP and programs them into the virtual network automatically.",
+        "Virtual Network Manager deploys user-defined routes at scale, but they are still static and must be updated when prefixes change."
+      ],
+      "explanation": "<p>Azure Route Server peers with NVAs over BGP and acts as a route reflector. It programs the learned routes into the virtual network's software-defined network, so there are no route tables to maintain. Static UDRs, whether created by hand or by Virtual Network Manager, don't follow prefix changes on their own.</p>",
+      "reason": "Route Server learns the NVAs' prefixes over BGP and programs them into the VNet automatically.",
+      "learn": {
+        "title": "What is Azure Route Server?: how Azure Route Server works",
+        "url": "https://learn.microsoft.com/en-us/azure/route-server/overview#how-azure-route-server-works"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>When prefixes change often, static routes become a maintenance burden. Azure has a managed service that speaks a dynamic routing protocol with appliances inside a virtual network and injects what it learns into the platform's routing, with no route tables involved.</p>",
+        "links": [
+          {
+            "title": "Azure Route Server: how it works",
+            "url": "https://learn.microsoft.com/en-us/azure/route-server/overview#how-azure-route-server-works"
+          },
+          {
+            "title": "Azure Route Server: common use cases",
+            "url": "https://learn.microsoft.com/en-us/azure/route-server/overview#common-use-cases"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>A subnet named Subnet1 contains the following resources:</p><ul><li>VM1, which has an instance-level public IP address</li><li>VM2 and VM3, which are in the backend pool of a public Standard load balancer that has an outbound rule</li></ul><p>No route table is associated with Subnet1. You associate an Azure NAT gateway with Subnet1.</p><p>Which public IP addresses do the virtual machines use for new outbound internet connections?</p>",
+      "options": [
+        "All three virtual machines use the load balancer frontend.",
+        "VM1 uses its instance-level public IP; VM2 and VM3 use the NAT gateway.",
+        "VM1 uses its instance-level public IP; VM2 and VM3 use the load balancer frontend.",
+        "All three virtual machines use the NAT gateway."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "VM1 isn't in the backend pool, and NAT gateway takes precedence anyway.",
+        "The NAT gateway also takes precedence over instance-level public IPs.",
+        "Once a NAT gateway is associated, it takes precedence over both other methods.",
+        "Correct: NAT gateway takes precedence over instance-level public IPs and load balancer outbound rules."
+      ],
+      "explanation": "<p>For outbound traffic, the order of precedence is: a UDR to a virtual appliance or virtual network gateway, then NAT gateway, then an instance-level public IP, then load balancer outbound rules, then the default route to the internet. With no UDR, the NAT gateway handles all new outbound flows from the subnet, while inbound traffic to VM1's public IP and the load balancer still works.</p>",
+      "reason": "NAT gateway outranks instance-level public IPs and load balancer outbound rules for outbound traffic.",
+      "learn": {
+        "title": "What is Azure NAT Gateway?: basics",
+        "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview#azure-nat-gateway-basics"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A subnet can have several outbound methods configured at once, and Azure applies a fixed order of precedence among them. Check where a subnet-level NAT resource sits in that order compared with public addresses on individual VMs and outbound rules on a load balancer.</p>",
+        "links": [
+          {
+            "title": "Azure NAT Gateway basics",
+            "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview#azure-nat-gateway-basics"
+          },
+          {
+            "title": "Load Balancer outbound rules: definition",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules#outbound-rule-definition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "section": "main",
+      "domain": "core",
+      "type": "match",
+      "stem": "<p>You are troubleshooting connectivity for a virtual machine named VM1 by using Azure Network Watcher.</p><p>Match each tool to the question it answers. Each tool may be used once, more than once, or not at all.</p>",
+      "values": [
+        "IP flow verify",
+        "Next hop",
+        "Connection troubleshoot",
+        "Virtual network flow logs",
+        "Azure DDoS Protection metrics"
+      ],
+      "targets": [
+        {
+          "text": "Which network security group rule allows or denies TCP port 1433 from VM1 to 10.2.0.5?",
+          "correct": 0
+        },
+        {
+          "text": "Is traffic from VM1 to 10.50.0.10 routed to the NVA or to the VPN gateway?",
+          "correct": 1
+        },
+        {
+          "text": "Can VM1 reach sql1.contoso.com on TCP 1433, and what is the hop-by-hop path and latency?",
+          "correct": 2
+        },
+        {
+          "text": "Which IP flows passed through the virtual network during the last 30 days, for traffic analytics?",
+          "correct": 3
+        }
+      ],
+      "explanation": "<p>IP flow verify tests a five-tuple against NSG and security admin rules and returns the deciding rule. Next hop returns the next hop type, IP address and route table for a destination. Connection troubleshoot runs an end-to-end TCP or ICMP test with topology, latency and detected faults. Virtual network flow logs record flows continuously for later analysis.</p>",
+      "reason": "IP flow verify finds the rule, next hop finds the route, connection troubleshoot tests end to end and flow logs record history.",
+      "learn": {
+        "title": "IP flow verify overview",
+        "url": "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Network Watcher tools answer different questions. Some evaluate a single packet against filtering rules, one evaluates routing for a destination, one actively probes a full path end to end, and one records traffic continuously for later analysis. Match the wording of each question (rule? route? reachability? history?) to the tool.</p>",
+        "links": [
+          {
+            "title": "IP flow verify overview",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"
+          },
+          {
+            "title": "Next hop overview: next hop types",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/next-hop-overview#next-hop-types"
+          },
+          {
+            "title": "Connection troubleshoot: issues detected",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/connection-troubleshoot-overview#issues-detected-by-connection-troubleshoot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>Your company has 180 virtual networks across 12 subscriptions in one management group. New virtual networks are created every week.</p><p>You need every virtual network that has the tag <code>env=prod</code> to be connected to a hub virtual network automatically, including virtual networks created later. The solution must minimize administrative effort.</p><p>What should you use?</p>",
+      "options": [
+        "An Azure Virtual Network Manager network group with dynamic membership and a hub-and-spoke connectivity configuration",
+        "A Logic Apps workflow that creates a peering when a virtual network is created",
+        "Azure Route Server in the hub virtual network",
+        "A Virtual WAN hub with a hub virtual network connection per virtual network created manually"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: dynamic network groups use Azure Policy conditions such as tags, and the connectivity configuration creates the peerings.",
+        "Custom automation would work but needs development and maintenance.",
+        "Route Server exchanges BGP routes with NVAs; it doesn't create peerings.",
+        "Manually creating each connection doesn't meet the automatic requirement."
+      ],
+      "explanation": "<p>Azure Virtual Network Manager groups virtual networks into network groups. Membership can be dynamic, defined by Azure Policy conditions such as a tag. A <b>connectivity configuration</b> (hub and spoke or mesh) deployed to the target regions then creates and maintains the peerings, including for new virtual networks that match the condition.</p>",
+      "reason": "Virtual Network Manager with a dynamic network group and a hub-and-spoke connectivity configuration connects tagged VNets automatically.",
+      "learn": {
+        "title": "What is Azure Virtual Network Manager?: how it works",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview#how-does-azure-virtual-network-manager-work"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Look for a central management service whose scope can be a management group, that can group virtual networks by a condition such as a tag (so new ones join automatically), and that can deploy a topology to the group instead of you creating peerings one by one.</p>",
+        "links": [
+          {
+            "title": "Azure Virtual Network Manager: how it works",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview#how-does-azure-virtual-network-manager-work"
+          },
+          {
+            "title": "Virtual network peering overview",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "section": "main",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p>You have four Standard public IP addresses that are used by an Application Gateway and a public load balancer. You need to add DDoS mitigation with metrics, alerts and mitigation reports for these four IP addresses only. You don't need DDoS rapid response support or cost protection. The solution must minimize cost.</p><p>What should you enable?</p>",
+      "options": [
+        "DDoS Network Protection on the virtual network",
+        "DDoS IP Protection on each public IP address",
+        "Azure Web Application Firewall in prevention mode",
+        "Azure Firewall threat intelligence-based filtering"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Network Protection is priced per 100 protected IP addresses and adds rapid response and cost protection that you don't need.",
+        "Correct: IP Protection is billed per protected IP and includes mitigation, metrics, alerts and reports.",
+        "WAF protects against layer 7 exploits, not volumetric layer 3/4 attacks.",
+        "Threat intelligence filters traffic to and from known malicious addresses; it isn't DDoS mitigation."
+      ],
+      "explanation": "<p>DDoS IP Protection is enabled per public IP and billed per protected IP. Like Network Protection, it includes always-on monitoring, automatic L3/L4 mitigation, metrics, alerts and mitigation reports. Network Protection is priced for 100 IP addresses and adds DDoS rapid response, cost protection and a WAF discount, which aren't required here.</p>",
+      "reason": "DDoS IP Protection covers individual IPs, is billed per IP and includes the required telemetry.",
+      "learn": {
+        "title": "Azure DDoS Protection tier comparison: tiers",
+        "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-sku-comparison#tiers"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure DDoS Protection has two paid tiers with the same core mitigation engine. They differ in how they are priced (per IP or per block of IPs on a virtual network) and in extras such as access to a rapid response team and cost protection. With a handful of IPs and no need for the extras, compare the pricing models.</p>",
+        "links": [
+          {
+            "title": "DDoS Protection tier comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-sku-comparison#tiers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "section": "main",
+      "domain": "conn",
+      "type": "single",
+      "stem": "<p>You are deploying a VPN gateway for a new hub. The gateway must meet the following requirements:</p><ul><li>Support 45 site-to-site tunnels to branch offices.</li><li>Use BGP.</li><li>Be zone-redundant.</li><li>Provide at least 2 Gbps of aggregate throughput.</li></ul><p>The solution must minimize cost.</p><p>Which gateway SKU should you use?</p>",
+      "options": [
+        "VpnGw2AZ",
+        "VpnGw3AZ",
+        "VpnGw4AZ",
+        "VpnGw5AZ"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "VpnGw2AZ supports at most 30 site-to-site tunnels.",
+        "VpnGw3AZ has enough throughput but still supports only 30 tunnels.",
+        "Correct: the cheapest AZ SKU that supports up to 100 tunnels; it also provides 5 Gbps.",
+        "VpnGw5AZ meets the requirements but costs more than needed."
+      ],
+      "explanation": "<p>VpnGw1AZ to VpnGw3AZ support a maximum of 30 site-to-site tunnels. VpnGw4AZ and VpnGw5AZ support up to 100. VpnGw4AZ (5 Gbps) is the smallest SKU that meets the tunnel count, and all AZ SKUs except Basic support BGP and zone redundancy. Beyond 100 tunnels, Microsoft recommends Virtual WAN.</p>",
+      "reason": "VpnGw4AZ is the smallest zone-redundant SKU that supports more than 30 tunnels.",
+      "learn": {
+        "title": "About gateway SKUs: by tunnel, connection, and throughput",
+        "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus#gateway-skus-by-tunnel-connection-and-throughput"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>VPN gateway SKUs differ in several limits at once: the number of site-to-site tunnels, the number of point-to-site connections and the aggregate throughput. Check every requirement against the SKU table. The tunnel limit jumps between two of the SKU sizes, and that jump often decides the answer more than throughput does.</p>",
+        "links": [
+          {
+            "title": "About gateway SKUs: by tunnel, connection, and throughput",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus#gateway-skus-by-tunnel-connection-and-throughput"
+          },
+          {
+            "title": "About gateway SKUs: by feature set",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus#gateway-skus-by-feature-set"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "section": "main",
+      "domain": "conn",
+      "type": "yesno",
+      "stem": "<p>You are designing VPN connectivity by using Azure VPN Gateway.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "A point-to-site configuration requires a route-based VPN gateway.",
+          "correct": true
+        },
+        {
+          "text": "You can convert an existing policy-based VPN gateway to route-based without deleting the gateway.",
+          "correct": false
+        },
+        {
+          "text": "A route-based VpnGw2AZ gateway supports both IKEv1 and IKEv2 site-to-site connections.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Point-to-site needs a route-based gateway. A policy-based gateway can't be converted: you must delete it and create a route-based gateway. Route-based VpnGw1AZ–VpnGw5AZ gateways support both IKEv1 and IKEv2, which is why most designs use route-based gateways even for older on-premises devices.</p>",
+      "reason": "P2S needs route-based; policy-based can't be converted in place; route-based AZ SKUs support IKEv1 and IKEv2.",
+      "learn": {
+        "title": "VPN Gateway configuration settings: VPN types",
+        "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#vpn-types"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A VPN gateway's VPN type is fixed when you create it. Policy-based gateways are a legacy option with one tunnel and only IKEv1. Route-based gateways use routing tables to direct packets into tunnels and support the broader feature set, including client VPN. Check the table of VPN types and IKE versions for each SKU.</p>",
+        "links": [
+          {
+            "title": "VPN Gateway configuration settings: VPN types",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#vpn-types"
+          },
+          {
+            "title": "Point-to-site VPN: what protocol does P2S use?",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#what-protocol-does-p2s-use"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "section": "main",
+      "domain": "conn",
+      "type": "dropdown",
+      "stem": "<p>You have a route-based VPN gateway named VNG1 in a resource group named RG1. You need to connect VNG1 to an on-premises VPN device by using the Azure CLI. The exhibit shows the on-premises details.</p><p>How should you complete the commands? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">az network local-gateway create -g RG1 -n LNG-Madrid \\\n    {{0}} 203.0.113.10 \\\n    --local-address-prefixes 192.168.0.0/16\n\naz network vpn-connection create -g RG1 -n Conn-Madrid \\\n    --vnet-gateway1 VNG1 \\\n    {{1}} LNG-Madrid \\\n    {{2}} \"Pa55w.rd-Example\"</pre>",
+      "dropdowns": [
+        {
+          "label": "Device address",
+          "options": [
+            "--gateway-ip-address",
+            "--peer-ip",
+            "--public-ip-address",
+            "--remote-vpn-site"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Remote side",
+          "options": [
+            "--local-gateway2",
+            "--vnet-gateway2",
+            "--express-route-circuit2",
+            "--peer"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Pre-shared key",
+          "options": [
+            "--shared-key",
+            "--authorization-key",
+            "--ipsec-policy",
+            "--psk"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>A local network gateway represents the on-premises device: its public IP (<code>--gateway-ip-address</code>) and the on-premises address prefixes. The site-to-site connection joins the virtual network gateway (<code>--vnet-gateway1</code>) to the local network gateway (<code>--local-gateway2</code>) and uses the pre-shared key set with <code>--shared-key</code>. <code>--vnet-gateway2</code> is for VNet-to-VNet connections and <code>--express-route-circuit2</code> for ExpressRoute.</p>",
+      "reason": "The local gateway takes the device's public IP; the connection links VNG1 to the local gateway with a shared key.",
+      "learn": {
+        "title": "VPN Gateway configuration settings: local network gateways",
+        "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#local-network-gateways"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A site-to-site connection has two sides. The Azure side is the virtual network gateway. The on-premises side is described by a separate Azure resource that stores the device's public address and the networks behind it. The connection resource links the two and carries the secret both ends agree on. VNet-to-VNet and ExpressRoute connections name a different kind of second resource.</p>",
+        "links": [
+          {
+            "title": "VPN Gateway settings: local network gateways",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#local-network-gateways"
+          },
+          {
+            "title": "VPN Gateway settings: connection types",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#connection-types"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "On-premises VPN device",
+          "type": "text",
+          "content": "Site:                Madrid datacenter\nDevice public IP:    203.0.113.10\nOn-premises ranges:  192.168.0.0/16\nBGP:                 not used\nPre-shared key:      Pa55w.rd-Example"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "section": "main",
+      "domain": "conn",
+      "type": "sequence",
+      "stem": "<p>You have a virtual network named VNet1 that has no gateway. Remote users with Windows and macOS devices need point-to-site VPN access to VNet1. Users must authenticate with their Microsoft Entra ID accounts, and Conditional Access policies must apply.</p><p>Which five actions should you perform in sequence?</p>",
+      "actions": [
+        "Create a subnet named GatewaySubnet in VNet1.",
+        "Create a route-based virtual network gateway in VNet1.",
+        "Configure point-to-site on the gateway with a client address pool, the OpenVPN tunnel type and Microsoft Entra ID authentication.",
+        "Download the VPN client profile configuration package.",
+        "Import the profile into the Azure VPN Client on each device.",
+        "Generate a self-signed root certificate and upload its public key to the gateway.",
+        "Create a local network gateway that represents the remote users."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "<p>The gateway needs GatewaySubnet, and point-to-site needs a route-based gateway. Microsoft Entra ID authentication is supported only with the OpenVPN tunnel type and the Azure VPN Client. After you configure point-to-site, you download the profile package and import it into the client. Root certificates are only for certificate authentication, and local network gateways are for site-to-site.</p>",
+      "reason": "GatewaySubnet, route-based gateway, P2S with OpenVPN and Entra ID, download profile, import into the Azure VPN Client.",
+      "learn": {
+        "title": "About point-to-site VPN: how are P2S VPN clients authenticated?",
+        "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#how-are-p2s-vpn-clients-authenticated"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A gateway can't exist without its dedicated subnet, and client VPN settings can't be configured until the gateway exists. Not every tunnel protocol works with every authentication type: the identity-based option works only with one protocol and one Microsoft client app. Clients can only import a profile after the gateway configuration that produces it is complete.</p>",
+        "links": [
+          {
+            "title": "Point-to-site: what protocol does P2S use?",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#what-protocol-does-p2s-use"
+          },
+          {
+            "title": "Point-to-site: how are P2S VPN clients authenticated?",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#how-are-p2s-vpn-clients-authenticated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "section": "main",
+      "domain": "conn",
+      "type": "match",
+      "stem": "<p>You manage point-to-site VPN for three user groups.</p><p>Match each authentication method to the group it suits. Each method may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Microsoft Entra ID",
+        "RADIUS",
+        "Azure certificate",
+        "Pre-shared key"
+      ],
+      "targets": [
+        {
+          "text": "Employees on laptops; multifactor authentication and Conditional Access must be enforced at sign-in.",
+          "correct": 0
+        },
+        {
+          "text": "Contractors whose accounts exist only in on-premises Active Directory Domain Services; the company already runs NPS servers.",
+          "correct": 1
+        },
+        {
+          "text": "Shared kiosk devices with no user accounts; each device has a client certificate issued from a root you control.",
+          "correct": 2
+        }
+      ],
+      "explanation": "<p>Microsoft Entra ID authentication (OpenVPN with the Azure VPN Client) brings MFA and Conditional Access. RADIUS lets the gateway pass authentication to an existing server such as NPS, which can check on-premises AD DS accounts. Certificate authentication validates client certificates against a root certificate uploaded to the gateway, so it needs no user directory. Pre-shared keys are for site-to-site connections.</p>",
+      "reason": "Entra ID for MFA and Conditional Access, RADIUS for existing AD DS/NPS, certificates for device-only auth.",
+      "learn": {
+        "title": "About point-to-site VPN: how are P2S VPN clients authenticated?",
+        "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#how-are-p2s-vpn-clients-authenticated"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Point-to-site supports three ways to prove who is connecting. One uses the cloud identity platform, so its sign-in policies apply. One hands the request to a server you already run, which can check directory accounts. One checks a cryptographic credential issued to the device itself. Shared secrets belong to a different kind of VPN connection.</p>",
+        "links": [
+          {
+            "title": "Point-to-site: how are P2S VPN clients authenticated?",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about#how-are-p2s-vpn-clients-authenticated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "section": "main",
+      "domain": "conn",
+      "type": "single",
+      "stem": "<p>You have an ExpressRoute circuit named ER1. The exhibit shows the output of <code>az network express-route show</code>.</p><p>You need to connect ER1 to an ExpressRoute gateway in a virtual network in the <b>Australia East</b> region. The solution must minimize cost.</p><p>What should you do first?</p>",
+      "options": [
+        "Create a second circuit at a peering location in Australia.",
+        "Change the circuit SKU tier to Local.",
+        "Upgrade the circuit SKU tier to Premium.",
+        "Enable ExpressRoute Global Reach on ER1."
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "A second circuit adds far more cost than the Premium add-on.",
+        "Local reaches only one or two Azure regions near the peering location.",
+        "Correct: a Standard circuit reaches only regions in its geopolitical area; Premium adds global connectivity.",
+        "Global Reach links on-premises sites through circuits; it doesn't extend a circuit to other Azure regions."
+      ],
+      "explanation": "<p>The circuit is Standard and its peering location is Amsterdam (Europe). A Standard circuit reaches all Azure regions in its geopolitical area, so Australia East is out of range. <b>Premium</b> adds global connectivity, so you can link a virtual network in another geopolitical region, plus higher route and VNet link limits. Local is even more restricted, and Global Reach connects on-premises networks to each other.</p>",
+      "reason": "Only Premium lets a circuit connect to virtual networks outside its geopolitical region.",
+      "learn": {
+        "title": "ExpressRoute FAQ: ExpressRoute premium",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#expressroute-premium"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>ExpressRoute circuit tiers differ in <i>which Azure regions</i> they can reach from the peering location. One tier reaches only the nearby metro, one reaches the whole geopolitical area and one reaches every region worldwide. Read the peering location and tier in the exhibit, then decide whether Australia is in scope.</p>",
+        "links": [
+          {
+            "title": "ExpressRoute FAQ: ExpressRoute premium",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#expressroute-premium"
+          },
+          {
+            "title": "ExpressRoute FAQ: ExpressRoute Local",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#expressroute-local"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "az network express-route show -g RG-Net -n ER1",
+          "type": "code",
+          "content": "{\n  \"name\": \"ER1\",\n  \"location\": \"westeurope\",\n  \"serviceProviderProperties\": {\n    \"serviceProviderName\": \"Fabrikam Telecom\",\n    \"peeringLocation\": \"Amsterdam\",\n    \"bandwidthInMbps\": 1000\n  },\n  \"sku\": {\n    \"name\": \"Standard_MeteredData\",\n    \"tier\": \"Standard\",\n    \"family\": \"MeteredData\"\n  },\n  \"circuitProvisioningState\": \"Enabled\",\n  \"serviceProviderProvisioningState\": \"Provisioned\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "section": "main",
+      "domain": "conn",
+      "type": "single",
+      "stem": "<p>You have a provider-based 10-Gbps ExpressRoute circuit connected to an ErGw3AZ gateway in a hub virtual network. Workloads are in spoke virtual networks in the same region, peered to the hub.</p><p>You need on-premises traffic to the spoke virtual machines to bypass the ExpressRoute gateway in the data path.</p><p>What should you do?</p>",
+      "options": [
+        "Upgrade the gateway to ErGwScale with two scale units.",
+        "Enable ExpressRoute Global Reach on the circuit.",
+        "Enable FastPath on the existing connection.",
+        "Move the connection to an ExpressRoute Direct circuit and enable FastPath with virtual network peering support."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "Scaling the gateway adds capacity but traffic still passes through it; FastPath on ErGwScale needs at least 10 units.",
+        "Global Reach connects on-premises sites to each other, not Azure spokes.",
+        "On a provider circuit, FastPath applies only to the hub; virtual network peering over FastPath isn't supported.",
+        "Correct: virtual network peering over FastPath is available only with ExpressRoute Direct."
+      ],
+      "explanation": "<p>FastPath sends traffic straight to VMs and bypasses the gateway. It is supported on Ultra Performance, ErGw3AZ and ErGwScale (10 or more scale units). Some FastPath features, including <b>virtual network peering</b>, user-defined routes and Private Link, are available only on <b>ExpressRoute Direct</b>, not on provider circuits. The hub and spokes must also be in the same region.</p>",
+      "reason": "Virtual network peering over FastPath requires an ExpressRoute Direct circuit.",
+      "learn": {
+        "title": "About ExpressRoute FastPath: FastPath features",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath#fastpath-features"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>FastPath lets the data path skip the gateway, but its feature set depends on two things: the gateway SKU and the type of circuit. Check the features table for which capabilities are limited to circuits that connect directly to Microsoft's edge ports, and note that the destination here is in peered virtual networks, not the hub.</p>",
+        "links": [
+          {
+            "title": "ExpressRoute FastPath: prerequisites",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath#prerequisites"
+          },
+          {
+            "title": "ExpressRoute FastPath: FastPath features",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath#fastpath-features"
+          },
+          {
+            "title": "ExpressRoute connectivity models: direct from ExpressRoute sites",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-connectivity-models#direct-from-expressroute-sites"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "section": "main",
+      "domain": "conn",
+      "type": "multi",
+      "stem": "<p>You have an ExpressRoute Premium circuit that has Azure private peering configured. Your organization has been approved to use ExpressRoute for Microsoft 365.</p><p>You need users in the datacenter to reach Microsoft 365 services over the circuit.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Configure Microsoft peering on the circuit by using public IP addresses that you own.",
+        "Create a route filter that contains the Microsoft 365 BGP community values, and attach it to the circuit.",
+        "Create an ExpressRoute gateway in a virtual network and connect it to the circuit.",
+        "Enable ExpressRoute Global Reach.",
+        "Add a user-defined route for the Microsoft 365 prefixes to the GatewaySubnet."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: Microsoft 365 and other public Microsoft services are reached through Microsoft peering.",
+        "Correct: on Microsoft peering, no prefixes are advertised until a route filter is attached.",
+        "Gateways connect virtual networks through private peering, not Microsoft SaaS.",
+        "Global Reach connects on-premises sites to each other.",
+        "UDRs in Azure don't affect how on-premises users reach Microsoft 365."
+      ],
+      "explanation": "<p>Private peering connects to virtual networks. Microsoft 365 and Azure PaaS public endpoints are reached through <b>Microsoft peering</b>, which uses public IP addresses you own. Microsoft peering advertises no prefixes until you attach a <b>route filter</b> that selects the services' BGP communities. Microsoft 365 also requires the Premium add-on, which this circuit already has.</p>",
+      "reason": "Microsoft peering plus a route filter with the Microsoft 365 communities delivers Microsoft 365 routes.",
+      "learn": {
+        "title": "ExpressRoute circuits and peering: ExpressRoute peering",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings#expressroute-peering"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A circuit can carry two independent peerings: one for your private virtual networks and one for Microsoft's public services. The public-services peering is opt-in per service: until you tell it which service communities you want, it advertises nothing.</p>",
+        "links": [
+          {
+            "title": "ExpressRoute circuits and peering",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings#expressroute-peering"
+          },
+          {
+            "title": "ExpressRoute FAQ: route filters for Microsoft peering",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#route-filters-for-microsoft-peering"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "section": "main",
+      "domain": "conn",
+      "type": "single",
+      "stem": "<p>You have a 1-Gbps ExpressRoute circuit from a connectivity provider, with Azure private peering to a hub virtual network. A new compliance rule requires that all traffic between the datacenter and Azure virtual networks is encrypted in transit at the network layer. You can't change the circuit type.</p><p>What should you implement?</p>",
+      "options": [
+        "A site-to-site IPsec VPN connection over ExpressRoute private peering",
+        "Microsoft peering with a route filter",
+        "TLS termination on an Application Gateway in the hub",
+        "MACsec on the ExpressRoute ports"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: an IPsec tunnel over private peering encrypts traffic without changing the circuit.",
+        "Microsoft peering doesn't encrypt anything and doesn't carry virtual network traffic.",
+        "TLS at the application layer covers only some web traffic, not all network traffic.",
+        "MACsec requires ExpressRoute Direct ports, which a provider circuit doesn't have."
+      ],
+      "explanation": "<p>ExpressRoute is private but not encrypted by default. On a provider circuit you can't use MACsec, which works between your routers and Microsoft's ExpressRoute Direct ports. You can run a <b>site-to-site IPsec VPN over ExpressRoute private peering</b>, either with VPN Gateway or a Virtual WAN hub, to encrypt all IP traffic.</p>",
+      "reason": "IPsec over private peering encrypts traffic on a provider circuit; MACsec needs ExpressRoute Direct.",
+      "learn": {
+        "title": "Azure Virtual WAN overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>There are two places to add encryption to ExpressRoute: at layer 2 between your routers and Microsoft's physical ports, or at layer 3 by building tunnels across the private peering. The layer 2 option needs a physical port connection that a provider-delivered circuit doesn't give you.</p>",
+        "links": [
+          {
+            "title": "VPN Gateway settings: connection types",
+            "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings#connection-types"
+          },
+          {
+            "title": "ExpressRoute connectivity models: direct from ExpressRoute sites",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-connectivity-models#direct-from-expressroute-sites"
+          },
+          {
+            "title": "Azure Virtual WAN overview",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "section": "main",
+      "domain": "conn",
+      "type": "yesno",
+      "stem": "<p>You have a Standard Virtual WAN with two virtual hubs. You plan custom routing in the hubs.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "Each connection is associated with exactly one route table.",
+          "correct": true
+        },
+        {
+          "text": "You can associate a site-to-site VPN branch connection with a custom route table instead of the Default route table.",
+          "correct": false
+        },
+        {
+          "text": "Propagating a connection to the None route table means that no routes are propagated from that connection.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Each connection (VPN, ExpressRoute, point-to-site or virtual network) is associated with one route table, and by default that is the hub's Default route table. Branch connections must be associated with the Default route table. A connection can propagate to many route tables or labels, and propagating to the None route table means it propagates nothing.</p>",
+      "reason": "One association per connection; branches must use the Default route table; None propagates nothing.",
+      "learn": {
+        "title": "About virtual hub routing: association",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#association"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Virtual hub routing separates two ideas: <i>association</i> (which single route table a connection uses for its own routing) and <i>propagation</i> (which route tables learn that connection's routes). Branch-type connections have a restriction on association. Each hub also includes a special table whose name describes what it does.</p>",
+        "links": [
+          {
+            "title": "Virtual hub routing: association",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#association"
+          },
+          {
+            "title": "Virtual hub routing: propagation",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#propagation"
+          },
+          {
+            "title": "Virtual hub routing: labels",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#labels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "section": "main",
+      "domain": "app",
+      "type": "single",
+      "stem": "<p>You have two third-party firewall network virtual appliances (NVAs) in a hub virtual network. Traffic from spoke virtual networks is sent to the NVAs by user-defined routes.</p><p>You need to load-balance <b>all</b> TCP and UDP flows on all ports across the two NVAs by using a single private frontend IP address.</p><p>What should you deploy?</p>",
+      "options": [
+        "Azure Traffic Manager with the Priority routing method",
+        "A Standard internal load balancer with an HA ports load-balancing rule",
+        "A Standard public load balancer with one rule per port",
+        "An Application Gateway Standard_v2 with a backend pool that contains both NVAs"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Traffic Manager is DNS-based and can't be the next hop of a route.",
+        "Correct: an HA ports rule on an internal Standard load balancer balances every port and protocol on one frontend.",
+        "A public frontend isn't reachable as a UDR next hop, and per-port rules don't cover all ports.",
+        "Application Gateway handles HTTP(S) only, not all TCP and UDP traffic."
+      ],
+      "explanation": "<p>An <b>HA ports</b> rule on a <b>Standard internal</b> load balancer matches all TCP and UDP flows on all ports. That's the usual way to make NVAs highly available behind a single next hop IP address for user-defined routes. Application Gateway is a layer 7 HTTP proxy, and Traffic Manager works only at the DNS level.</p>",
+      "reason": "An internal Standard load balancer with HA ports balances every port and protocol behind one private IP.",
+      "learn": {
+        "title": "Azure Load Balancer SKUs: SKU comparison",
+        "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>To use a load balancer as a UDR next hop, its frontend must be a private address in the virtual network. Writing one rule per port doesn't scale to every port and protocol; Standard internal load balancers have a special rule type for exactly that. Layer 7 and DNS-based services can't carry arbitrary flows.</p>",
+        "links": [
+          {
+            "title": "Load Balancer SKUs: SKU comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+          },
+          {
+            "title": "Virtual network traffic routing: user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "section": "main",
+      "domain": "app",
+      "type": "yesno",
+      "stem": "<p>You have a public Standard load balancer named LB1 that has an outbound rule for the virtual machines in its backend pool. Some applications report SNAT port exhaustion.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "When you change the number of allocated outbound ports per instance, the value must be a multiple of 8.",
+          "correct": true
+        },
+        {
+          "text": "You can set the outbound idle timeout of the rule to 60 minutes.",
+          "correct": true
+        },
+        {
+          "text": "A backend virtual machine that has an instance-level public IP address uses the outbound rule for outbound connections.",
+          "correct": false
+        }
+      ],
+      "explanation": "<p>Load Balancer allocates SNAT ports in multiples of 8 and rejects other values. Each extra frontend IP adds about 64,000 ports. The outbound idle timeout can be set from 4 to 120 minutes, so 60 is valid. Outbound rules apply only to backend VMs that don't have an instance-level public IP; a VM with its own public IP uses that address.</p>",
+      "reason": "SNAT ports come in multiples of 8, the idle timeout goes up to 120 minutes, and VMs with their own public IP skip outbound rules.",
+      "learn": {
+        "title": "Outbound rules: scale outbound NAT with multiple IP addresses",
+        "url": "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules#scale-outbound-nat-with-multiple-ip-addresses"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Outbound rules control SNAT explicitly: which frontend IPs are used, how many ports each backend instance gets, and how long idle flows live. Port allocations follow a fixed granularity, and the idle timeout has a documented range. A VM's own public address takes precedence over the load balancer's outbound configuration.</p>",
+        "links": [
+          {
+            "title": "Outbound rules: outbound rule definition",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules#outbound-rule-definition"
+          },
+          {
+            "title": "Outbound rules: idle timeout and TCP reset",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules#outbound-flow-idle-timeout-and-tcp-reset"
+          },
+          {
+            "title": "Outbound rules: modify SNAT port allocation",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules#scenario-2-modify-snat-port-allocation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "section": "main",
+      "domain": "app",
+      "type": "match",
+      "stem": "<p>You are configuring Azure Traffic Manager profiles for several applications.</p><p>Match each routing method to the requirement it meets. Each method may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Priority",
+        "Weighted",
+        "Performance",
+        "Geographic",
+        "Subnet",
+        "Multivalue"
+      ],
+      "targets": [
+        {
+          "text": "Users in Germany must always be sent to the endpoint in Germany West Central for data sovereignty.",
+          "correct": 3
+        },
+        {
+          "text": "All traffic goes to the primary region; the secondary region receives traffic only if the primary fails.",
+          "correct": 0
+        },
+        {
+          "text": "Send 10 percent of users to a new version of the application.",
+          "correct": 1
+        },
+        {
+          "text": "Send each user to the endpoint with the lowest network latency.",
+          "correct": 2
+        }
+      ],
+      "explanation": "<p>Geographic routes by the geographic origin of the DNS query, so a region always maps to the same endpoint. Priority sends traffic to the highest-priority healthy endpoint (failover). Weighted distributes traffic by relative weights. Performance uses an internet latency table to choose the closest endpoint. Subnet maps client IP ranges, and Multivalue returns several healthy IP addresses.</p>",
+      "reason": "Geographic for sovereignty, Priority for failover, Weighted for a 10% split, Performance for lowest latency.",
+      "learn": {
+        "title": "Traffic Manager routing methods",
+        "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Traffic Manager answers DNS queries, and each profile uses one method to choose the answer: by fixed order, by proportion, by measured latency, by where the query comes from (as a region or as an IP range), or by returning several answers at once. Match each requirement's keyword to the method.</p>",
+        "links": [
+          {
+            "title": "Traffic Manager: geographic routing method",
+            "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods#geographic-traffic-routing-method"
+          },
+          {
+            "title": "Traffic Manager: priority routing method",
+            "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods#priority-traffic-routing-method"
+          },
+          {
+            "title": "Traffic Manager: performance routing method",
+            "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods#performance-traffic-routing-method"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "section": "main",
+      "domain": "app",
+      "type": "sequence",
+      "stem": "<p>You have an Azure App Service web app named app1. You plan to publish app1 through Azure Front Door. Requirements:</p><ul><li>Front Door must reach app1 privately over Azure Private Link.</li><li>app1 must not accept traffic from the public internet.</li></ul><p>Which four actions should you perform in sequence?</p>",
+      "actions": [
+        "Create an Azure Front Door Premium profile.",
+        "Add app1 as an origin with Private Link enabled, selecting the region and the target sub-resource.",
+        "Approve the pending private endpoint connection on app1.",
+        "Disable public network access on app1.",
+        "Create a private endpoint for app1 in your own virtual network.",
+        "Create a Private Link service in front of app1.",
+        "Create an Azure Front Door Standard profile."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "<p>Private Link origins need the <b>Premium</b> tier. When you enable Private Link on an origin, Front Door creates a managed private endpoint request that stays pending until you <b>approve</b> it on the app. Only then does traffic flow privately, after which you can disable public network access. You don't create the private endpoint or a Private Link service yourself; Front Door manages that connection.</p>",
+      "reason": "Premium profile, Private Link-enabled origin, approve the connection, then disable public access.",
+      "learn": {
+        "title": "Secure your origin with Private Link in Azure Front Door Premium",
+        "url": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link#how-private-link-works"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Only one Front Door tier can reach origins privately. When you enable this on an origin, Front Door raises a connection request that the origin owner must accept before any traffic passes. Locking down public access too early would cut off the app before the private path works.</p>",
+        "links": [
+          {
+            "title": "Front Door Private Link: how Private Link works",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link#how-private-link-works"
+          },
+          {
+            "title": "Front Door Private Link: supported origins",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link#supported-origins"
+          },
+          {
+            "title": "Azure Front Door and CDN comparison: service comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison#service-comparison"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "section": "main",
+      "domain": "app",
+      "type": "dropdown",
+      "stem": "<p>You are configuring a single Azure Application Gateway for two websites, api.contoso.com and shop.contoso.com. You have the following requirements:</p>",
+      "template": "<table class=\"ddt\"><tr><th>Requirement</th><th>Configuration</th></tr>\n<tr><td>Host both websites on the same frontend IP address and port 443.</td><td>Listener type: {{0}}</td></tr>\n<tr><td>For shop.contoso.com, send requests for /images/* to a separate backend pool.</td><td>Routing rule type: {{1}}</td></tr>\n<tr><td>Remove the X-Powered-By header from all responses.</td><td>{{2}}</td></tr>\n<tr><td>Scale out automatically when traffic increases.</td><td>SKU: {{3}}</td></tr></table>",
+      "dropdowns": [
+        {
+          "label": "Listener type",
+          "options": [
+            "Basic",
+            "Multi site"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Rule type",
+          "options": [
+            "Basic",
+            "Path-based"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Header removal",
+          "options": [
+            "A rewrite set",
+            "A redirect configuration",
+            "A custom error page",
+            "A WAF custom rule"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "SKU",
+          "options": [
+            "Standard (v1)",
+            "Standard_v2"
+          ],
+          "correct": 1
+        }
+      ],
+      "explanation": "<p>Multi-site listeners select a site by host name, so several sites share one IP and port. Path-based rules map URL paths to backend pools. Rewrite sets add, remove or change request and response headers. Autoscaling is a feature of the Standard_v2 and WAF_v2 SKUs.</p>",
+      "reason": "Multi-site listener, path-based rule, a rewrite set for headers and Standard_v2 for autoscaling.",
+      "learn": {
+        "title": "Application Gateway features: multiple-site hosting",
+        "url": "https://learn.microsoft.com/en-us/azure/application-gateway/features#multiple-site-hosting"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>An Application Gateway processes a request in stages: a listener accepts it (optionally by host name), a rule decides which backend pool gets it (optionally by URL path), and rewrite rules can change headers on the way in or out. Scaling with demand isn't available in every SKU generation.</p>",
+        "links": [
+          {
+            "title": "Application Gateway features: URL-based routing",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/features#url-based-routing"
+          },
+          {
+            "title": "Application Gateway features: rewrite HTTP headers and URL",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/features#rewrite-http-headers-and-url"
+          },
+          {
+            "title": "Application Gateway features: autoscaling",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/features#autoscaling"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "section": "main",
+      "domain": "app",
+      "type": "single",
+      "stem": "<p>You deploy an Application Gateway WAF_v2 in a subnet named AppGwSubnet in a spoke virtual network. The NSG on AppGwSubnet allows inbound TCP 65200–65535 from GatewayManager and traffic from AzureLoadBalancer.</p><p>The network team associates a route table with every spoke subnet, including AppGwSubnet. The route table sends 0.0.0.0/0 to an Azure Firewall in the hub. Since then, the gateway reports failures and you can't update its configuration.</p><p>You need to restore the Application Gateway while keeping forced tunneling for all other subnets.</p><p>What should you do?</p>",
+      "options": [
+        "Enable IP forwarding on the Azure Firewall network interface.",
+        "Move the Application Gateway to the hub virtual network's GatewaySubnet.",
+        "Associate a separate route table with AppGwSubnet that sends 0.0.0.0/0 to the next hop type Internet.",
+        "Add an NSG rule that allows outbound traffic to the Internet service tag from AppGwSubnet."
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Azure Firewall is a managed service; IP forwarding isn't a setting you manage, and it isn't the cause.",
+        "GatewaySubnet is reserved for VPN and ExpressRoute gateways.",
+        "Correct: Application Gateway v2 doesn't support forcing 0.0.0.0/0 through an appliance; a default route to Internet is supported.",
+        "The problem is routing, not NSG filtering; outbound internet is already allowed by default."
+      ],
+      "explanation": "<p>Application Gateway v2 needs direct internet connectivity for its management traffic. Redirecting 0.0.0.0/0 through a virtual appliance, a hub or on-premises (forced tunneling) <b>isn't supported</b> for v2. Give the gateway subnet its own route table in which 0.0.0.0/0 goes to Internet (or don't associate the shared table), and keep forced tunneling on the other subnets.</p>",
+      "reason": "Application Gateway v2 doesn't support forced tunneling, so its subnet needs 0.0.0.0/0 to Internet.",
+      "learn": {
+        "title": "Application Gateway infrastructure: supported user-defined routes",
+        "url": "https://learn.microsoft.com/en-us/azure/application-gateway/configuration-infrastructure#supported-user-defined-routes"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Some PaaS services that you deploy into your own subnets need an unmodified path to the internet for their control plane. The Application Gateway infrastructure article lists exactly which user-defined routes are supported on the gateway's subnet for v2, and which default-route designs aren't.</p>",
+        "links": [
+          {
+            "title": "Application Gateway infrastructure: supported user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/configuration-infrastructure#supported-user-defined-routes"
+          },
+          {
+            "title": "Application Gateway infrastructure: network security groups",
+            "url": "https://learn.microsoft.com/en-us/azure/application-gateway/configuration-infrastructure#network-security-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "section": "main",
+      "domain": "app",
+      "type": "single",
+      "stem": "<p>You have a public Standard load balancer in front of a fleet of web servers. You need to insert a pair of third-party firewall appliances into the inbound and outbound path transparently. The solution must keep the client source IP addresses and must not require any changes to user-defined routes.</p><p>What should you use?</p>",
+      "options": [
+        "An internal Standard load balancer with HA ports and a UDR on the web subnet",
+        "Azure Route Server peered with the appliances",
+        "An Application Gateway in front of the public load balancer",
+        "A Gateway Load Balancer chained to the public load balancer's frontend IP configuration"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "This design requires user-defined routes, which the requirement rules out.",
+        "Route Server changes routing through BGP; it doesn't insert appliances transparently in front of a frontend.",
+        "Application Gateway is a layer 7 proxy, so the backends would see its IP instead of the client's.",
+        "Correct: Gateway Load Balancer chains NVAs transparently to a Standard public frontend, without UDRs."
+      ],
+      "explanation": "<p><b>Gateway Load Balancer</b> is the Load Balancer SKU designed for third-party NVAs. You chain it to a Standard public load balancer frontend (or a VM's public IP). Traffic is then sent through the appliances in both directions transparently, preserving the source IP, with no route changes.</p>",
+      "reason": "Gateway Load Balancer chains NVAs to a public frontend transparently without UDRs.",
+      "learn": {
+        "title": "Azure Load Balancer SKUs",
+        "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure Load Balancer has a SKU built for third-party network appliances. Instead of changing routes, it is linked to an existing public frontend so that packets are passed through the appliances on their way in and out, without any address translation.</p>",
+        "links": [
+          {
+            "title": "Azure Load Balancer SKUs",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "section": "main",
+      "domain": "app",
+      "type": "single",
+      "stem": "<p>You host a UDP-based multiplayer game service behind public Standard load balancers in three Azure regions.</p><p>You need a single, static, global anycast IP address that sends players to the closest healthy region at layer 4. The solution must fail over automatically if a region becomes unavailable.</p><p>What should you deploy?</p>",
+      "options": [
+        "A cross-region (Global tier) Standard load balancer with the regional load balancers as its backends",
+        "Azure Front Door Premium",
+        "Azure Traffic Manager with the Performance routing method",
+        "An Application Gateway WAF_v2 in each region"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the Global tier provides one static anycast IP and layer 4 distribution across regional load balancers.",
+        "Front Door handles HTTP(S) only, not UDP game traffic.",
+        "Traffic Manager is DNS-based; it doesn't provide a single static anycast IP address.",
+        "Application Gateway is regional and HTTP-only."
+      ],
+      "explanation": "<p>A cross-region load balancer (the Global tier of Standard Load Balancer) exposes a static global anycast IP address. It distributes TCP and UDP traffic to regional Standard load balancers and routes players to the closest healthy region. Front Door and Application Gateway are HTTP proxies, and Traffic Manager returns DNS answers rather than a single IP address.</p>",
+      "reason": "The Global tier of Standard Load Balancer gives a static anycast IP with layer 4 cross-region failover.",
+      "learn": {
+        "title": "Azure Load Balancer SKUs: SKU comparison",
+        "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Separate three things: the layer the service works at (packets or HTTP requests), the protocol (UDP rules out HTTP proxies) and how clients find it (one fixed IP address or a DNS answer). Azure Load Balancer has a tier that goes beyond a single region.</p>",
+        "links": [
+          {
+            "title": "Load Balancer SKUs: SKU comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus#sku-comparison"
+          },
+          {
+            "title": "Traffic Manager routing methods",
+            "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "section": "main",
+      "domain": "priv",
+      "type": "dropdown",
+      "stem": "<p>You are creating private endpoints and want the recommended private DNS zones to be created and linked automatically.</p><p>Which private DNS zone should be used for each resource?</p>",
+      "template": "<table class=\"ddt\"><tr><th>Resource (sub-resource)</th><th>Private DNS zone</th></tr>\n<tr><td>Storage account (blob)</td><td>{{0}}</td></tr>\n<tr><td>Azure SQL Database logical server (sqlServer)</td><td>{{1}}</td></tr>\n<tr><td>Azure Key Vault (vault)</td><td>{{2}}</td></tr></table>",
+      "dropdowns": [
+        {
+          "label": "Storage blob",
+          "options": [
+            "privatelink.blob.core.windows.net",
+            "blob.core.windows.net",
+            "privatelink.database.windows.net",
+            "privatelink.vaultcore.azure.net"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "SQL Database",
+          "options": [
+            "privatelink.sql.azure.com",
+            "privatelink.database.windows.net",
+            "database.windows.net",
+            "privatelink.blob.core.windows.net"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Key Vault",
+          "options": [
+            "privatelink.vault.azure.net",
+            "privatelink.vaultcore.azure.net",
+            "vault.azure.net",
+            "privatelink.database.windows.net"
+          ],
+          "correct": 1
+        }
+      ],
+      "explanation": "<p>Private endpoint DNS uses <code>privatelink.</code> zones that the public names point to with a CNAME: privatelink.blob.core.windows.net for blob storage, privatelink.database.windows.net for Azure SQL Database and privatelink.vaultcore.azure.net for Key Vault. Creating a record in the public zone name instead would break resolution of every other resource in that namespace.</p>",
+      "reason": "Blob uses privatelink.blob.core.windows.net, SQL uses privatelink.database.windows.net, Key Vault uses privatelink.vaultcore.azure.net.",
+      "learn": {
+        "title": "Azure Private Endpoint private DNS zone values: commercial",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#commercial"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Each Azure service has a documented private DNS zone for its private endpoints. The zones start with a fixed prefix followed by the service's public DNS suffix, which isn't always the same as the host name you use in a connection string (Key Vault is a known example). Check the commercial cloud table.</p>",
+        "links": [
+          {
+            "title": "Private endpoint private DNS zone values: commercial",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns#commercial"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "section": "main",
+      "domain": "priv",
+      "type": "single",
+      "stem": "<p>You have a storage account named storage1. Applications in your on-premises datacenter connect to Azure over ExpressRoute private peering.</p><p>You need the on-premises applications and Azure virtual machines to reach storage1 over private IP addresses. Public network access to storage1 must be disabled.</p><p>What should you use?</p>",
+      "options": [
+        "A NAT gateway",
+        "A private endpoint for storage1",
+        "A service endpoint for Microsoft.Storage on the VM subnets",
+        "A service endpoint policy"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "A NAT gateway provides outbound SNAT to public IP addresses, not private access.",
+        "Correct: a private endpoint gives storage1 a private IP address that peered and on-premises networks can reach.",
+        "Service endpoints can't be used for traffic from on-premises, and the service keeps its public IP address.",
+        "Policies only filter which accounts service endpoint traffic can reach."
+      ],
+      "explanation": "<p>A <b>private endpoint</b> places a NIC with a private IP from your virtual network in front of the storage account, so it can be reached over peering, VPN and ExpressRoute private peering while public access stays disabled. Service endpoints keep the public endpoint and can't be used from on-premises; Microsoft recommends Private Link for private access.</p>",
+      "reason": "Only a private endpoint gives storage1 a private IP address that on-premises clients can reach.",
+      "learn": {
+        "title": "Service endpoints: limitations",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview#limitations"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Two features secure PaaS access from a virtual network. One optimizes the route and identity of traffic to the service's <i>public</i> endpoint, and only for traffic that starts in the virtual network. The other gives the service an address inside your network that anything with a route to that network can use.</p>",
+        "links": [
+          {
+            "title": "Virtual network service endpoints: limitations",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview#limitations"
+          },
+          {
+            "title": "Service endpoints: secure Azure service access from on-premises",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview#secure-azure-service-access-from-on-premises"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "section": "main",
+      "domain": "priv",
+      "type": "multi",
+      "stem": "<p>Virtual machines in Subnet1 access Azure Storage through a Microsoft.Storage service endpoint. To prevent data exfiltration, the virtual machines must be able to reach only two approved storage accounts, and no other storage accounts.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Create a service endpoint policy that lists the two approved storage accounts.",
+        "Associate the service endpoint policy with Subnet1.",
+        "Add an outbound NSG rule to Subnet1 that allows the Storage service tag and denies Internet.",
+        "Configure the firewalls of the two approved storage accounts to allow Subnet1.",
+        "Create private DNS zones for the two approved storage accounts."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: the policy is an allow list of storage resources.",
+        "Correct: the policy takes effect on the subnet that uses the service endpoint.",
+        "The Storage service tag covers every storage account in the region, not just the two approved ones.",
+        "Storage firewalls control who can reach those two accounts; they don't stop Subnet1 from reaching others.",
+        "DNS changes don't restrict which storage accounts can be reached."
+      ],
+      "explanation": "<p>A <b>service endpoint policy</b> filters egress traffic over the service endpoint to specific Azure Storage accounts (or all accounts in a subscription or resource group). You create the policy with the allowed resources and associate it with the subnet. NSG service tags and storage account firewalls work at a different scope and can't limit the subnet to specific accounts.</p>",
+      "reason": "A service endpoint policy listing the approved accounts, associated with Subnet1, blocks every other account.",
+      "learn": {
+        "title": "Virtual network service endpoint policies: key benefits",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview#key-benefits"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Network filters by service tag can't tell one storage account from another, and a storage account's own firewall controls only who can reach <i>that</i> account. To limit where traffic from a subnet can go within a service, you need an egress allow list that attaches to the subnet alongside the service endpoint.</p>",
+        "links": [
+          {
+            "title": "Service endpoint policies: key benefits",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview#key-benefits"
+          },
+          {
+            "title": "Service endpoint policies: configuration",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview#configuration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "section": "main",
+      "domain": "priv",
+      "type": "sequence",
+      "stem": "<p>You run a TCP-based SaaS application on virtual machines in your subscription. Customers in other Microsoft Entra tenants must be able to reach the application privately from their own virtual networks. You must approve each customer connection.</p><p>Which five actions should you perform in sequence?</p>",
+      "actions": [
+        "Create a Standard internal load balancer with a NIC-based backend pool that contains the virtual machines.",
+        "Create a Private Link service that uses the load balancer's frontend IP configuration.",
+        "Share the Private Link service alias with the customer.",
+        "The customer creates a private endpoint by using the alias.",
+        "Approve the pending private endpoint connection on the Private Link service.",
+        "Create a Basic internal load balancer for the virtual machines.",
+        "Create a private DNS zone named privatelink.azurewebsites.net."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "<p>A Private Link service sits behind a <b>Standard</b> load balancer (Basic isn't supported) whose backend pool is configured by NIC. You share the service's alias, the consumer creates a private endpoint that references it, and the connection waits for approval unless the subscription is on the auto-approval list. App Service DNS zones aren't relevant to a custom service.</p>",
+      "reason": "Standard LB, Private Link service, share alias, customer creates endpoint, provider approves.",
+      "learn": {
+        "title": "What is Azure Private Link service?: workflow",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#workflow"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A Private Link service publishes something that is already load-balanced, so the load balancer comes first, and only one SKU is supported. Consumers find your service by a globally unique name you give them. Every request lands in a pending state that the provider controls.</p>",
+        "links": [
+          {
+            "title": "Private Link service: workflow",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#workflow"
+          },
+          {
+            "title": "Private Link service: control service access",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#control-service-access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "section": "main",
+      "domain": "priv",
+      "type": "yesno",
+      "stem": "<p>You publish an internal application by using an Azure Private Link service. Consumers connect from their own virtual networks through private endpoints.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "Without additional configuration, the application receives the consumer's original source IP address.",
+          "correct": false
+        },
+        {
+          "text": "If you set visibility to <i>Anyone with your alias</i>, all connection requests are approved automatically.",
+          "correct": false
+        },
+        {
+          "text": "The Private Link service supports UDP traffic.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Traffic reaches the provider from the Private Link service's NAT IP address, so the original client IP isn't visible. If you need it, enable TCP Proxy v2, which also carries the private endpoint's LinkID. Visibility controls who can find and request a connection; auto-approval is a separate list of subscriptions. The service supports TCP and UDP over IPv4.</p>",
+      "reason": "The service sees the NAT IP, visibility isn't auto-approval, and both TCP and UDP are supported.",
+      "learn": {
+        "title": "Private Link service: properties",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#properties"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>A Private Link service translates traffic on the provider side, so think about which source address the backend sees and how the provider can still learn about the real client. Exposure (who may <i>request</i>) and approval (whose requests are <i>accepted</i>) are separate settings. Check the limitations section for supported protocols.</p>",
+        "links": [
+          {
+            "title": "Private Link service: properties",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#properties"
+          },
+          {
+            "title": "Private Link service: TCP Proxy v2",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#getting-connection-information-using-tcp-proxy-v2"
+          },
+          {
+            "title": "Private Link service: limitations",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#limitations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "section": "main",
+      "domain": "sec",
+      "type": "yesno",
+      "stem": "<p>You have a virtual network named VNet1 (10.0.0.0/16). The exhibit shows the inbound security rules of an NSG named NSG-App. NSG-App is associated with all workload subnets in VNet1. VMWeb1 is a member of ASG-Web and VMApp1 is a member of ASG-App. A management workstation with IP address 10.0.10.5 is in another subnet of VNet1.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "VMWeb1 can connect to VMApp1 on TCP port 8443.",
+          "correct": true
+        },
+        {
+          "text": "The management workstation can connect to VMApp1 by using RDP (TCP 3389).",
+          "correct": false
+        },
+        {
+          "text": "VMWeb1 can connect to VMApp1 on TCP port 1433.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Rules are processed from the lowest number, and processing stops at the first match. Port 8443 from ASG-Web to ASG-App matches rule 120 (Allow). RDP matches rule 110 (Deny) before rule 200, so the workstation is blocked. TCP 1433 from VMWeb1 matches no custom rule, so the default rule AllowVNetInBound (65000) allows it because both VMs are in VNet1.</p>",
+      "reason": "Rule 120 allows 8443, rule 110 denies RDP before rule 200, and AllowVNetInBound allows 1433.",
+      "learn": {
+        "title": "Network security groups: security rules",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#security-rules"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>For each flow, walk down the rules from the lowest priority number and stop at the first rule whose source, destination, port and protocol all match. If no custom rule matches, the default rules apply; check what they allow between addresses inside the same virtual network.</p>",
+        "links": [
+          {
+            "title": "Network security groups: security rules",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#security-rules"
+          },
+          {
+            "title": "Network security groups: default security rules",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#default-security-rules"
+          },
+          {
+            "title": "Network security groups: application security groups",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#application-security-groups"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "NSG-App – inbound security rules",
+          "type": "html",
+          "content": "<table><thead><tr><th>Priority</th><th>Name</th><th>Port</th><th>Protocol</th><th>Source</th><th>Destination</th><th>Action</th></tr></thead><tbody><tr><td>100</td><td>Allow-HTTPS-Web</td><td>443</td><td>TCP</td><td>Internet</td><td>ASG-Web</td><td>Allow</td></tr><tr><td>110</td><td>Deny-RDP</td><td>3389</td><td>Any</td><td>Any</td><td>Any</td><td>Deny</td></tr><tr><td>120</td><td>Allow-Web-to-App</td><td>8443</td><td>TCP</td><td>ASG-Web</td><td>ASG-App</td><td>Allow</td></tr><tr><td>200</td><td>Allow-RDP-Mgmt</td><td>3389</td><td>TCP</td><td>10.0.10.0/24</td><td>Any</td><td>Allow</td></tr><tr><td>65000</td><td>AllowVnetInBound</td><td>Any</td><td>Any</td><td>VirtualNetwork</td><td>VirtualNetwork</td><td>Allow</td></tr><tr><td>65001</td><td>AllowAzureLoadBalancerInBound</td><td>Any</td><td>Any</td><td>AzureLoadBalancer</td><td>Any</td><td>Allow</td></tr><tr><td>65500</td><td>DenyAllInBound</td><td>Any</td><td>Any</td><td>Any</td><td>Any</td><td>Deny</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "section": "main",
+      "domain": "sec",
+      "type": "multi",
+      "stem": "<p>You are associating a network security group with AzureBastionSubnet. Some of the required rules already exist.</p><p>Which two <b>inbound</b> rules must the NSG include? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Allow TCP 443 from the Internet service tag",
+        "Allow TCP 443 from the GatewayManager service tag",
+        "Allow TCP 3389 from the Internet service tag",
+        "Allow TCP 22 from the Internet service tag",
+        "Allow TCP 8080 from the Internet service tag"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: users connect to Bastion over HTTPS from the internet.",
+        "Correct: the control plane reaches Bastion on 443 through GatewayManager.",
+        "RDP and SSH aren't required inbound on AzureBastionSubnet; Bastion connects to VMs outbound.",
+        "SSH isn't required inbound on AzureBastionSubnet.",
+        "8080 and 5701 are required only from VirtualNetwork, for Bastion host communication."
+      ],
+      "explanation": "<p>Inbound on AzureBastionSubnet you need: 443 from Internet (user sessions), 443 from GatewayManager (control plane), 8080 and 5701 from VirtualNetwork (data plane between Bastion instances) and 443 from AzureLoadBalancer (health probes). Ports 3389 and 22 are needed <i>outbound</i> to VirtualNetwork, and on the target VM subnets inbound from the Bastion subnet, not inbound to AzureBastionSubnet.</p>",
+      "reason": "Bastion needs HTTPS inbound from the Internet and from GatewayManager; RDP and SSH go outbound to VMs.",
+      "learn": {
+        "title": "Configure NSG rules for Azure Bastion",
+        "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-nsg#setting-up-network-security-groups-nsg"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Users reach Bastion in the browser, and the Azure control plane must also manage it. Bastion then opens RDP or SSH sessions <i>from</i> its subnet <i>to</i> your VMs, so those ports belong in a different direction (and a different NSG). Ports used for communication between Bastion instances only need to be open within the virtual network.</p>",
+        "links": [
+          {
+            "title": "Configure NSG rules for Azure Bastion",
+            "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-nsg#setting-up-network-security-groups-nsg"
+          },
+          {
+            "title": "Azure Bastion configuration settings: Azure Bastion subnet",
+            "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings#azure-bastion-subnet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q37",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>You have an Azure Firewall that uses the firewall policy shown in the exhibit. Threat intelligence is in alert-only mode. VM1 (10.1.0.10) in a spoke virtual network sends all outbound traffic to the firewall.</p><p>VM1 opens https://learn.microsoft.com.</p><p>What happens?</p>",
+      "options": [
+        "The connection is denied by the default deny because no rule matches.",
+        "The connection is allowed by the application rule Allow-Microsoft.",
+        "The connection is denied by the network rule Deny-Web.",
+        "The connection is allowed because the application rule collection has the lower priority number."
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "A rule does match: Deny-Web.",
+        "Application rules are processed only after network rules, and the network rule matches first.",
+        "Correct: network rules are processed before application rules regardless of priority, and Deny-Web matches TCP 443.",
+        "Priority orders collections within the same rule type; network rules always come before application rules."
+      ],
+      "explanation": "<p>Azure Firewall always processes DNAT rules, then network rules, then application rules, whatever the rule collection group or collection priorities. Deny-Web matches TCP 443 from 10.1.0.0/16 to any address, so the connection is denied before the application rule is evaluated. To allow specific FQDNs, narrow or remove the broad network rule.</p>",
+      "reason": "Network rules are always processed before application rules, so Deny-Web blocks the traffic.",
+      "learn": {
+        "title": "Configure Azure Firewall rules: rule processing by using Firewall Policy",
+        "url": "https://learn.microsoft.com/en-us/azure/firewall/rule-processing#rule-processing-by-using-firewall-policy"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Azure Firewall policies contain several rule types, and the order between the types is fixed: priority numbers only order collections <i>within</i> the processing for each type. Work out which type is processed first, then check whether any rule of that type matches the traffic.</p>",
+        "links": [
+          {
+            "title": "Azure Firewall rule processing by using Firewall Policy",
+            "url": "https://learn.microsoft.com/en-us/azure/firewall/rule-processing#rule-processing-by-using-firewall-policy"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "Firewall policy FP1 (rule collection group RCG-Spokes, priority 200)",
+          "type": "code",
+          "content": "Rule collection: Allow-Web-Apps     type: Application   priority: 100   action: Allow\n  Allow-Microsoft   source: 10.1.0.0/16   protocol: https:443   target FQDNs: *.microsoft.com\n\nRule collection: Block-Direct-Web   type: Network       priority: 300   action: Deny\n  Deny-Web          source: 10.1.0.0/16   protocol: TCP   destination: *   ports: 80,443"
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "section": "main",
+      "domain": "sec",
+      "type": "multi",
+      "stem": "<p>You have a Standard Virtual WAN with one hub. Branches connect by site-to-site VPN and ExpressRoute, and 20 spoke virtual networks connect to the hub.</p><p>You need all branch-to-VNet, VNet-to-VNet and internet-bound traffic to be inspected by an Azure Firewall that is centrally managed by Azure Firewall Manager. The solution must minimize administrative effort.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Convert the hub to a secured virtual hub by deploying Azure Firewall in the hub with a firewall policy.",
+        "Configure routing intent on the hub with private traffic and internet traffic policies that use the firewall as the next hop.",
+        "Deploy Azure Firewall in a spoke virtual network and add user-defined routes to every spoke.",
+        "Deploy Azure Route Server in the hub.",
+        "Associate a NAT gateway with each spoke subnet."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: Azure Firewall deployed in a Virtual WAN hub, with a policy from Firewall Manager, creates a secured hub.",
+        "Correct: routing intent sends private and internet traffic through the hub firewall without custom route tables.",
+        "A firewall in a spoke with UDRs everywhere adds effort and doesn't inspect branch traffic through the hub.",
+        "You can't deploy Route Server inside a Virtual WAN hub; the hub has its own router.",
+        "NAT gateways bypass inspection for internet-bound traffic."
+      ],
+      "explanation": "<p>A <b>secured virtual hub</b> is a Virtual WAN hub with Azure Firewall deployed in it and managed through Firewall Manager policies. <b>Routing intent</b> then defines a private traffic policy and an internet traffic policy with the firewall as the next hop, so branch, VNet-to-VNet and internet flows are inspected without maintaining custom route tables.</p>",
+      "reason": "Deploy the firewall into the hub (secured hub) and use routing intent to steer private and internet traffic to it.",
+      "learn": {
+        "title": "About virtual hub routing: hub routing intent and policies",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#hub-routing-intent-and-policies"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>In Virtual WAN, security appliances can live inside the hub itself and be managed centrally. The hub then needs to know which traffic classes go through that appliance; recent hubs offer a simple per-class policy for this instead of hand-built route tables.</p>",
+        "links": [
+          {
+            "title": "Virtual hub routing: hub routing intent and policies",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing#hub-routing-intent-and-policies"
+          },
+          {
+            "title": "Azure Virtual WAN overview: Virtual WAN types",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about#virtual-wan-types"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q39",
+      "section": "main",
+      "domain": "sec",
+      "type": "yesno",
+      "stem": "<p>You have an Application Gateway WAF_v2 with a WAF policy that uses CRS 3.2 with anomaly scoring and two custom rules.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "Custom rules are processed before the rules in the managed rule set.",
+          "correct": true
+        },
+        {
+          "text": "In Detection mode, matching requests are blocked and logged.",
+          "correct": false
+        },
+        {
+          "text": "In Prevention mode, a single match of a Critical-severity rule is enough to block a request.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>WAF processes custom rules before managed rules. Detection mode only logs matches; it never blocks. With anomaly scoring, Critical rules add 5 points and the blocking threshold is 5, so one Critical match blocks the request in Prevention mode, returning HTTP 403.</p>",
+      "reason": "Custom rules go first, Detection mode only logs, and one Critical match reaches the threshold of 5.",
+      "learn": {
+        "title": "WAF on Application Gateway: WAF policy and rules",
+        "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview#waf-policy-and-rules"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A WAF policy combines rules you write with a managed rule set, and the documentation states which group is evaluated first. The two modes differ in what happens after a match. In anomaly scoring, each rule adds points by severity, and the request is blocked once the total reaches a fixed threshold; compare a Critical rule's score with that threshold.</p>",
+        "links": [
+          {
+            "title": "WAF on Application Gateway: WAF policy and rules",
+            "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview#waf-policy-and-rules"
+          },
+          {
+            "title": "WAF on Application Gateway: features",
+            "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview#features"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q40",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>You are deploying Azure Front Door for a global e-commerce site. The WAF must use a Microsoft-managed rule set and bot protection. The solution must minimize cost.</p><p>Which tier should you use?</p>",
+      "options": [
+        "Azure Front Door (classic)",
+        "Azure Front Door Standard with geo-filtering",
+        "Azure Front Door Standard with custom WAF rules",
+        "Azure Front Door Premium"
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "Classic is on a retirement path and isn't recommended for new deployments.",
+        "Geo-filtering is a custom rule feature; it doesn't add managed rules or bot protection.",
+        "Standard supports custom rules but not managed rule sets or bot protection.",
+        "Correct: Premium includes the Microsoft-managed rule set and bot protection."
+      ],
+      "explanation": "<p>Both Standard and Premium support custom WAF rules, geo-filtering and DDoS protection. The <b>Microsoft-managed rule set</b>, <b>bot protection</b> and Private Link origins are Premium-only features. Front Door (classic) is retiring, so it isn't an option for new designs.</p>",
+      "reason": "Managed WAF rule sets and bot protection require Front Door Premium.",
+      "learn": {
+        "title": "Azure Front Door and CDN comparison: service comparison",
+        "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison#service-comparison"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Front Door tiers share the same edge network but unlock different security features. Custom WAF rules are available more broadly than Microsoft's curated rule sets and bot management. Check the comparison table, and remember which tier is being retired.</p>",
+        "links": [
+          {
+            "title": "Front Door and CDN comparison: service comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison#service-comparison"
+          },
+          {
+            "title": "What is Azure Front Door?: choosing between tiers",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview#how-do-you-choose-between-azure-front-door-tiers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q41",
+      "section": "main",
+      "domain": "sec",
+      "type": "yesno",
+      "stem": "<p>You enabled virtual network flow logs for VNet1. The exhibit shows an extract from a flow log record.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "The flow is an outbound TCP connection to port 443.",
+          "correct": true
+        },
+        {
+          "text": "The traffic in this flow was encrypted by virtual network encryption.",
+          "correct": false
+        },
+        {
+          "text": "The tuple records the beginning of the flow.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>The tuple fields are: timestamp, source IP, destination IP, source port, destination port, protocol (6 = TCP), direction (O = outbound), flow state (B = begin), encryption (NX = not encrypted) and then packet and byte counters. So this is a new outbound TCP flow to 443 that isn't encrypted.</p>",
+      "reason": "Protocol 6 and direction O on port 443 make it outbound TCP; NX means unencrypted; B means the flow began.",
+      "learn": {
+        "title": "Virtual network flow logs: log format",
+        "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview#log-format"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Each flow tuple is a comma-separated list in a fixed order: time, addresses, ports, protocol number (IANA), direction, state, encryption status and counters. Single-letter codes mark the direction and state, and the encryption field uses X or an NX value. Match each field with the log format table.</p>",
+        "links": [
+          {
+            "title": "Virtual network flow logs: log format",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview#log-format"
+          },
+          {
+            "title": "Virtual network flow logs: sample log record",
+            "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview#sample-log-record"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "Flow log extract (JSON)",
+          "type": "code",
+          "content": "{\n  \"time\": \"2026-11-30T09:15:03.599Z\",\n  \"flowLogVersion\": 4,\n  \"flowRecords\": {\n    \"flows\": [{\n      \"aclID\": \"00000000-1234-abcd-0000-000000000000\",\n      \"flowGroups\": [{\n        \"rule\": \"DefaultRule_AllowInternetOutBound\",\n        \"flowTuples\": [\n          \"1764494103599,10.0.1.6,192.0.2.180,23956,443,6,O,B,NX,0,0,0,0\"\n        ]\n      }]\n    }]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>Your company has 300 virtual networks in multiple subscriptions under one management group. Application teams manage the NSGs on their own subnets.</p><p>You need to block inbound RDP (TCP 3389) from the internet to all virtual networks, including future ones. Application teams must not be able to override the block with their NSG rules.</p><p>What should you use?</p>",
+      "options": [
+        "An Azure Virtual Network Manager security admin rule with the Deny action",
+        "An Azure Virtual Network Manager security admin rule with the Allow action",
+        "An Azure Policy definition that audits NSGs for open RDP ports",
+        "An NSG rule with priority 100 that denies 3389 on every subnet"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: security admin rules are evaluated before NSGs, and Deny ends evaluation, so NSG rules can't override it.",
+        "Allow continues to NSG evaluation; it doesn't block anything.",
+        "Audit reports non-compliance but doesn't block traffic.",
+        "Application teams own the NSGs and could change or remove the rule, and new virtual networks wouldn't get it automatically."
+      ],
+      "explanation": "<p>Virtual Network Manager <b>security admin rules</b> are evaluated before NSG rules. A <b>Deny</b> rule ends evaluation, so traffic never reaches the NSG, and <i>Always allow</i> delivers traffic regardless of NSGs. Applied to a network group with dynamic membership across the management group, the rule also covers new virtual networks.</p>",
+      "reason": "A Virtual Network Manager security admin Deny rule is evaluated before NSGs and can't be overridden by them.",
+      "learn": {
+        "title": "Security admin rules in Azure Virtual Network Manager: how they work",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#how-security-admin-rules-work"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Organization-wide guardrails need a rule layer that is evaluated before the NSGs that individual teams manage, and whose result those NSGs can't change. Check the three actions such rules can take and which of them end evaluation.</p>",
+        "links": [
+          {
+            "title": "Security admin rules: how security admin rules work",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#how-security-admin-rules-work"
+          },
+          {
+            "title": "Network security groups: security admin rules",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview#security-admin-rules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "section": "case-litware",
+      "domain": "conn",
+      "type": "multi",
+      "stem": "<p>You need to meet the connectivity requirement for traffic between the Madrid and Singapore sites.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Enable ExpressRoute Global Reach between ER-MAD and ER-SIN.",
+        "Upgrade ER-MAD and ER-SIN to the Premium SKU tier.",
+        "Change ER-SIN to the Local SKU tier.",
+        "Create a site-to-site VPN connection between the two offices through Hub-WE.",
+        "Enable FastPath on the connections to the ExpressRoute gateway."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: Global Reach links two circuits so that the on-premises sites can exchange traffic over Microsoft's network.",
+        "Correct: Global Reach between different geopolitical regions requires Premium circuits.",
+        "Global Reach isn't available on Local circuits.",
+        "This adds VPN infrastructure instead of using the existing circuits over the Microsoft network.",
+        "FastPath optimizes traffic into virtual networks, not between on-premises sites."
+      ],
+      "explanation": "<p>ExpressRoute <b>Global Reach</b> links two circuits so that the on-premises networks behind them can communicate privately over the Microsoft backbone. The circuits are in different geopolitical regions (Amsterdam in Europe, Singapore in Asia), so both must be <b>Premium</b>. Local circuits don't support Global Reach.</p>",
+      "reason": "Global Reach connects the two sites; Premium is required because the circuits are in different geopolitical regions.",
+      "learn": {
+        "title": "About ExpressRoute Global Reach",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-global-reach#use-case"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>ExpressRoute can do more than connect on-premises networks to Azure: two circuits can be linked so that the sites behind them talk to each other over Microsoft's network. Check whether that feature has a SKU requirement when the two peering locations are on different continents.</p>",
+        "links": [
+          {
+            "title": "ExpressRoute Global Reach: use case",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-global-reach#use-case"
+          },
+          {
+            "title": "ExpressRoute Global Reach: availability",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-global-reach#availability"
+          },
+          {
+            "title": "ExpressRoute FAQ: Global Reach",
+            "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#global-reach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "section": "case-litware",
+      "domain": "priv",
+      "type": "single",
+      "stem": "<p>You need to meet the name resolution requirements.</p><p>What should you configure on the Madrid DNS servers?</p>",
+      "options": [
+        "A primary zone named blob.core.windows.net that contains an A record for litwaredata",
+        "A conditional forwarder for blob.core.windows.net that points to 10.100.4.4",
+        "A conditional forwarder for privatelink.blob.core.windows.net that points to 168.63.129.16",
+        "A conditional forwarder for blob.core.windows.net that points to 168.63.129.16"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Hosting the public zone on-premises would break name resolution for every other storage account.",
+        "Correct: forward the public zone to the resolver's inbound endpoint, which can query the linked private zone.",
+        "168.63.129.16 can't be reached from on-premises.",
+        "168.63.129.16 can't be reached from on-premises."
+      ],
+      "explanation": "<p>On-premises servers can't reach 168.63.129.16, so they forward to the <b>DNS Private Resolver inbound endpoint</b> (10.100.4.4) in a virtual network that is linked to the private DNS zone. Microsoft recommends forwarding the <b>public</b> service zone (blob.core.windows.net) rather than the privatelink zone, so that the CNAME chain is followed and resolves to the private endpoint IP address.</p>",
+      "reason": "Forward the public blob zone to the Private Resolver's inbound endpoint, which resolves the linked privatelink zone.",
+      "learn": {
+        "title": "Azure Private Endpoint DNS integration: DNS configuration scenarios",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration#dns-configuration-scenarios"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>The Azure-provided DNS virtual IP is reachable only from inside Azure virtual networks. On-premises DNS servers need an address in Azure, reachable over the circuit, that can query the private zones linked to its virtual network. The integration guidance also recommends which zone name to forward: the name clients query, not the zone that holds the record.</p>",
+        "links": [
+          {
+            "title": "Private Endpoint DNS integration: DNS configuration scenarios",
+            "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration#dns-configuration-scenarios"
+          },
+          {
+            "title": "DNS Private Resolver: inbound endpoints",
+            "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview#inbound-endpoints"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "section": "case-litware",
+      "domain": "app",
+      "type": "single",
+      "stem": "<p>You need to meet the application delivery requirements for Orders.</p><p>What should you deploy?</p>",
+      "options": [
+        "Azure Traffic Manager with an Application Gateway WAF_v2 in each region",
+        "A cross-region load balancer in front of the App Service apps",
+        "Azure Front Door Premium with Private Link origins for both App Service apps",
+        "Azure Front Door Standard with the apps restricted by the AzureFrontDoor.Backend service tag"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "Traffic Manager is DNS-only, so there is no single edge entry point with acceleration.",
+        "A cross-region load balancer works at layer 4 with no WAF, and App Service can't be its backend.",
+        "Correct: Premium provides managed WAF rules and Private Link origins, so the apps can disable public access.",
+        "Standard lacks managed WAF rules and Private Link origins; a service tag still leaves the app publicly reachable."
+      ],
+      "explanation": "<p>Front Door gives one global HTTPS entry point with edge acceleration. <b>Premium</b> adds the Microsoft-managed WAF rule set and Private Link connections to origins such as App Service, so the apps can disable public network access completely. Standard can't do either, and Traffic Manager or a cross-region load balancer don't provide layer 7 WAF at the edge.</p>",
+      "reason": "Front Door Premium provides managed WAF rules and private origins for App Service.",
+      "learn": {
+        "title": "Secure your origin with Private Link in Azure Front Door Premium",
+        "url": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link#supported-origins"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>The requirements combine a global layer 7 entry point, a curated WAF rule set and origins that are completely closed to the internet. Only one tier of the global HTTP service meets all three; check its comparison table and which origin types support private connections.</p>",
+        "links": [
+          {
+            "title": "Front Door and CDN comparison: service comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison#service-comparison"
+          },
+          {
+            "title": "Front Door Private Link: supported origins",
+            "url": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link#supported-origins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "section": "case-litware",
+      "domain": "core",
+      "type": "dropdown",
+      "stem": "<p>You need to route the spokes' internet-bound traffic to meet the security requirements. You create a route table named RT-Spokes.</p><p>How should you configure RT-Spokes?</p>",
+      "template": "<table class=\"ddt\"><tr><th>Setting</th><th>Value</th></tr>\n<tr><td>Route address prefix</td><td>{{0}}</td></tr>\n<tr><td>Next hop type</td><td>{{1}}</td></tr>\n<tr><td>Next hop address</td><td>{{2}}</td></tr>\n<tr><td>Associate RT-Spokes with</td><td>{{3}}</td></tr></table>",
+      "dropdowns": [
+        {
+          "label": "Address prefix",
+          "options": [
+            "0.0.0.0/0",
+            "10.100.0.0/16",
+            "192.168.0.0/16"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Next hop type",
+          "options": [
+            "Internet",
+            "Virtual appliance",
+            "Virtual network gateway",
+            "None"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Next hop address",
+          "options": [
+            "10.100.0.4",
+            "10.100.4.4",
+            "The firewall's public IP address"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Association",
+          "options": [
+            "The workload subnets in Spoke-App and Spoke-Data",
+            "GatewaySubnet in Hub-WE",
+            "AzureFirewallSubnet in Hub-WE"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>A 0.0.0.0/0 user-defined route with next hop type <b>Virtual appliance</b> and the firewall's <b>private</b> IP address (10.100.0.4) overrides the default Internet route. It must be associated with the spoke workload subnets that generate the traffic. 10.100.4.4 is the DNS resolver, and associating the table with the gateway or firewall subnet would break those services.</p>",
+      "reason": "0.0.0.0/0 → Virtual appliance 10.100.0.4, associated with the spoke workload subnets.",
+      "learn": {
+        "title": "Virtual network traffic routing: user-defined routes",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>To send all internet-bound traffic somewhere other than the internet, override the system default route on the subnets where that traffic starts. A firewall is reached as an appliance at an address inside the virtual network. Read the case environment to find which IP address belongs to which hub service.</p>",
+        "links": [
+          {
+            "title": "Virtual network traffic routing: user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+          },
+          {
+            "title": "Virtual network traffic routing: optional default routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#optional-default-routes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5",
+      "section": "case-litware",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>You need to meet the security requirements for the hub firewall.</p><p>What should you do?</p>",
+      "options": [
+        "Enable DNS proxy on the existing Azure Firewall Standard.",
+        "Set threat intelligence to Alert and deny on the existing Azure Firewall Standard.",
+        "Deploy Azure Firewall Basic in each spoke.",
+        "Upgrade the firewall to Azure Firewall Premium."
+      ],
+      "correct": 3,
+      "optionReasons": [
+        "DNS proxy is about name resolution and FQDN filtering, not TLS inspection or IDPS.",
+        "Threat intelligence blocks known malicious IPs and domains; it isn't TLS inspection or signature-based IDPS.",
+        "Basic has neither feature and is limited to 250 Mbps.",
+        "Correct: TLS inspection (outbound TLS termination) and fully managed IDPS are Premium features."
+      ],
+      "explanation": "<p>Outbound TLS inspection, fully managed IDPS and URL filtering on the full path are available only in <b>Azure Firewall Premium</b>. Standard supports threat intelligence, web categories and DNS proxy, but it can't decrypt traffic or run signature-based intrusion detection. Basic is for small environments, with up to 250 Mbps.</p>",
+      "reason": "TLS inspection and IDPS require Azure Firewall Premium.",
+      "learn": {
+        "title": "Choose the right Azure Firewall SKU: feature comparison",
+        "url": "https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku#feature-comparison"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure Firewall comes in three SKUs with increasing capabilities. Look at which one can terminate outbound TLS to look inside encrypted sessions and which one includes a fully managed intrusion detection and prevention system.</p>",
+        "links": [
+          {
+            "title": "Choose the right Azure Firewall SKU: feature comparison",
+            "url": "https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku#feature-comparison"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s1",
+      "section": "series-transit",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> On the Hub1-to-Spoke1 peering, you enable <i>Allow gateway transit</i>. On the Spoke1-to-Hub1 peering, you enable <i>Use the remote virtual network's gateway</i>.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 0,
+      "shuffleOptions": false,
+      "explanation": "<p>Gateway transit is enabled on the hub side of the peering (allow gateway transit) and used on the spoke side (use remote gateways). Spoke1 then learns the on-premises routes through VNG1, and VNG1 advertises or routes Spoke1's address space. No extra gateway is needed. This meets the goal.</p>",
+      "reason": "Allowing gateway transit on the hub and using remote gateways on the spoke lets Spoke1 share VNG1.",
+      "learn": {
+        "title": "Virtual network peering: gateways and on-premises connectivity",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#gateways-and-on-premises-connectivity"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Peering can let one virtual network use the VPN or ExpressRoute gateway of another. The feature has two halves: one set on the virtual network that <i>owns</i> the gateway and one on the virtual network that wants to <i>use</i> it.</p>",
+        "links": [
+          {
+            "title": "Virtual network peering: gateways and on-premises connectivity",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#gateways-and-on-premises-connectivity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "section": "series-transit",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> You leave the peering settings unchanged. You associate a route table with the VM1 subnet that contains a route for 10.50.0.0/16 with the next hop type <i>Virtual network gateway</i>.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p>The next hop type Virtual network gateway refers to the gateway of the virtual network itself, or of a peered virtual network when <i>use remote gateways</i> is enabled. Spoke1 has no gateway and doesn't use the hub's gateway, so the route can't deliver traffic to VNG1. This doesn't meet the goal.</p>",
+      "reason": "Without gateway transit, Spoke1 has no gateway that a Virtual network gateway next hop can refer to.",
+      "learn": {
+        "title": "Virtual network traffic routing: user-defined routes",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A route with a gateway next hop doesn't name a specific gateway; the platform resolves it to the virtual network's gateway. Think about which gateway that is for a spoke that hasn't been allowed to use a peered network's gateway.</p>",
+        "links": [
+          {
+            "title": "Virtual network traffic routing: user-defined routes",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview#user-defined-routes"
+          },
+          {
+            "title": "Virtual network peering: gateways and on-premises connectivity",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#gateways-and-on-premises-connectivity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "section": "series-transit",
+      "domain": "core",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> On the Spoke1-to-Hub1 peering, you enable <i>Use the remote virtual network's gateway</i>. You leave <i>Allow gateway transit</i> disabled on the Hub1-to-Spoke1 peering.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p>A spoke can use a remote gateway only if the virtual network that owns the gateway allows gateway transit on its side of the peering. With transit disabled on Hub1, Spoke1 can't use VNG1. This doesn't meet the goal.</p>",
+      "reason": "Using remote gateways only works when the hub allows gateway transit.",
+      "learn": {
+        "title": "Virtual network peering: gateways and on-premises connectivity",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#gateways-and-on-premises-connectivity"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Gateway sharing over peering needs consent from both sides: the owner of the gateway must offer it, and the other virtual network must choose to use it.</p>",
+        "links": [
+          {
+            "title": "Virtual network peering: gateways and on-premises connectivity",
+            "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview#gateways-and-on-premises-connectivity"
+          }
+        ]
+      }
+    }
+  ]
+}

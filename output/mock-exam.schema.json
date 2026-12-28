@@ -1,0 +1,758 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/mock-exam.schema.json",
+  "title": "Mock certification exam",
+  "description": "A mock exam in Microsoft certification style, played by the Mock Exam Player (schemaVersion 1.0 or 1.1). Text fields marked HTML accept a safe subset: p, br, b, strong, i, em, u, code, pre, ul, ol, li, table, thead, tbody, tr, th, td, h3, h4, span, sub, sup, a (http/https only). Scripts, styles, images and event attributes are removed by the player.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "exam",
+    "domains",
+    "sections",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ],
+      "description": "1.2 adds per-question hint, settings.allowHints and settings.defaultConfidence. 1.1 added reason, optionReasons, exhibits, studyLinks, settings and selection. Older files still play."
+    },
+    "exam": {
+      "type": "object",
+      "required": [
+        "code",
+        "title",
+        "durationMinutes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Exam code, e.g. AI-103, AZ-104.",
+          "pattern": "^[A-Z]{2,3}-[0-9]{3}[A-Z]?$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Official exam title."
+        },
+        "certification": {
+          "type": "string",
+          "description": "Certification earned, e.g. Microsoft Certified: Azure Administrator Associate."
+        },
+        "provider": {
+          "type": "string",
+          "default": "Microsoft"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "Fundamentals",
+            "Associate",
+            "Expert",
+            "Specialty",
+            "Beginner",
+            "Intermediate",
+            "Advanced"
+          ]
+        },
+        "passingScore": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 700
+        },
+        "maxScore": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1000
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "skillsMeasuredAsOf": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the skills-measured outline the questions were written against."
+        },
+        "studyGuideUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "language": {
+          "type": "string",
+          "default": "en"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of this question set, e.g. 1.0.0."
+        },
+        "author": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Which exam controls the player shows. Everything defaults to true.",
+          "properties": {
+            "allowPause": {
+              "type": "boolean",
+              "default": true,
+              "description": "Pause button: stops the timer and hides the questions."
+            },
+            "allowRestart": {
+              "type": "boolean",
+              "default": true,
+              "description": "Restart button: start a new attempt of the same session."
+            },
+            "allowStop": {
+              "type": "boolean",
+              "default": true,
+              "description": "Stop button: quit without scoring; optionally save progress to resume later."
+            },
+            "allowGiveUp": {
+              "type": "boolean",
+              "default": true,
+              "description": "End and see results: score what has been answered so far, with explanations."
+            },
+            "allowLearnSearch": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show a Microsoft Learn button (open-book practice, as in role-based Microsoft exams). The timer keeps running."
+            },
+            "learnSearchUrl": {
+              "type": "string",
+              "pattern": "^https://",
+              "default": "https://learn.microsoft.com/en-us/search/?terms="
+            },
+            "allowHints": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the collapsed Hint box under the question when the question has a hint. In exam mode, opening a hint is recorded and shown in the results."
+            },
+            "defaultConfidence": {
+              "enum": [
+                "sure",
+                "unsure",
+                "guess",
+                "none"
+              ],
+              "default": "sure",
+              "description": "Confidence pre-selected for every question. The candidate can change it. 'none' leaves it blank."
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Question pool. mode 'all' delivers every question. mode 'draw' draws a random set on each full-exam attempt: perDomain sets how many questions to draw from STANDARD sections for each domain id (omitted domains: all), caseStudies and repeatedScenarios set how many of those sections to include (omitted: all).",
+          "properties": {
+            "mode": {
+              "enum": [
+                "all",
+                "draw"
+              ],
+              "default": "all"
+            },
+            "perDomain": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "caseStudies": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "repeatedScenarios": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Skill areas from the official skills-measured outline.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "string",
+            "description": "Official weighting, e.g. 25-30%."
+          },
+          "studyLinks": {
+            "type": "array",
+            "description": "Learning resources suggested in the study plan when the candidate is weak in this domain.",
+            "items": {
+              "$ref": "#/$defs/learn"
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Exam sections in the order they are delivered. Candidates cannot return to a section after ending it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "standard",
+              "caseStudy",
+              "repeatedScenario"
+            ],
+            "description": "standard: review screen and back navigation. caseStudy: case information shown in a tabbed pane beside each question, with a review screen. repeatedScenario: the same problem with a different proposed solution per question (Yes/No); no review screen and no going back."
+          },
+          "intro": {
+            "type": "string",
+            "description": "HTML. Optional custom instructions shown before the section starts. Case study and repeated-scenario sections have a standard Microsoft-style intro if omitted."
+          },
+          "caseStudy": {
+            "type": "object",
+            "required": [
+              "title",
+              "tabs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "tabs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "content"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "HTML"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "scenario": {
+            "type": "object",
+            "required": [
+              "content"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "content": {
+                "type": "string",
+                "description": "HTML. The shared scenario and goal shown on every question in the section."
+              },
+              "note": {
+                "type": "string",
+                "description": "HTML. Optional; replaces the standard series note."
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "caseStudy"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "caseStudy"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "repeatedScenario"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "scenario"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "learn": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "common": {
+      "type": "object",
+      "required": [
+        "id",
+        "section",
+        "domain",
+        "type",
+        "stem",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "section": {
+          "type": "string",
+          "description": "id of a section."
+        },
+        "domain": {
+          "type": "string",
+          "description": "id of a domain."
+        },
+        "type": {
+          "enum": [
+            "single",
+            "multi",
+            "yesno",
+            "dropdown",
+            "sequence",
+            "match"
+          ]
+        },
+        "stem": {
+          "type": "string",
+          "description": "HTML. Scenario, requirement and the question itself."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "HTML. Why the correct answer is right and why the distractors are wrong."
+        },
+        "learn": {
+          "$ref": "#/$defs/learn"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "description": "HTML. One-sentence reason why the correct answer is right. Shown first in the results and in practice mode. If omitted, the first sentence of explanation is used."
+        },
+        "exhibits": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Exhibits the candidate opens in a pop-up (diagrams, screenshots, command output, JSON).",
+          "items": {
+            "$ref": "#/$defs/exhibit"
+          }
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        }
+      }
+    },
+    "question": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "oneOf": [
+        {
+          "description": "Multiple choice, one answer. 0-based index into options.",
+          "properties": {
+            "type": {
+              "const": "single"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shuffleOptions": {
+              "type": "boolean",
+              "default": true
+            },
+            "optionReasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "HTML. One reason per option, same order and length as options: why it is right or wrong."
+            }
+          },
+          "required": [
+            "options",
+            "correct"
+          ]
+        },
+        {
+          "description": "Multiple response (choose N). N is the length of correct. completeSolution=true shows 'Each correct answer presents a complete solution', otherwise 'part of the solution'.",
+          "properties": {
+            "type": {
+              "const": "multi"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "correct": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "completeSolution": {
+              "type": "boolean",
+              "default": false
+            },
+            "shuffleOptions": {
+              "type": "boolean",
+              "default": true
+            },
+            "optionReasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "HTML. One reason per option, same order and length as options: why it is right or wrong."
+            }
+          },
+          "required": [
+            "options",
+            "correct"
+          ]
+        },
+        {
+          "description": "Yes/No statements table. One point per statement.",
+          "properties": {
+            "type": {
+              "const": "yesno"
+            },
+            "statements": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "correct"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "correct": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "statements"
+          ]
+        },
+        {
+          "description": "Hot area with drop-downs. template is HTML (often a <pre class=\"code\"> block or a table) containing placeholders {{0}}, {{1}}, ... that map to dropdowns by index. One point per drop-down.",
+          "properties": {
+            "type": {
+              "const": "dropdown"
+            },
+            "template": {
+              "type": "string",
+              "pattern": "\\{\\{0\\}\\}"
+            },
+            "dropdowns": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "options",
+                  "correct"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "options": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "template",
+            "dropdowns"
+          ]
+        },
+        {
+          "description": "Build list: move actions into the answer area in order. correct lists action indices in the right order; unused actions are distractors. All or nothing.",
+          "properties": {
+            "type": {
+              "const": "sequence"
+            },
+            "actions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "correct": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "required": [
+            "actions",
+            "correct"
+          ]
+        },
+        {
+          "description": "Drag and drop: drag values onto targets. Each target.correct is an index into values. Values may be reused or unused. One point per target.",
+          "properties": {
+            "type": {
+              "const": "match"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "correct"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "targets"
+          ]
+        }
+      ]
+    },
+    "exhibit": {
+      "type": "object",
+      "required": [
+        "title",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "html",
+            "code",
+            "text",
+            "image"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "description": "For html (sanitised), code or text exhibits."
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^(https://|data:image/(png|jpeg|jpg|gif|webp);base64,)",
+          "description": "For image exhibits: an https URL or a base64 data URI."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Alternative text for image exhibits."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "src"
+            ]
+          },
+          "else": {
+            "required": [
+              "content"
+            ]
+          }
+        }
+      ]
+    },
+    "hint": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "Collapsed learning hint. Gives the concept and context needed to infer the answer WITHOUT naming the correct option, plus links to the exact documentation pages and sections.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "HTML. 2-5 sentences of context: the concept, how the feature behaves, the rule of thumb. Must not state or quote the correct option."
+        },
+        "links": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/learn"
+          },
+          "description": "Documentation pages, ideally with a #section anchor, e.g. https://learn.microsoft.com/...#section or https://docs.github.com/...#section."
+        }
+      }
+    }
+  }
+}

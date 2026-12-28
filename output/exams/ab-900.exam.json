@@ -1,0 +1,2208 @@
+{
+ "$schema": "https://example.org/mock-exam.schema.json",
+ "schemaVersion": "1.2",
+ "exam": {
+  "code": "AB-900",
+  "title": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+  "certification": "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals",
+  "provider": "Microsoft",
+  "level": "Beginner",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "durationMinutes": 45,
+  "skillsMeasuredAsOf": "2026-10-14",
+  "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900",
+  "language": "en",
+  "version": "1.0.0",
+  "author": "Generated with Copilot Cowork",
+  "description": "Practice exam for AB-900: Microsoft 365 Copilot and Agent Administration Fundamentals. 48 questions in three sections: a standard section, a Tailwind Traders case study and a repeated-scenario series. It covers Microsoft 365 core services and security, Copilot licensing and admin controls, data protection and oversharing (Microsoft Purview, SharePoint Advanced Management), agents and Copilot Studio governance, and usage and adoption reporting. Every question has a learning hint with links to Microsoft Learn.",
+  "disclaimer": "Unofficial practice exam. The questions are original and written against the published AB-900 skills outline (skills measured as of 14 October 2026) and current Microsoft Learn documentation. They are not actual exam content. Microsoft 365 Copilot and agent administration change frequently (Microsoft 365 Copilot is now also branded Microsoft Copilot); check the linked documentation for the latest behavior.",
+  "settings": {
+   "allowPause": true,
+   "allowRestart": true,
+   "allowStop": true,
+   "allowGiveUp": true,
+   "allowLearnSearch": true,
+   "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+   "allowHints": true,
+   "defaultConfidence": "sure"
+  },
+  "selection": {
+   "mode": "all"
+  }
+ },
+ "domains": [
+  {
+   "id": "m365",
+   "name": "Identify the core features and objects of Microsoft 365 services",
+   "weight": "30-35%",
+   "studyLinks": [
+    {
+     "title": "Explore Microsoft 365 administration (learning path)",
+     "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-administration/"
+    },
+    {
+     "title": "What is Conditional Access?",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+    },
+    {
+     "title": "About administrator roles in the Microsoft 365 admin center",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles"
+    }
+   ]
+  },
+  {
+   "id": "protect",
+   "name": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
+   "weight": "35-40%",
+   "studyLinks": [
+    {
+     "title": "Use Microsoft Purview to manage data security and compliance for Copilot",
+     "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot"
+    },
+    {
+     "title": "What is SharePoint Advanced Management?",
+     "url": "https://learn.microsoft.com/en-us/sharepoint/advanced-management"
+    },
+    {
+     "title": "Data, privacy and security for Microsoft Copilot",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Perform basic administrative tasks for Copilot and agents",
+   "weight": "25-30%",
+   "studyLinks": [
+    {
+     "title": "Explore Microsoft 365 Copilot and agent administration (learning path)",
+     "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-agent-administration/"
+    },
+    {
+     "title": "Manage agents in the Microsoft 365 admin center",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps"
+    },
+    {
+     "title": "Microsoft Copilot reporting options for admins",
+     "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "title": "Section 1",
+   "type": "standard"
+  },
+  {
+   "id": "case-tailwind",
+   "title": "Case study: Tailwind Traders",
+   "type": "caseStudy",
+   "caseStudy": {
+    "title": "Tailwind Traders",
+    "tabs": [
+     {
+      "title": "Overview",
+      "content": "<h3>Overview</h3><p>Tailwind Traders is a home-improvement retailer with 3,000 employees, a head office in Seattle and 120 stores. All employees have Microsoft 365 E5 licenses and sign in with Microsoft Entra ID.</p><p>Tailwind has bought <b>500 Microsoft 365 Copilot licenses</b> for a pilot and wants to expand if the pilot succeeds.</p>"
+     },
+     {
+      "title": "Existing environment",
+      "content": "<h3>Existing environment</h3><ul><li>The security group <b>Copilot-Pilot</b> contains the pilot users. HR adds and removes users from this group weekly.</li><li>The SharePoint site <b>HR-Confidential</b> holds salary and disciplinary records. Years ago, the site was shared with <b>Everyone except external users</b>, so most employees can open its files.</li><li>The security group <b>HR-Team</b> contains the 25 HR staff who work on HR-Confidential.</li><li>Priya is a service desk engineer. Ben works in procurement and manages software subscriptions.</li><li>Microsoft Purview Audit is turned on. No retention policies exist for Copilot.</li></ul>"
+     },
+     {
+      "title": "Requirements",
+      "content": "<h3>Licensing requirements</h3><ul><li>Users added to Copilot-Pilot must receive a Copilot license automatically, and users removed from the group must lose it, without manual work by IT.</li></ul><h3>Security requirements</h3><ul><li>Before the pilot starts, only HR-Team members must be able to open content in HR-Confidential, or see it in Copilot, regardless of existing sharing.</li></ul><h3>Compliance requirements</h3><ul><li>Copilot prompts and responses must be kept for three years and then deleted automatically.</li></ul><h3>Reporting requirements</h3><ul><li>The leadership team wants a dashboard that shows Copilot adoption trends and estimated time saved (assisted hours) for the pilot users.</li></ul><h3>Delegation requirements</h3><ul><li>Priya must manage Copilot settings and agents. Ben must manage license assignments, including group-based licensing. Neither may be a Global Administrator, and each must have the least privilege needed.</li></ul>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series-discovery",
+   "title": "Repeated-scenario questions",
+   "type": "repeatedScenario",
+   "scenario": {
+    "content": "<p>Contoso is preparing a Microsoft 365 Copilot rollout. The SharePoint site <b>Mergers</b> contains documents about a confidential acquisition. Over time, the site was overshared, and many employees have permission to open it. The governance team will review permissions next quarter.</p><p>Until then, you need to prevent the content of the Mergers site from appearing in <b>Copilot responses</b> and in <b>organization-wide search</b> for all users. You must <b>not</b> change who can open the site.</p>"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "domain": "m365",
+   "type": "match",
+   "difficulty": "medium",
+   "stem": "<p>Contoso is moving its email to Exchange Online. Match each requirement to the type of Exchange Online recipient you should create.</p><p>Each recipient type may be used once, more than once, or not at all.</p>",
+   "values": [
+    "User mailbox",
+    "Shared mailbox",
+    "Distribution group",
+    "Mail contact",
+    "Room mailbox",
+    "Mail-enabled security group"
+   ],
+   "targets": [
+    {
+     "text": "Five support agents read and answer messages sent to support@contoso.com. The address must not need its own license.",
+     "correct": 1
+    },
+    {
+     "text": "An external consultant who uses a Gmail address must appear in the global address list. The consultant must not get an account in Contoso.",
+     "correct": 3
+    },
+    {
+     "text": "People who book meetings must be able to reserve the Lisbon boardroom.",
+     "correct": 4
+    },
+    {
+     "text": "Messages sent to all-sales@contoso.com must reach every salesperson. The group isn't used to grant access to anything.",
+     "correct": 2
+    }
+   ],
+   "explanation": "<p>A <b>shared mailbox</b> is designed for several people to work from and doesn't need a license. A <b>mail contact</b> puts an external address in the GAL without creating an account (a mail user would create one). A <b>room mailbox</b> is a resource mailbox for a meeting location. A <b>distribution group</b> is a single address that delivers to many recipients. A mail-enabled security group would also grant permissions, which isn't needed, and a user mailbox belongs to one licensed person.</p>",
+   "reason": "Shared mailbox for a team address, mail contact for an external person, room mailbox for a meeting room, distribution group for broadcast email.",
+   "learn": {
+    "title": "Recipients in Exchange Online",
+    "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/recipients-in-exchange-online"
+   },
+   "hint": {
+    "text": "<p>Exchange Online recipients differ in three ways: whether a person signs in to them, whether they need a license, and whether they can be used to grant permissions. Resource mailboxes represent things you book, and contacts represent people outside your organization who have no account.</p>",
+    "links": [
+     {
+      "title": "Recipients in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/recipients-in-exchange-online"
+     },
+     {
+      "title": "Compare types of groups in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q2",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>You manage a SharePoint communication site for the Finance department. Members of the Finance-Analysts group must be able to view, add, update and delete documents in the existing libraries. They must <b>not</b> be able to create or delete lists and libraries.</p><p>The solution must follow the principle of least privilege. Which permission level should you grant?</p>",
+   "options": [
+    "Edit",
+    "Design",
+    "Contribute",
+    "Read"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Edit also lets users add, edit and delete lists and libraries, which is more than required.",
+    "Design adds the ability to change pages and site look, which is far more than required.",
+    "Correct: Contribute lets users view, add, update and delete list items and documents, without managing lists.",
+    "Read lets users view content but not add, update or delete documents."
+   ],
+   "explanation": "<p><b>Contribute</b> is the default permission level for working with items and documents. <b>Edit</b> (the default for the Members group) adds the ability to add, edit and delete lists. Design and Full Control are higher still, and Read can't change content.</p>",
+   "reason": "Contribute covers adding, updating and deleting documents without the list management rights included in Edit.",
+   "learn": {
+    "title": "Default permission levels in SharePoint",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels#default-permission-levels"
+   },
+   "hint": {
+    "text": "<p>SharePoint permission levels are cumulative: each higher level adds rights to the one below it. The Members group gets a level that includes managing lists themselves, so check which lower level is limited to working with the items and documents <i>inside</i> lists and libraries.</p>",
+    "links": [
+     {
+      "title": "Understanding permission levels – Default permission levels",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels#default-permission-levels"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q3",
+   "domain": "m365",
+   "type": "yesno",
+   "difficulty": "easy",
+   "stem": "<p>For each of the following statements about Microsoft Teams channels, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "A private channel gets its own dedicated SharePoint site for its files.",
+     "correct": true
+    },
+    {
+     "text": "Shared channels let you work with people in another Microsoft Entra organization through B2B direct connect.",
+     "correct": true
+    },
+    {
+     "text": "Guest users can be added to shared channels.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p>Private and shared channels each get a dedicated SharePoint site; standard channels use the team's site. External participants through <b>B2B direct connect</b> are supported only in shared channels. Guests can take part in standard and private channels, but not in shared channels.</p>",
+   "reason": "Private channels have their own site, shared channels support B2B direct connect, and guests can't join shared channels.",
+   "learn": {
+    "title": "Overview of teams and channels – Channel feature comparison",
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-channels-overview#channel-feature-comparison"
+   },
+   "hint": {
+    "text": "<p>Teams has three channel types: standard (everyone in the team), private (a subset of the team) and shared (selected people, even outside the team). Microsoft separates <i>guests</i> (B2B collaboration accounts in your directory) from <i>external participants</i> who stay in their own tenant. Check the channel feature comparison table for each.</p>",
+    "links": [
+     {
+      "title": "Teams and channels – Channel feature comparison",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-channels-overview#channel-feature-comparison"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q4",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>In the Teams admin center, you assign meeting policies as follows:</p><table><tr><th>Assignment</th><th>Policy</th></tr><tr><td>Group Sales (rank 1)</td><td>SalesMeetings</td></tr><tr><td>Group Managers (rank 2)</td><td>ManagerMeetings</td></tr><tr><td>Directly to the user Megan</td><td>RecordingOff</td></tr><tr><td>Global (Org-wide default)</td><td>Global</td></tr></table><p>Megan is a member of both Sales and Managers. Which meeting policy applies to Megan?</p>",
+   "options": [
+    "RecordingOff",
+    "SalesMeetings",
+    "ManagerMeetings",
+    "Global"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: a policy assigned directly to a user takes precedence over group and org-wide policies.",
+    "Sales has the highest group rank, but group assignments only apply when the user has no direct assignment.",
+    "Rank 2 is lower than rank 1, and a direct assignment wins over any group assignment anyway.",
+    "The org-wide default applies only when there's no direct or group assignment."
+   ],
+   "explanation": "<p>Teams resolves policies in this order: a <b>direct assignment</b> to the user wins; otherwise the group assignment with the highest rank (1 is highest) applies; otherwise the <b>Global (Org-wide default)</b> applies. Megan has a direct assignment, so RecordingOff is effective.</p>",
+   "reason": "A policy assigned directly to a user takes precedence over any group assignment.",
+   "learn": {
+    "title": "Assign policies to users and groups – Precedence rules",
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups#precedence-rules"
+   },
+   "hint": {
+    "text": "<p>When several policies of the same type could apply to one user, Teams uses precedence rules. Think about which assignment is the most specific to the person, and remember that group ranks only break ties between groups.</p>",
+    "links": [
+     {
+      "title": "Assign policies – Precedence rules",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups#precedence-rules"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q5",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Your company is adopting Zero Trust. Administrators must receive the Exchange Administrator role only when they need it, and only for as long as they need it.</p><p>Which Zero Trust principle does this requirement support?</p>",
+   "options": [
+    "Verify explicitly",
+    "Assume compromise",
+    "Defense in depth",
+    "Use least privilege access"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Verify explicitly is about authenticating and authorizing every request using all available signals.",
+    "Assume compromise (assume breach) is about limiting blast radius and detecting attacks.",
+    "Defense in depth is a general security strategy, not one of the three Zero Trust principles.",
+    "Correct: just-in-time and just-enough access limit privileges to what is needed, for as long as it is needed."
+   ],
+   "explanation": "<p>Zero Trust has three principles: <b>verify explicitly</b>, <b>use least privilege access</b> and <b>assume compromise</b> (previously \"assume breach\"). Granting a role just in time and just enough for a task is least privilege access.</p>",
+   "reason": "Time-limited, task-limited admin access is least privilege access (just-in-time and just-enough access).",
+   "learn": {
+    "title": "Zero Trust principles",
+    "url": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview#zero-trust-principles"
+   },
+   "hint": {
+    "text": "<p>Microsoft's Zero Trust model has three guiding principles. One of them is implemented through just-in-time (JIT) and just-enough-access (JEA) techniques. Which principle limits how much access a person has and for how long?</p>",
+    "links": [
+     {
+      "title": "Zero Trust as a security foundation – Principles",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview#zero-trust-principles"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q6",
+   "domain": "m365",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>You are planning Conditional Access for Microsoft 365. Use the drop-down menus to complete each statement.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Statement</th><th>Answer</th></tr><tr><td>Conditional Access policies are enforced</td><td>{{0}}</td></tr><tr><td>To see the impact of a new policy on sign-ins before enforcing it, set the policy to</td><td>{{1}}</td></tr><tr><td>The minimum license for Conditional Access is</td><td>{{2}}</td></tr><tr><td>A policy that requires MFA when sign-in risk is medium or high requires</td><td>{{3}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "When",
+     "options": [
+      "after first-factor authentication is completed",
+      "before the user enters a user name",
+      "only after the session token expires"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Mode",
+     "options": [
+      "Report-only",
+      "On",
+      "Off",
+      "Security defaults"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Minimum license",
+     "options": [
+      "Microsoft Entra ID Free",
+      "Microsoft Entra ID P1",
+      "Microsoft Entra ID P2"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Risk-based license",
+     "options": [
+      "Microsoft Entra ID Free",
+      "Microsoft Entra ID P1",
+      "Microsoft Entra ID P2"
+     ],
+     "correct": 2
+    }
+   ],
+   "explanation": "<p>Conditional Access is the Zero Trust policy engine; its if-then policies are evaluated <b>after first-factor authentication</b>. <b>Report-only</b> mode logs what a policy would have done without enforcing it. Conditional Access needs <b>Microsoft Entra ID P1</b>; policies that use sign-in risk or user risk come from ID Protection and need <b>P2</b>.</p>",
+   "reason": "Policies run after first-factor auth, report-only tests impact, P1 enables Conditional Access and risk conditions need P2.",
+   "learn": {
+    "title": "What is Conditional Access?",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+   },
+   "hint": {
+    "text": "<p>Conditional Access collects signals (user, device, location, risk) and then makes a decision, so it needs to know who the user is first. You can deploy a policy in a mode that only logs results. Licensing is tiered: basic Conditional Access comes with one Entra ID plan, while risk signals come from ID Protection, which is part of a higher plan.</p>",
+    "links": [
+     {
+      "title": "Conditional Access – License requirements",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview#license-requirements"
+     },
+     {
+      "title": "Microsoft Entra licensing",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q7",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Users sign in to a SaaS expense application with a separate user name and password. The application supports SAML 2.0. You need users to sign in to the app with their Microsoft Entra ID account so that they don't need another password.</p><p>Which single sign-on option should you configure?</p>",
+   "options": [
+    "Password-based SSO",
+    "Federation-based SSO",
+    "Linked SSO",
+    "Disabled SSO"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Password-based SSO stores and replays the app's own password, so users still have a separate credential.",
+    "Correct: SAML 2.0 federation lets Entra ID authenticate the user and issue a token to the app.",
+    "Linked SSO only adds a link to the app in a portal; it doesn't provide true single sign-on.",
+    "Disabled SSO means users sign in to the app separately."
+   ],
+   "explanation": "<p>When an app supports <b>SAML 2.0</b> or OpenID Connect, <b>federation-based SSO</b> gives the richest integration: Entra ID authenticates the user and the app trusts the token. Password-based SSO is for apps without federation support, and linked SSO isn't real SSO.</p>",
+   "reason": "Federation-based SSO with SAML lets the app trust Entra ID sign-in, so no separate password is needed.",
+   "learn": {
+    "title": "What is single sign-on in Microsoft Entra ID? – SSO options",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on#single-sign-on-options"
+   },
+   "hint": {
+    "text": "<p>Microsoft Entra ID offers several SSO options. Some only store or link to the app's existing credentials; others establish a trust so that the app accepts a token from Entra ID. The app's support for a standard protocol tells you which option gives true SSO.</p>",
+    "links": [
+     {
+      "title": "Single sign-on options",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on#single-sign-on-options"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q8",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>A user reports that she can't open Microsoft 365 Copilot Chat from her new laptop, although she can from her old laptop. You review her sign-in log entry, shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>You need to restore access without weakening your security policies. What should you do?</p>",
+   "exhibits": [
+    {
+     "title": "Sign-in log details",
+     "type": "code",
+     "content": "Basic info\n  Status ................. Failure\n  Sign-in error code ..... 53000\n  Failure reason ......... Device is not in required device state: {state}.\n  Application ............ Microsoft 365 Copilot\n  User ................... nina@contoso.com\n\nAuthentication Details\n  Password ............... Success\n  Microsoft Authenticator  Success (MFA satisfied)\n\nDevice info\n  Operating system ....... Windows\n  Join type .............. Microsoft Entra registered\n  Managed ................ No\n  Compliant .............. No\n\nConditional Access\n  Policy name                    Grant controls              Result\n  ----------------------------   -------------------------   -----------\n  Require MFA for all users      Require MFA                 Success\n  Require compliant device       Require device compliant    Failure\n  Block legacy authentication    Block                       Not Applied\n\nRisk\n  Sign-in risk level ..... None\n  User risk level ........ None"
+    }
+   ],
+   "options": [
+    "Reset the user's MFA registration and ask her to register Microsoft Authenticator again.",
+    "Dismiss the user risk for her account in Microsoft Entra ID Protection.",
+    "Enroll the new laptop in Intune so that it can be evaluated as compliant.",
+    "Exclude the user from the Require compliant device policy."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "The exhibit shows MFA succeeded, so MFA registration isn't the problem.",
+    "Sign-in and user risk are None, so there's no risk to dismiss.",
+    "Correct: the only failing policy requires a compliant device, and the laptop is unmanaged and non-compliant.",
+    "Excluding the user would weaken the policy, which the requirement forbids."
+   ],
+   "explanation": "<p>The <b>Conditional Access</b> tab shows that only <i>Require compliant device</i> failed, and <b>Device info</b> shows the laptop isn't managed or compliant. Enrolling the device in Intune lets it be marked compliant so the grant control is satisfied. MFA succeeded and risk is None, so those options don't address the failure; an exclusion would weaken security.</p>",
+   "reason": "The only failing control is Require compliant device, and the new laptop is unmanaged, so it must be enrolled and become compliant.",
+   "learn": {
+    "title": "Sign-in log activity details",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details"
+   },
+   "hint": {
+    "text": "<p>When a sign-in fails, compare each tab of the sign-in log entry: authentication details show whether credentials and MFA worked, the Conditional Access tab shows which policy and which grant control failed, and device info shows the device state. Fix the cause that a failing grant control points to, rather than removing the control.</p>",
+    "links": [
+     {
+      "title": "Sign-in log activity details",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details"
+     },
+     {
+      "title": "Conditional Access – Common decisions",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview#common-decisions"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q9",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your Identity Secure Score includes the recommendation <b>Require multifactor authentication for administrative roles</b>. Your company already enforces MFA for all administrators by using a third-party identity provider, and the security team has confirmed that the control is in place.</p><p>You need Identity Secure Score to reflect this without changing the existing solution. What should you do?</p>",
+   "options": [
+    "Set the recommendation status to Resolved through third party.",
+    "Set the recommendation status to Risk accepted.",
+    "Leave the status as To address; the score updates within 24 hours.",
+    "Create a Conditional Access policy that requires MFA for administrators."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: this status records that a third-party solution addresses the recommendation and awards the points.",
+    "Risk accepted means you chose not to act, so no points are awarded.",
+    "The score is recalculated daily, but Microsoft can't detect the third-party control, so it stays unaddressed.",
+    "This would change the existing solution, which the requirement rules out."
+   ],
+   "explanation": "<p>Identity Secure Score lets you set a status for each recommendation. <b>Resolved through third party</b> and <b>Resolved through alternate mitigation</b> award the points; <b>Risk accepted</b> doesn't. The score is recalculated every 24 hours, but it can't see controls in a non-Microsoft system unless you record them.</p>",
+   "reason": "The Resolved through third party status awards points for a control implemented outside Microsoft.",
+   "learn": {
+    "title": "What is Identity Secure Score?",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score#how-do-i-use-the-identity-secure-score"
+   },
+   "hint": {
+    "text": "<p>Identity Secure Score measures alignment with Microsoft recommendations, but it can only detect controls in Microsoft services. You can record the status of each recommendation. Some statuses award points because the risk is mitigated another way; others record that you decided not to mitigate it.</p>",
+    "links": [
+     {
+      "title": "How do I use the Identity Secure Score?",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score#how-do-i-use-the-identity-secure-score"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q10",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Your security team requires that the Global Administrator role is <b>not</b> permanently assigned. Administrators must request the role when they need it, provide a justification and get approval, and the role must be removed automatically after a few hours.</p><p>What should you use?</p>",
+   "options": [
+    "Microsoft Entra ID Protection",
+    "A Conditional Access policy that requires MFA for administrators",
+    "Administrative units",
+    "Microsoft Entra Privileged Identity Management (PIM)"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "ID Protection detects and remediates identity risk; it doesn't manage role activation.",
+    "Conditional Access can require MFA at sign-in but can't make a role assignment temporary.",
+    "Administrative units limit the scope of admin roles to a subset of objects, not the duration.",
+    "Correct: PIM provides eligible assignments with time-bound, approval-based activation."
+   ],
+   "explanation": "<p><b>PIM</b> provides just-in-time access: users are made <b>eligible</b> for a role and activate it for a limited time, optionally with MFA, justification and approval. It needs Microsoft Entra ID P2 or Microsoft Entra ID Governance.</p>",
+   "reason": "PIM makes users eligible for a role and grants time-bound, approval-based activation.",
+   "learn": {
+    "title": "What is Microsoft Entra Privileged Identity Management?",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+   },
+   "hint": {
+    "text": "<p>The requirement describes just-in-time access: a user is <i>eligible</i> for a role and must activate it, and the activation expires. Look for the Entra service whose purpose is time-based and approval-based role activation.</p>",
+    "links": [
+     {
+      "title": "PIM – What does it do?",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure#what-does-it-do"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q11",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your organization consented to a multitenant SaaS app published by a partner. You need to restrict the app so that only members of the Marketing group can sign in to it, and you need to review who has signed in.</p><p>Where should you configure this in the Microsoft Entra admin center?</p>",
+   "options": [
+    "App registrations",
+    "Enterprise applications",
+    "Identity Secure Score",
+    "Administrative units"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "App registrations manages application objects for apps your organization develops, which live in the publisher's home tenant.",
+    "Correct: the app's service principal in your tenant is managed under Enterprise applications, including user assignment and sign-ins.",
+    "Identity Secure Score shows recommendations; it doesn't control access to an app.",
+    "Administrative units scope admin permissions; they don't control who can use an app."
+   ],
+   "explanation": "<p>Registering an app creates an <b>application object</b> in the publisher's home tenant (managed in <b>App registrations</b>). Each tenant that uses the app gets a <b>service principal</b>, managed in <b>Enterprise applications</b>, where you assign users and groups, review permissions and consent, and view sign-ins.</p>",
+   "reason": "The app's local service principal, with user assignment and sign-in data, is managed under Enterprise applications.",
+   "learn": {
+    "title": "Application and service principal objects in Microsoft Entra ID",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+   },
+   "hint": {
+    "text": "<p>An application object is like a blueprint that lives in the tenant where the app was registered. Every tenant that uses the app gets its own local instance, which controls who can use the app there and what it can do. Ask yourself which object exists in <i>your</i> tenant for a partner's app.</p>",
+    "links": [
+     {
+      "title": "Service principal object",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals#service-principal-object"
+     },
+     {
+      "title": "Relationship between application objects and service principals",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals#relationship-between-application-objects-and-service-principals"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q12",
+   "domain": "m365",
+   "type": "multi",
+   "difficulty": "easy",
+   "stem": "<p>You are explaining Microsoft Defender XDR to your IT team. Which two capabilities does Defender XDR provide? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "Sensitivity labels that encrypt documents",
+    "A combined incidents queue that correlates alerts from email, endpoints, identities and apps",
+    "Automatic attack disruption that contains in-progress attacks",
+    "Assignment of Microsoft 365 Copilot licenses to users",
+    "Retention policies that keep email for a set number of years"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "completeSolution": true,
+   "optionReasons": [
+    "Sensitivity labels are a Microsoft Purview Information Protection feature.",
+    "Correct: Defender XDR correlates alerts across products into incidents in one queue.",
+    "Correct: automatic attack disruption is a cross-product Defender XDR capability.",
+    "Licenses are assigned in the Microsoft 365 admin center.",
+    "Retention is a Microsoft Purview Data Lifecycle Management feature."
+   ],
+   "explanation": "<p>Defender XDR is a unified pre- and post-breach defense suite. In the Microsoft Defender portal it correlates signals from Defender for Endpoint, Office 365, Identity and Cloud Apps into <b>incidents</b>, and it provides <b>automatic attack disruption</b>, self-healing and advanced hunting. Licensing, retention and labeling belong to other admin centers.</p>",
+   "reason": "Defender XDR correlates alerts into incidents and can automatically disrupt attacks.",
+   "learn": {
+    "title": "What is Microsoft Defender XDR?",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
+   },
+   "hint": {
+    "text": "<p>Defender XDR is about detecting and responding to threats across endpoints, identities, email and apps from one portal. Separate the threat protection capabilities from data governance features in Microsoft Purview and from licensing tasks in the Microsoft 365 admin center.</p>",
+    "links": [
+     {
+      "title": "What is Microsoft Defender XDR?",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q13",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Four months ago, someone changed a setting in the SharePoint admin center. You need to find out which administrator made the change. Your organization uses Audit (Standard) with default settings.</p><p>What should you use?</p>",
+   "options": [
+    "Microsoft Entra sign-in logs",
+    "Activity explorer in Microsoft Purview",
+    "Audit search in the Microsoft Purview portal",
+    "The Message center in the Microsoft 365 admin center"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Sign-in logs show authentication events, not configuration changes in SharePoint.",
+    "Activity explorer shows activity on labeled and classified content, such as label changes and DLP matches.",
+    "Correct: the unified audit log records admin activity, and Audit (Standard) keeps records for 180 days.",
+    "The Message center contains Microsoft service announcements, not activity in your tenant."
+   ],
+   "explanation": "<p>The <b>unified audit log</b>, searched from <b>Audit</b> in the Microsoft Purview portal, records user and admin activity across Microsoft 365. <b>Audit (Standard)</b> retains records for <b>180 days</b>, so a change made four months ago is still searchable. You need the Audit Logs or View-Only Audit Logs role.</p>",
+   "reason": "Purview Audit search covers admin activity, and Audit (Standard) keeps 180 days of records.",
+   "learn": {
+    "title": "Search the audit log",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-search"
+   },
+   "hint": {
+    "text": "<p>Microsoft 365 records user and admin actions from many services in one audit log, searched from the Purview portal. Check how long the standard tier keeps records and compare it with the age of the change. Other logs record sign-ins or only activity on classified content.</p>",
+    "links": [
+     {
+      "title": "Search the audit log – Before you search",
+      "url": "https://learn.microsoft.com/en-us/purview/audit-search#before-you-search-the-audit-log"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q14",
+   "domain": "m365",
+   "type": "sequence",
+   "difficulty": "medium",
+   "stem": "<p>Contoso has just bought Microsoft 365 and wants users to have email addresses in contoso.com. The domain is hosted at a registrar that doesn't support Domain Connect, and its current email service must keep working until users have mailboxes.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "In the Microsoft 365 admin center, go to Settings > Domains and add contoso.com.",
+    "Add the TXT record provided by Microsoft 365 at the registrar to verify ownership.",
+    "Add users and create their mailboxes with contoso.com addresses.",
+    "Update the MX record at the registrar to point to Microsoft 365.",
+    "Remove the contoso.onmicrosoft.com domain from the tenant.",
+    "Point the MX record to Microsoft 365 before verifying the domain."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "<p>Add the domain, then prove ownership; a <b>TXT record</b> is the preferred method. Add users and mailboxes <b>before</b> changing the MX record so that mail isn't interrupted, then update MX so mail flows to Microsoft 365. The initial onmicrosoft.com domain stays in the tenant, and you can't usefully route mail before the domain is verified.</p>",
+   "reason": "Add the domain, verify with TXT, create mailboxes, then switch MX so mail isn't lost.",
+   "learn": {
+    "title": "Add a custom domain to Microsoft 365",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain#add-a-domain"
+   },
+   "hint": {
+    "text": "<p>Microsoft 365 needs proof that you own a domain before you can use it. Mail delivery follows the MX record, so think about what must exist in Microsoft 365 before mail starts arriving there. Every tenant also keeps its initial onmicrosoft.com domain.</p>",
+    "links": [
+     {
+      "title": "Add a custom domain – Add a domain",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain#add-a-domain"
+     },
+     {
+      "title": "Add or edit DNS records",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain#add-or-edit-dns-records"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q15",
+   "domain": "m365",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>A project team needs a group email address, a shared calendar, a shared document library and a team in Microsoft Teams. Membership should be managed in one place.</p><p>Which type of group should you create?</p>",
+   "options": [
+    "Microsoft 365 group",
+    "Security group",
+    "Distribution group",
+    "Mail-enabled security group"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Microsoft 365 groups provide a group mailbox, calendar, SharePoint site and Teams membership.",
+    "Security groups grant access to resources but aren't mail-enabled and don't provide a workspace.",
+    "Distribution groups only deliver email to members.",
+    "Mail-enabled security groups deliver email and grant permissions, but provide no shared workspace."
+   ],
+   "explanation": "<p>A <b>Microsoft 365 group</b> includes a shared mailbox and calendar, a SharePoint site for files, and other workloads, and Teams uses Microsoft 365 groups for membership. The other group types are for email distribution or for granting permissions only.</p>",
+   "reason": "Only Microsoft 365 groups combine group email, calendar, files and Teams membership.",
+   "learn": {
+    "title": "Compare types of groups in Microsoft 365",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups#microsoft-365-groups"
+   },
+   "hint": {
+    "text": "<p>Microsoft 365 has several group types. Some only deliver email, some only grant permissions, and one provides a full collaboration workspace that Teams builds on. Look for the group type that bundles email, calendar and files.</p>",
+    "links": [
+     {
+      "title": "Compare types of groups",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q16",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>A user with a Microsoft 365 Copilot license asks Copilot to summarize the \"Q3 board pack\" document. The document is stored in a SharePoint site that the user has <b>no</b> permission to open.</p><p>What happens?</p>",
+   "options": [
+    "Copilot summarizes the document because Copilot has tenant-wide read access.",
+    "Copilot summarizes the document but removes sensitive information from the summary.",
+    "Copilot asks the site owner to approve access before it summarizes the document.",
+    "Copilot can't use the document because it only uses content the user has at least view permission to."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Copilot doesn't have tenant-wide visibility; access is always scoped to the signed-in user.",
+    "Copilot doesn't bypass permissions and then redact; it doesn't access the file at all.",
+    "Copilot doesn't request access on the user's behalf.",
+    "Correct: Copilot only surfaces organizational data the user can already access."
+   ],
+   "explanation": "<p>Copilot grounds responses in Microsoft Graph using the <b>signed-in user's permissions</b>. It only surfaces organizational data to which the user has at least view permission, and the semantic index honors the same access boundary. This is why fixing oversharing matters before a Copilot rollout.</p>",
+   "reason": "Copilot uses the user's own permissions, so content the user can't open is never used.",
+   "learn": {
+    "title": "Microsoft Copilot architecture – User access and data privacy",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-architecture#user-access-and-data-privacy"
+   },
+   "hint": {
+    "text": "<p>Copilot retrieves organizational content through Microsoft Graph on behalf of the signed-in user. Consider whose identity and permissions are used when Copilot looks for files, and whether Copilot has any access of its own.</p>",
+    "links": [
+     {
+      "title": "How Copilot works – User access and data privacy",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-architecture#user-access-and-data-privacy"
+     },
+     {
+      "title": "Data, privacy and security for Microsoft Copilot",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q17",
+   "domain": "protect",
+   "type": "yesno",
+   "difficulty": "easy",
+   "stem": "<p>For each of the following statements about Microsoft 365 Copilot and responsible AI, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Prompts, responses and data accessed through Microsoft Graph aren't used to train the foundation large language models.",
+     "correct": true
+    },
+    {
+     "text": "Copilot honors Conditional Access policies and multifactor authentication.",
+     "correct": true
+    },
+    {
+     "text": "Because Copilot cites its sources, its responses can be used for consequential decisions without human review.",
+     "correct": false
+    },
+    {
+     "text": "Transparency and accountability are among Microsoft's six responsible AI principles.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Microsoft states that prompts, responses and Graph data <b>aren't used to train foundation models</b>, and that Copilot honors <b>Conditional Access and MFA</b>. Copilot can still produce inaccurate content, so Microsoft recommends <b>human oversight</b> and warns against overreliance. The six principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency and accountability.</p>",
+   "reason": "No training on customer data, Conditional Access applies, human review is still needed, and the six principles include transparency and accountability.",
+   "learn": {
+    "title": "Application card: Microsoft Copilot (for organizations)",
+    "url": "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-application-card"
+   },
+   "hint": {
+    "text": "<p>Microsoft publishes commitments about how customer data is used and how Copilot fits into identity controls. Its application card also describes limitations: models can be wrong even when grounded, which affects how much people should rely on output. Recall the six principles in Microsoft's Responsible AI Standard.</p>",
+    "links": [
+     {
+      "title": "Data, privacy and security for Microsoft Copilot",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy"
+     },
+     {
+      "title": "Application card – Limitations",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-application-card#limitations"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q18",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>Your organization publishes a sensitivity label named <b>Board Only</b> that applies encryption. The label grants the Finance group the <b>View</b> usage right only. A Finance user who has a Microsoft 365 Copilot license opens Copilot Chat and asks it to summarize a document labeled Board Only.</p><p>What is the result?</p>",
+   "options": [
+    "Copilot summarizes the document and the response inherits the Board Only label.",
+    "Copilot can't return content from the document because the user doesn't have the EXTRACT usage right.",
+    "Copilot summarizes the document because the user can view it.",
+    "Copilot summarizes the document after removing the encryption."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Label inheritance only applies when Copilot can use the content, which requires more than View.",
+    "Correct: for encrypted content, Copilot needs the user to have both VIEW and EXTRACT usage rights.",
+    "View alone isn't enough for Copilot to return data from encrypted content.",
+    "Copilot never removes encryption from labeled content."
+   ],
+   "explanation": "<p>Copilot honors the <b>usage rights</b> that encryption grants. To return data from encrypted labeled content, the user must have <b>EXTRACT</b> (copy) as well as <b>VIEW</b>. With View only, the user can read the document but Copilot can't summarize it. When Copilot can use labeled content, its output can show or inherit the highest-priority label.</p>",
+   "reason": "Copilot needs both VIEW and EXTRACT usage rights to return content from encrypted labeled items.",
+   "learn": {
+    "title": "Purview for Copilot – Sensitivity labels and AI interactions",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#sensitivity-labels-and-ai-interactions"
+   },
+   "hint": {
+    "text": "<p>Encryption in a sensitivity label grants specific usage rights, such as viewing, editing, printing or copying content. Summarizing a document means Copilot takes content out of it. Think about which right represents taking content out, and whether View includes it.</p>",
+    "links": [
+     {
+      "title": "Sensitivity labels and AI interactions",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#sensitivity-labels-and-ai-interactions"
+     },
+     {
+      "title": "Sensitivity labels for Microsoft 365 Copilot",
+      "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels#sensitivity-labels-for-microsoft-365-copilot-and-microsoft-365-copilot-chat"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q19",
+   "domain": "protect",
+   "type": "match",
+   "difficulty": "medium",
+   "stem": "<p>Match each requirement to the Microsoft Purview solution that meets it.</p><p>Each solution may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Communication Compliance",
+    "Insider Risk Management",
+    "Data Loss Prevention",
+    "Data Lifecycle Management",
+    "Compliance Manager",
+    "eDiscovery"
+   ],
+   "targets": [
+    {
+     "text": "Detect harassing or threatening language in Teams messages and in Copilot prompts and responses, and let reviewers remediate.",
+     "correct": 0
+    },
+    {
+     "text": "Identify departing employees who download large amounts of confidential data before they leave.",
+     "correct": 1
+    },
+    {
+     "text": "Block outbound email that contains credit card numbers and show the sender a policy tip.",
+     "correct": 2
+    },
+    {
+     "text": "Keep all email for seven years and then delete it automatically.",
+     "correct": 3
+    }
+   ],
+   "explanation": "<p><b>Communication Compliance</b> detects inappropriate or regulated messages across Teams, Exchange and Copilot. <b>Insider Risk Management</b> correlates user activity, for example with the data theft by departing users template. <b>DLP</b> blocks or warns when sensitive information is shared. <b>Data Lifecycle Management</b> uses retention policies to retain and delete content. Compliance Manager scores regulatory compliance, and eDiscovery finds content for investigations.</p>",
+   "reason": "Message conduct = Communication Compliance, departing users = Insider Risk, blocking sensitive email = DLP, retain then delete = Data Lifecycle Management.",
+   "learn": {
+    "title": "Learn about Communication Compliance",
+    "url": "https://learn.microsoft.com/en-us/purview/communication-compliance"
+   },
+   "hint": {
+    "text": "<p>Each Purview solution answers a different question: what are people <i>saying</i>, which <i>users</i> show risky behavior, how do we stop sensitive data from <i>leaving</i>, and how long do we <i>keep</i> content. Map each requirement to the question it asks.</p>",
+    "links": [
+     {
+      "title": "Learn about Insider Risk Management",
+      "url": "https://learn.microsoft.com/en-us/purview/insider-risk-management"
+     },
+     {
+      "title": "Learn about data loss prevention",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+     },
+     {
+      "title": "Learn about Data Lifecycle Management",
+      "url": "https://learn.microsoft.com/en-us/purview/data-lifecycle-management"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q20",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>Your Microsoft Purview configuration is shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>On 1 March 2026, a user uploads Report.docx to the Projects site and the default retention label is applied. In 2030, the user deletes the file.</p><p>When can the file be permanently deleted at the earliest?</p>",
+   "exhibits": [
+    {
+     "title": "Retention settings",
+     "type": "html",
+     "content": "<table><tr><th>Setting</th><th>Scope</th><th>Configuration</th></tr><tr><td>Retention policy <b>All-Sites-7y</b></td><td>All SharePoint sites (org-wide)</td><td>Retain items for 7 years from creation, then delete</td></tr><tr><td>Retention label <b>Delete-3y</b></td><td>Default label for the Documents library of the Projects site</td><td>Delete items 3 years after creation (no retention)</td></tr></table>"
+    }
+   ],
+   "options": [
+    "Immediately in 2030, because the label's three-year period has already passed.",
+    "In March 2029, three years after creation.",
+    "In March 2033, seven years after creation.",
+    "Never, because two retention settings conflict."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Deleting a file doesn't remove it from retention; the policy still retains a copy.",
+    "The label only deletes; retention always wins over deletion, so the policy's seven-year retention still applies.",
+    "Correct: retention wins over deletion, so the item is kept until the seven-year retention period ends.",
+    "Conflicts are resolved by the principles of retention; they don't cause indefinite retention."
+   ],
+   "explanation": "<p>The <b>principles of retention</b> resolve conflicts: first, <b>retention wins over deletion</b>; then the longest retention period wins. The label only deletes, while the policy retains for seven years. When the user deletes the file, SharePoint keeps a copy in the Preservation Hold library until the retention period ends in 2033, after which it can be deleted.</p>",
+   "reason": "Retention wins over deletion, so the policy's seven-year retention keeps the file until 2033.",
+   "learn": {
+    "title": "The principles of retention, or what takes precedence?",
+    "url": "https://learn.microsoft.com/en-us/purview/retention#the-principles-of-retention-or-what-takes-precedence"
+   },
+   "hint": {
+    "text": "<p>When several retention settings apply to one item, Purview applies an ordered set of principles. The first principle compares settings that keep content with settings that delete content. Also remember that when a user deletes an item still under retention, a copy is preserved.</p>",
+    "links": [
+     {
+      "title": "Principles of retention",
+      "url": "https://learn.microsoft.com/en-us/purview/retention#the-principles-of-retention-or-what-takes-precedence"
+     },
+     {
+      "title": "How retention settings work with content in place",
+      "url": "https://learn.microsoft.com/en-us/purview/retention#how-retention-settings-work-with-content-in-place"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q21",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>Your company deploys Copilot and must show regulators how it is progressing toward the requirements of the <b>EU Artificial Intelligence Act</b>. You need a list of recommended improvement actions and a score that tracks progress.</p><p>What should you use?</p>",
+   "options": [
+    "Microsoft Purview Compliance Manager",
+    "Microsoft Entra Identity Secure Score",
+    "Microsoft Purview eDiscovery",
+    "Microsoft Defender XDR advanced hunting"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Compliance Manager provides regulation templates, including AI regulations, with improvement actions and a compliance score.",
+    "Identity Secure Score covers identity security recommendations, not regulations.",
+    "eDiscovery finds content for legal cases; it doesn't assess compliance.",
+    "Advanced hunting queries threat data; it doesn't track regulatory requirements."
+   ],
+   "explanation": "<p><b>Compliance Manager</b> turns regulations into <b>assessments</b> made of controls and <b>improvement actions</b>, and tracks a risk-based <b>compliance score</b>. Its premium AI templates include the EU Artificial Intelligence Act, ISO/IEC 42001 and NIST AI RMF.</p>",
+   "reason": "Compliance Manager provides regulation assessments, including the EU AI Act, with improvement actions and a score.",
+   "learn": {
+    "title": "Compliance Manager assessments – Assessments for AI regulations",
+    "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments#assessments-for-ai-regulations"
+   },
+   "hint": {
+    "text": "<p>Purview includes a solution built around regulation templates: you create an assessment for a regulation, and it lists controls, recommended actions and a score that rises as you complete them. AI regulations are available as templates too.</p>",
+    "links": [
+     {
+      "title": "Microsoft Purview Compliance Manager",
+      "url": "https://learn.microsoft.com/en-us/purview/compliance-manager"
+     },
+     {
+      "title": "Assessments for AI regulations",
+      "url": "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments#assessments-for-ai-regulations"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q22",
+   "domain": "protect",
+   "type": "multi",
+   "difficulty": "easy",
+   "stem": "<p>Before rolling out Copilot, you need to answer two questions:</p><ul><li>Which SharePoint sites and OneDrive accounts contain files with credit card numbers?</li><li>Which users removed or downgraded a sensitivity label on a file in the last 30 days?</li></ul><p>Which two tools should you use? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Compliance Manager",
+    "Restricted Content Discovery",
+    "Communication Compliance",
+    "Data Explorer (formerly content explorer)",
+    "Activity explorer"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Compliance Manager tracks regulatory controls, not where individual files are.",
+    "Restricted Content Discovery hides sites from search and Copilot; it doesn't report on content.",
+    "Communication Compliance reviews messages, not label changes on files.",
+    "Correct: Data Explorer shows where items that contain sensitive information types or labels are stored.",
+    "Correct: activity explorer shows label applied, changed and removed events for up to 30 days."
+   ],
+   "explanation": "<p><b>Data Explorer</b> (Information Protection > Explorers) shows a snapshot of items that contain sensitive information types or have labels, and where they are. <b>Activity explorer</b> shows historical activity on labeled content, such as label changes and downgrades, for up to 30 days.</p>",
+   "reason": "Data Explorer shows where sensitive content is; activity explorer shows what users did with labels.",
+   "learn": {
+    "title": "Get started with activity explorer",
+    "url": "https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer"
+   },
+   "hint": {
+    "text": "<p>Purview has two explorers. One answers <i>what</i> sensitive content exists and <i>where</i>; the other answers <i>who did what</i> to labeled or classified content over time. Each question in the stem needs one of them.</p>",
+    "links": [
+     {
+      "title": "Classifiers overview – Explore classified content",
+      "url": "https://learn.microsoft.com/en-us/purview/data-classification-overview#explore-classified-content"
+     },
+     {
+      "title": "Activity explorer – Activity types",
+      "url": "https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer#activity-types"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q23",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Users with Copilot licenses must still be able to open files labeled <b>Highly Confidential</b>, but Copilot must not summarize or process those files in its responses.</p><p>What should you configure?</p>",
+   "options": [
+    "A retention label policy that publishes Highly Confidential as a retention label",
+    "Restricted access control on every site that contains labeled files",
+    "An Insider Risk Management policy for data leaks",
+    "A DLP policy scoped to the Microsoft 365 Copilot and Copilot Chat location, with a condition for the Highly Confidential label"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Retention labels control how long content is kept, not whether Copilot can process it.",
+    "Restricted access control changes who can open the site, which would block users from the files.",
+    "Insider Risk Management detects risky user behavior; it doesn't stop Copilot from processing files.",
+    "Correct: a DLP policy for the Copilot location can exclude items with specific sensitivity labels from Copilot processing."
+   ],
+   "explanation": "<p>DLP has a <b>Microsoft 365 Copilot and Copilot Chat</b> location. A rule with a sensitivity label condition stops Copilot from using matching files and emails in responses, while users keep their normal access. DSPM for AI offers this as the one-click recommendation \"Protect items with sensitivity labels from Microsoft 365 Copilot and agent processing\".</p>",
+   "reason": "A DLP policy for the Copilot location with a label condition stops Copilot processing without changing user access.",
+   "learn": {
+    "title": "Purview for Copilot – Data loss prevention and AI interactions",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#data-loss-prevention-and-ai-interactions"
+   },
+   "hint": {
+    "text": "<p>The requirement separates two things: people opening the file, and Copilot using it. Look for a Purview control that has a policy location specifically for Copilot and that can use a sensitivity label as a condition, so it acts on Copilot without touching permissions.</p>",
+    "links": [
+     {
+      "title": "Data loss prevention and AI interactions",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#data-loss-prevention-and-ai-interactions"
+     },
+     {
+      "title": "Learn about data loss prevention",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q24",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>A DLP policy generated a high-severity alert after a user shared a file that contains passport numbers. You need to review the matched events, see the user's activity and mark the alert as resolved.</p><p>Where should you go?</p>",
+   "options": [
+    "Microsoft Entra admin center > ID Protection > Risky users",
+    "Microsoft Purview portal > Data loss prevention > Alerts",
+    "Microsoft Purview portal > Compliance Manager > Improvement actions",
+    "Microsoft 365 admin center > Reports > Usage"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Risky users shows identity risk from ID Protection, not DLP alerts.",
+    "Correct: the DLP Alerts dashboard shows alert details, events and user activity, and lets you change the status.",
+    "Improvement actions are regulatory controls, not alerts.",
+    "Usage reports show service adoption, not DLP alerts."
+   ],
+   "explanation": "<p>The <b>DLP Alerts dashboard</b> in the Purview portal lets you open an alert, review its details, events and user activity summary, and set its status to <b>Resolved</b>. DLP alerts also appear in the Microsoft Defender portal as part of incidents.</p>",
+   "reason": "DLP alerts are investigated and resolved in the DLP Alerts dashboard in the Purview portal.",
+   "learn": {
+    "title": "Get started with the DLP Alerts dashboard",
+    "url": "https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started#investigate-a-dlp-alert"
+   },
+   "hint": {
+    "text": "<p>Each Purview solution has its own place to triage what it detects. Alerts raised by a data loss prevention rule are managed from that solution's dashboard, where you can investigate events and change an alert's status.</p>",
+    "links": [
+     {
+      "title": "Investigate a DLP alert",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started#investigate-a-dlp-alert"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q25",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your security team wants to detect users who try prompt injection attacks against Copilot or use Copilot to access protected materials, and to investigate them in a case-based workflow with pseudonymized user names.</p><p>Which policy should you create?</p>",
+   "options": [
+    "A Communication Compliance policy that detects inappropriate text",
+    "A DLP policy for the Exchange location",
+    "An Insider Risk Management policy based on the Risky AI usage template",
+    "A retention policy for Microsoft Copilot experiences"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Communication Compliance reviews message content for conduct; it doesn't score users for risky AI behavior.",
+    "Exchange DLP inspects email, not Copilot prompts.",
+    "Correct: the Risky AI usage template detects prompt injection attempts and access to protected materials.",
+    "Retention keeps or deletes prompts; it doesn't detect risky behavior."
+   ],
+   "explanation": "<p><b>Insider Risk Management</b> includes a <b>Risky AI usage</b> policy template that detects prompt injection attacks and attempts to access protected materials. Alerts are triaged and investigated as cases, and users are <b>pseudonymized by default</b>. Insights can also flow to Defender XDR.</p>",
+   "reason": "Insider Risk Management's Risky AI usage template detects prompt injection and protected-material access by users.",
+   "learn": {
+    "title": "Purview for Copilot – Insider Risk Management and AI interactions",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#insider-risk-management-and-ai-interactions"
+   },
+   "hint": {
+    "text": "<p>The requirement focuses on <i>users</i> who behave riskily with AI, investigated through alerts and cases with privacy protections. One Purview solution is built around user risk and offers policy templates for specific scenarios, including AI.</p>",
+    "links": [
+     {
+      "title": "Learn about Insider Risk Management",
+      "url": "https://learn.microsoft.com/en-us/purview/insider-risk-management"
+     },
+     {
+      "title": "Insider Risk Management and AI interactions",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#insider-risk-management-and-ai-interactions"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q26",
+   "domain": "protect",
+   "type": "sequence",
+   "difficulty": "medium",
+   "stem": "<p>You want to use Data Security Posture Management (DSPM) for AI to discover how people use Copilot and other AI apps and to apply recommended protections.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Confirm that Microsoft Purview Audit is turned on.",
+    "Open DSPM for AI in the Microsoft Purview portal.",
+    "Create the one-click policies from the recommendations.",
+    "After at least a day, review the reports and activity explorer for AI interactions.",
+    "Enable Restricted SharePoint Search for the tenant.",
+    "Export all users' Copilot prompts by using an eDiscovery hold."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "<p>DSPM for AI relies on <b>auditing</b> to capture AI interactions, so confirm Audit is on first. Then open DSPM for AI, create the <b>one-click policies</b> it recommends, and allow at least 24 hours for data to be collected before reviewing reports and activity explorer. Restricted SharePoint Search is retiring and isn't a prerequisite, and an eDiscovery hold isn't part of the setup.</p>",
+   "reason": "Audit must be on, then open DSPM for AI, create the one-click policies and review data after it has been collected.",
+   "learn": {
+    "title": "Purview for Copilot – Getting started recommended steps",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#getting-started-recommended-steps"
+   },
+   "hint": {
+    "text": "<p>DSPM for AI builds its insights from events captured elsewhere in Purview, so check what must be collecting data first. Its recommendations include preconfigured policies that you create with one click, and reports need time to fill.</p>",
+    "links": [
+     {
+      "title": "Getting started recommended steps",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#getting-started-recommended-steps"
+     },
+     {
+      "title": "Learn about DSPM for AI",
+      "url": "https://learn.microsoft.com/en-us/purview/dspm-for-ai"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q27",
+   "domain": "protect",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>Legal asks you to find all Copilot prompts and responses for the user Adele from last month. Use the drop-down menus to complete the search.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Setting</th><th>Value</th></tr><tr><td>Tool</td><td>{{0}}</td></tr><tr><td>Data source to search</td><td>{{1}}</td></tr><tr><td>Condition</td><td>Type contains any of {{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Tool",
+     "options": [
+      "A search in Microsoft Purview eDiscovery",
+      "Activity explorer",
+      "Microsoft Entra audit logs",
+      "The Copilot usage report"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Data source",
+     "options": [
+      "Adele's Exchange mailbox",
+      "The tenant's root SharePoint site",
+      "Adele's OneDrive only",
+      "The Teams admin center"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Item type",
+     "options": [
+      "Copilot activity",
+      "Email",
+      "Documents",
+      "Meetings"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>Copilot prompts and responses are stored in a hidden folder in the <b>user's mailbox</b>, so you search the mailbox with <b>eDiscovery</b> (a case or the Content Search case). In the condition builder, add <b>Type</b> and choose <b>Copilot activity</b>. Activity explorer shows events, not the searchable content, and the usage report only gives counts.</p>",
+   "reason": "Copilot interactions are stored in the user's mailbox and are found with an eDiscovery search filtered on the Copilot activity type.",
+   "learn": {
+    "title": "Purview for Copilot – eDiscovery and AI interactions",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#ediscovery-and-ai-interactions"
+   },
+   "hint": {
+    "text": "<p>Copilot interaction content is stored with the user's other messaging data so that compliance tools can find, hold and export it. Consider which Purview tool searches content for legal matters, where the interactions are stored, and that search conditions can filter by item type.</p>",
+    "links": [
+     {
+      "title": "eDiscovery and AI interactions",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#ediscovery-and-ai-interactions"
+     },
+     {
+      "title": "Create a search for a case in eDiscovery",
+      "url": "https://learn.microsoft.com/en-us/purview/edisc-search-query"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q28",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p>You run a data access governance report in the SharePoint admin center. Part of the result is shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>The admin team can't judge which files on these sites should really be shared with everyone. You need the people who know each site's content to review and fix its permissions. The solution must minimize administrative effort.</p><p>What should you do?</p>",
+   "exhibits": [
+    {
+     "title": "Data access governance report",
+     "type": "html",
+     "content": "<p><b>Report:</b> Shared with 'Everyone except external users' (activity, last 28 days)</p><table><tr><th>Site</th><th>Site owner</th><th>Items shared with EEEU</th><th>Sensitivity label</th></tr><tr><td>/sites/HR-Benefits</td><td>Diego Siciliani</td><td>412</td><td>None</td></tr><tr><td>/sites/Legal-Contracts</td><td>Megan Bowen</td><td>97</td><td>Confidential</td></tr><tr><td>/sites/Exec-Planning</td><td>Lynne Robbins</td><td>58</td><td>None</td></tr></table>"
+    }
+   ],
+   "options": [
+    "Initiate a site access review for the three sites from the report.",
+    "Enable Restricted Content Discovery on the three sites.",
+    "Add the three sites to the Restricted SharePoint Search allowed list.",
+    "Delete the Everyone except external users group from the tenant."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: a site access review sends the report to site owners, who review and fix access, and you track completion.",
+    "Restricted Content Discovery hides content from search and Copilot but doesn't change or review permissions.",
+    "Restricted SharePoint Search is retiring, and an allowed list would make these sites more discoverable, not less.",
+    "EEEU is a built-in claim used across the tenant; removing it isn't a supported remediation and would break legitimate access."
+   ],
+   "explanation": "<p><b>Site access reviews</b> delegate remediation from data access governance reports to <b>site owners</b>, who know the content. You start them from the report (up to 100 sites at a time), owners review access and complete the review, and you track status in <b>My review requests</b>. RCD and RSS only affect discovery, not permissions.</p>",
+   "reason": "Site access reviews delegate the DAG report findings to site owners, who review and fix access.",
+   "learn": {
+    "title": "Initiate site access reviews for data access governance reports",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review#how-site-access-review-works"
+   },
+   "hint": {
+    "text": "<p>SharePoint Advanced Management can delegate oversharing findings from a report to the people responsible for each site, and track the outcome. Ask which option actually changes who has access, and which options only change whether content is found in search and Copilot.</p>",
+    "links": [
+     {
+      "title": "How site access review works",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review#how-site-access-review-works"
+     },
+     {
+      "title": "What is the EEEU report?",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports#what-is-the-everyone-except-external-users-eeeu-report"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q29",
+   "domain": "admin",
+   "type": "multi",
+   "difficulty": "easy",
+   "stem": "<p>Your users have Microsoft 365 E3 licenses and sign in with Microsoft Entra accounts. You are deciding which users need a Microsoft 365 Copilot license.</p><p>Which two capabilities require a Microsoft 365 Copilot license? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "Using an agent in Copilot Chat that is grounded only in instructions and public websites",
+    "Enterprise data protection for prompts and responses",
+    "Copilot in Word drafting a proposal grounded in the user's emails and files",
+    "Copilot Chat answering questions grounded in web data, with enterprise data protection",
+    "The Researcher agent producing a cited report from work data and the web"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "completeSolution": true,
+   "optionReasons": [
+    "Agents grounded in instructions and public websites are included at no cost in Copilot Chat.",
+    "Enterprise data protection applies to Copilot Chat when users sign in with an Entra account.",
+    "Correct: embedded Copilot in Word, Excel, Outlook and Teams grounded in work data needs a license.",
+    "Copilot Chat grounded in the web is available at no extra cost to Entra users with Microsoft 365.",
+    "Correct: Researcher is part of the licensed Copilot experience."
+   ],
+   "explanation": "<p><b>Microsoft 365 Copilot Chat</b> is available to Entra users with a Microsoft 365 subscription at no extra cost, with web grounding and <b>enterprise data protection</b>; simple agents grounded in instructions and public websites are included. The <b>Copilot license</b> adds work-grounded chat, Copilot embedded in Word, Excel, Outlook and Teams, and agents such as <b>Researcher</b> and Analyst.</p>",
+   "reason": "Embedded Copilot grounded in work data and the Researcher agent require the Copilot license.",
+   "learn": {
+    "title": "License options for Microsoft Copilot",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-license-options"
+   },
+   "hint": {
+    "text": "<p>Microsoft offers a no-cost chat experience to users with Microsoft 365 and Entra accounts, and a paid add-on. Ask which experiences use the user's <i>work</i> data (mail, files, meetings) or run inside the Office apps, and which use only the web or public content.</p>",
+    "links": [
+     {
+      "title": "License options for Microsoft Copilot",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-license-options"
+     },
+     {
+      "title": "Purchase and manage agents in Copilot Chat",
+      "url": "https://learn.microsoft.com/en-us/copilot/agents"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q30",
+   "domain": "admin",
+   "type": "dropdown",
+   "difficulty": "hard",
+   "stem": "<p>Users in the Store-Managers group don't have Copilot licenses. They must be able to use SharePoint agents, with the cost billed to your Azure subscription. Use the drop-down menus to complete each statement about the pay-as-you-go setup in the Microsoft 365 admin center.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Statement</th><th>Answer</th></tr><tr><td>A billing policy links a set of users or groups to</td><td>{{0}}</td></tr><tr><td>After you create the billing policy, billing starts only when you</td><td>{{1}}</td></tr><tr><td>When spending reaches the budget on the policy,</td><td>{{2}}</td></tr><tr><td>A role that can manage pay-as-you-go services, apart from Global Administrator, is</td><td>{{3}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Linked to",
+     "options": [
+      "an Azure subscription in the same tenant",
+      "a Copilot Studio prepaid capacity pack",
+      "a credit card on the Microsoft 365 billing account"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Next step",
+     "options": [
+      "connect the policy to the SharePoint agents service",
+      "assign Copilot licenses to the group",
+      "publish the agent to the Agent Store"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Budget",
+     "options": [
+      "email notifications are sent and usage continues",
+      "users are blocked until next month",
+      "the policy is deleted"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Role",
+     "options": [
+      "AI Administrator",
+      "Reports Reader",
+      "Helpdesk Administrator",
+      "Exchange Administrator"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>Pay-as-you-go setup has two steps: <b>add a billing policy</b> (an <b>Azure subscription in the same tenant</b> plus users or groups), then <b>connect the policy</b> to a service such as Copilot Chat or SharePoint agents; creating the policy alone doesn't complete setup. Budgets only send <b>notifications</b> and aren't enforced. Global, Billing and <b>AI administrators</b> can manage these services.</p>",
+   "reason": "A billing policy ties users to an Azure subscription, must be connected to a service, has notify-only budgets and can be managed by the AI Administrator.",
+   "learn": {
+    "title": "Set up Microsoft Copilot pay-as-you-go services",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/setup-pay-as-you-go#set-up-a-billing-policy"
+   },
+   "hint": {
+    "text": "<p>Metered Copilot services are billed through Azure. Setup is a two-stage process: define who is billed to which subscription, then attach that definition to a specific service. Check what the documentation says about whether budgets stop usage, and which admin roles can manage these settings.</p>",
+    "links": [
+     {
+      "title": "Set up a billing policy",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/setup-pay-as-you-go#set-up-a-billing-policy"
+     },
+     {
+      "title": "Microsoft Copilot pay-as-you-go overview",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview#how-does-the-pay-as-you-go-service-work"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q31",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Your compliance team requires that Microsoft 365 Copilot and Copilot Chat <b>don't use web search</b> to ground responses for any user. Work-grounded responses must still be available.</p><p>Where should you configure this?</p>",
+   "options": [
+    "Microsoft 365 admin center > Copilot > Settings > Copilot image generation",
+    "A Conditional Access policy that blocks Bing for all users",
+    "Restricted Content Discovery on every SharePoint site",
+    "A Microsoft 365 Apps admin center cloud policy that disables Allow web search in Copilot"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Image generation controls whether Copilot creates images, not web grounding.",
+    "Conditional Access controls sign-in to apps, not Copilot's web grounding.",
+    "Restricted Content Discovery affects SharePoint content in search and Copilot, not web search.",
+    "Correct: web search for Copilot is controlled by the Allow web search in Copilot cloud policy."
+   ],
+   "explanation": "<p>Web search in Microsoft 365 Copilot and Copilot Chat is governed by the <b>Allow web search in Copilot</b> policy, configured as a cloud policy in the <b>Microsoft 365 Apps admin center</b>; the Copilot settings page in the Microsoft 365 admin center links to it. When the policy isn't configured, web search is on.</p>",
+   "reason": "The Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center turns web grounding off.",
+   "learn": {
+    "title": "Manage Microsoft Copilot settings – Data access",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-page#data-access"
+   },
+   "hint": {
+    "text": "<p>Not every Copilot setting is configured on the Copilot page itself; some entries are shortcuts to policies managed in other admin centers. Web grounding is managed as an Office cloud policy. Also consider what is on by default if nothing is configured.</p>",
+    "links": [
+     {
+      "title": "Copilot settings – Data access",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-page#data-access"
+     },
+     {
+      "title": "Manage Copilot Chat",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/manage-copilot-chat"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q32",
+   "domain": "admin",
+   "type": "match",
+   "difficulty": "easy",
+   "stem": "<p>Match each request to the Copilot capability that best fits it.</p><p>Each capability may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Researcher agent",
+    "Analyst agent",
+    "A custom agent grounded in a SharePoint site",
+    "Prompt Gallery",
+    "Microsoft Defender XDR"
+   ],
+   "targets": [
+    {
+     "text": "Produce a multi-step, source-cited market report that combines web results with the team's internal files, emails and meetings.",
+     "correct": 0
+    },
+    {
+     "text": "Explore several sales spreadsheets and build a forecast by running data analysis code.",
+     "correct": 1
+    },
+    {
+     "text": "Give new employees answers grounded only in the HR policies on the HR site, with defined instructions.",
+     "correct": 2
+    },
+    {
+     "text": "Save a well-written prompt and share it with your team so that others can reuse it.",
+     "correct": 3
+    }
+   ],
+   "explanation": "<p><b>Researcher</b> handles complex, multi-step research across work content and the web, with citations. <b>Analyst</b> is suited to data analysis such as exploring spreadsheets and forecasting. A <b>custom agent</b> scopes Copilot to specific knowledge and instructions. <b>Prompt Gallery</b> stores and shares prompts. Defender XDR is a security product, not a Copilot capability.</p>",
+   "reason": "Researcher for cited multi-step research, Analyst for data analysis, a custom agent for scoped knowledge, Prompt Gallery for saved prompts.",
+   "learn": {
+    "title": "Get started with Researcher agent",
+    "url": "https://learn.microsoft.com/en-us/copilot/manage/researcher-agent#why-use-researcher-agent"
+   },
+   "hint": {
+    "text": "<p>Microsoft's built-in reasoning agents specialize: one investigates a topic in depth across many sources, another works with data. A custom agent narrows Copilot to chosen knowledge and instructions, and prompts can be saved and shared in a gallery.</p>",
+    "links": [
+     {
+      "title": "Researcher agent – Why use it?",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/researcher-agent#why-use-researcher-agent"
+     },
+     {
+      "title": "Researcher FAQ – General functionality",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher#general-functionality"
+     },
+     {
+      "title": "Understand Prompt Gallery in Copilot",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q33",
+   "domain": "admin",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>For each of the following statements about the Researcher agent, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Researcher is limited to a maximum number of queries per user per month.",
+     "correct": true
+    },
+    {
+     "text": "A user can unpin or disable Researcher in the Copilot app.",
+     "correct": false
+    },
+    {
+     "text": "If you turn off web search for Copilot, Researcher doesn't use web data.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Researcher has a usage limit (documented as <b>25 queries per user per month</b>). It is part of the core licensed experience, preinstalled and pinned, and <b>users can't unpin or disable it</b>; admins can block it for the tenant in the Microsoft 365 admin center. It follows the tenant's <b>web search</b> setting.</p>",
+   "reason": "Researcher has a monthly query limit, can't be unpinned by users, and follows the web search setting.",
+   "learn": {
+    "title": "Researcher FAQ",
+    "url": "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher#administration-and-controls"
+   },
+   "hint": {
+    "text": "<p>Deep-research agents are resource-intensive, which affects how often they can be used. Microsoft deploys some agents as part of the default licensed experience, so control rests with admins rather than users. Researcher also obeys tenant-level grounding settings.</p>",
+    "links": [
+     {
+      "title": "Researcher FAQ – Administration and controls",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher#administration-and-controls"
+     },
+     {
+      "title": "Researcher FAQ – Usage limits",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher#usage-limits"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q34",
+   "domain": "admin",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>You open the Microsoft 365 Copilot report in the Microsoft 365 admin center. The Usage tab is shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>Use the drop-down menus to complete each statement.</p>",
+   "exhibits": [
+    {
+     "title": "Reports > Usage > Microsoft Copilot",
+     "type": "code",
+     "content": "Microsoft Copilot  |  Readiness  |  Usage                Period: Past 28 days\n\nEnabled users ............................ 400\nActive users ............................. 260\nTotal prompts submitted .................. 18,200\nAverage prompts submitted per user ....... 70\n\nAdoption by app (active users)\n  Teams ......... 231\n  Outlook ....... 198\n  Word .......... 142\n  Excel .........  61\n  PowerPoint ....  55"
+    }
+   ],
+   "template": "<table class=\"ddt\"><tr><th>Statement</th><th>Answer</th></tr><tr><td>The active users rate for the period is</td><td>{{0}}</td></tr><tr><td>To find unlicensed users who would be good candidates for a Copilot license, use</td><td>{{1}}</td></tr><tr><td>The longest period you can select in this report is</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Active users rate",
+     "options": [
+      "65%",
+      "35%",
+      "260",
+      "70"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Candidates",
+     "options": [
+      "the Suggested candidate for Copilot column on the Readiness tab",
+      "the Copilot Chat usage report",
+      "Microsoft Entra sign-in logs",
+      "the Agents usage report"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Longest period",
+     "options": [
+      "180 days",
+      "28 days",
+      "90 days",
+      "365 days"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>The <b>active users rate</b> is active users divided by enabled users: 260 / 400 = <b>65%</b>. The <b>Readiness</b> tab includes a <b>Suggested candidate for Copilot</b> column that flags unlicensed users with high app usage. The report supports periods of 7, 28, 90 or <b>180 days</b>.</p>",
+   "reason": "260 of 400 enabled users is 65%, Readiness suggests candidates, and the report goes back 180 days.",
+   "learn": {
+    "title": "Microsoft Copilot usage report",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage#interpret-the-microsoft-copilot-usage-report"
+   },
+   "hint": {
+    "text": "<p>The usage report compares people who have Copilot enabled with people who actually used it. The same report has a separate section focused on preparing for deployment, including which unlicensed users use Microsoft 365 apps heavily. Check the period options listed for the report.</p>",
+    "links": [
+     {
+      "title": "Interpret the Microsoft Copilot usage report",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage#interpret-the-microsoft-copilot-usage-report"
+     },
+     {
+      "title": "Microsoft Copilot readiness report",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness#interpret-the-readiness-section-in-the-microsoft-copilot-report"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q35",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>The Copilot center of excellence has written 20 approved prompts. You need the prompts to appear to <b>all users</b> in Copilot Chat, and you need to pin the three most important ones.</p><p>What should you use?</p>",
+   "options": [
+    "Share each prompt with a team from Prompt Gallery",
+    "Organizational prompts in the Microsoft 365 admin center (Copilot > Prompts)",
+    "A Copilot Studio agent with 20 topics",
+    "A scheduled prompt for each user"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Sharing with a team only reaches members of that team, not all users, and can't pin prompts.",
+    "Correct: AI administrators can create, import, pin and manage organizational prompts for everyone.",
+    "An agent is a different experience; it doesn't publish prompts to users' prompt lists.",
+    "Scheduled prompts run a prompt automatically for one user; they don't publish prompts to others."
+   ],
+   "explanation": "<p><b>Organizational prompts</b> are managed in the Microsoft 365 admin center under <b>Copilot > Prompts</b> by an AI Administrator or Search Editor. You can create or bulk import them, <b>pin up to four</b>, and they appear to users in Copilot Chat, Edge and Teams. Users' own saved and team-shared prompts live in Prompt Gallery.</p>",
+   "reason": "Organizational prompts publish admin-approved prompts to all users and support pinning.",
+   "learn": {
+    "title": "Organizational prompts overview",
+    "url": "https://learn.microsoft.com/en-us/copilot/manage/organizational-prompts"
+   },
+   "hint": {
+    "text": "<p>Users can save prompts for themselves and share them with a team, but publishing prompts to everyone in the tenant is an admin task with its own page in the Microsoft 365 admin center. That page also controls which prompts are pinned.</p>",
+    "links": [
+     {
+      "title": "Organizational prompts overview",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/organizational-prompts"
+     },
+     {
+      "title": "Understand Prompt Gallery in Copilot",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q36",
+   "domain": "admin",
+   "type": "multi",
+   "difficulty": "hard",
+   "stem": "<p>Makers in your organization build agents in Copilot Studio. You need to ensure that:</p><ul><li>Every agent requires users to sign in with Microsoft Entra ID.</li><li>Agents can't call arbitrary web APIs directly.</li></ul><p>You create a data policy in the Power Platform admin center. Which two connectors should you move to the <b>Blocked</b> group? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "HTTP",
+    "Microsoft Teams + Microsoft 365 Channel in Copilot Studio",
+    "Microsoft Copilot Studio",
+    "Application Insights in Copilot Studio",
+    "Chat without Microsoft Entra ID authentication in Copilot Studio"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: blocking HTTP prevents agents from making direct HTTP requests.",
+    "This would block publishing to Teams and Microsoft 365 Copilot, which isn't required.",
+    "This connector is used to block event triggers, not unauthenticated chat or HTTP calls.",
+    "This blocks telemetry to Application Insights, which isn't required.",
+    "Correct: blocking this connector forces agents to use authentication."
+   ],
+   "explanation": "<p>Copilot Studio governance uses <b>data policies</b> in the Power Platform admin center. Blocking <b>Chat without Microsoft Entra ID authentication in Copilot Studio</b> requires authenticated agents, and blocking <b>HTTP</b> stops direct web requests (endpoint filtering can allow specific URLs). Makers then can't publish agents that violate the policy.</p>",
+   "reason": "Blocking the unauthenticated chat connector forces sign-in, and blocking HTTP stops direct web calls.",
+   "learn": {
+    "title": "Configure data policies for agents – Common use cases",
+    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention#common-data-policy-use-cases-for-copilot-studio-agents"
+   },
+   "hint": {
+    "text": "<p>In Copilot Studio, many agent capabilities, including channels, authentication options and outbound calls, are represented as connectors that a data policy can classify as Business, Non-business or Blocked. Find the connector that represents each unwanted capability.</p>",
+    "links": [
+     {
+      "title": "Common data policy use cases for Copilot Studio agents",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention#common-data-policy-use-cases-for-copilot-studio-agents"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q37",
+   "domain": "admin",
+   "type": "multi",
+   "difficulty": "medium",
+   "stem": "<p>You need to monitor agents in your organization. You need:</p><ul><li>The number of active users of agents across Microsoft 365, including declarative and SharePoint agents.</li><li>The session success rate of agents built in Copilot Studio.</li></ul><p>Which two tools should you use? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "The Agents usage report in the Microsoft 365 admin center (Reports > Usage > Microsoft Copilot > Agents)",
+    "Monitor > Copilot Studio in the Power Platform admin center",
+    "Microsoft Purview Compliance Manager",
+    "Microsoft Entra sign-in logs",
+    "Identity Secure Score"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: the Agents usage report shows active users and active agents for declarative, SharePoint and custom engine agents.",
+    "Correct: the Power Platform admin center shows operational health, including agent session success rate.",
+    "Compliance Manager tracks regulatory controls, not agent usage.",
+    "Sign-in logs show authentications, not agent usage or session outcomes.",
+    "Identity Secure Score measures identity configuration, not agents."
+   ],
+   "explanation": "<p>The <b>Agents</b> report in the Microsoft 365 admin center shows total active users, licensed and unlicensed users, and active agents. The Power Platform admin center's <b>Monitor</b> area shows operational health metrics for Copilot Studio, such as <b>agent session success rate</b>. Copilot Studio's own analytics page gives makers per-agent detail.</p>",
+   "reason": "The Microsoft 365 admin center Agents report shows usage; Power Platform admin center Monitor shows Copilot Studio session success.",
+   "learn": {
+    "title": "Metrics and recommendations for Copilot Studio",
+    "url": "https://learn.microsoft.com/en-us/power-platform/admin/monitoring/monitor-copilot-studio"
+   },
+   "hint": {
+    "text": "<p>Agent monitoring is split across admin centers: adoption across Microsoft 365 is reported where other Copilot usage reports live, while the operational health of Copilot Studio agents is shown in the admin center for the platform they run on.</p>",
+    "links": [
+     {
+      "title": "Agents usage report",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new"
+     },
+     {
+      "title": "Metrics and recommendations for Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/power-platform/admin/monitoring/monitor-copilot-studio"
+     },
+     {
+      "title": "Copilot reporting options for admins",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q38",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>Several employees who built agents with Agent Builder have left the company. Their agents are still used by their teams but now have no owner. You need these agents to get an owner automatically, with the least administrative effort.</p><p>What should you do in the Microsoft 365 admin center?</p>",
+   "options": [
+    "Delete each ownerless agent from the agent registry.",
+    "Block all agents built by your organization.",
+    "Configure an agent management rule that reassigns ownerless Agent Builder agents to the former owner's manager.",
+    "Restore each former employee's account and transfer the agents manually."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Deleting the agents would remove agents that teams still use.",
+    "Blocking would stop all custom agents, not assign owners.",
+    "Correct: agent management rules can automatically reassign ownerless Agent Builder agents to the manager.",
+    "Restoring accounts and moving agents one by one is high effort and not automatic."
+   ],
+   "explanation": "<p>Under <b>Agents > Settings</b>, <b>agent management rules</b> perform lifecycle actions in bulk. One rule reassigns <b>ownerless agents created with Agent Builder to the owner's manager</b>, using the Microsoft Entra manager hierarchy. The agent registry also shows an <b>Agents without owners</b> tile to track them.</p>",
+   "reason": "An agent management rule can reassign ownerless Agent Builder agents to the manager automatically.",
+   "learn": {
+    "title": "Agent settings in the Microsoft 365 admin center",
+    "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings"
+   },
+   "hint": {
+    "text": "<p>Agent lifecycle management in the Microsoft 365 admin center includes rules that act on many agents at once. One common lifecycle problem is an agent whose creator has left. The directory already knows who each person reported to.</p>",
+    "links": [
+     {
+      "title": "Agent settings",
+      "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings"
+     },
+     {
+      "title": "Agent registry – Agents without owners",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry#agents-without-owners"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q39",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>A team lead with a Microsoft 365 Copilot license wants to build an agent that answers questions about the team's project documents in a SharePoint site. She wants to describe the agent in natural language, test it and share it with her team, without writing code or hosting anything.</p><p>What should she use?</p>",
+   "options": [
+    "Agent Builder in Microsoft 365 Copilot",
+    "A custom engine agent built with the Microsoft 365 Agents Toolkit and hosted in Azure",
+    "Microsoft Purview DSPM for AI",
+    "The Microsoft Entra admin center"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Agent Builder creates declarative agents with knowledge from SharePoint, without code or hosting.",
+    "Custom engine agents need pro-code development and hosting outside Microsoft 365.",
+    "DSPM for AI monitors and protects AI use; it doesn't build agents.",
+    "The Entra admin center manages identities, not agents for end users."
+   ],
+   "explanation": "<p><b>Agent Builder</b> is the low-code way to build <b>declarative agents</b> in Copilot. Makers describe the agent, add knowledge such as SharePoint content, test it and share it. Declarative agents use Copilot's orchestrator and models, so no extra hosting is needed. Custom engine agents bring their own orchestrator and need hosting.</p>",
+   "reason": "Agent Builder creates declarative agents with SharePoint knowledge, without code or hosting.",
+   "learn": {
+    "title": "Agent Builder overview",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder"
+   },
+   "hint": {
+    "text": "<p>Agents for Microsoft 365 come in two families: declarative agents that reuse Copilot's own orchestration and models, and custom engine agents that bring their own. Look for the tool built into Copilot for business users that produces the first kind.</p>",
+    "links": [
+     {
+      "title": "Compare declarative and custom engine agents",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview#declarative-agents"
+     },
+     {
+      "title": "Agent Builder overview",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "q40",
+   "domain": "admin",
+   "type": "sequence",
+   "difficulty": "medium",
+   "stem": "<p>A maker has built an agent in Copilot Studio. The agent must appear in the <b>Built by your org</b> section of the Agent Store for all users, but only after IT approves it.</p><p>Which four actions should be performed in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "In Copilot Studio, publish the agent.",
+    "Add the Microsoft 365 and Microsoft Teams channel to the agent.",
+    "In the availability options, choose Show to everyone in my org and submit the agent for admin approval.",
+    "In the Microsoft 365 admin center, open Agents > All agents > Requests and choose Publish to store.",
+    "Share the agent with Everyone in the organization as co-authors.",
+    "Publish the agent by using a Copilot Studio trial license."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "<p>An agent must be <b>published at least once</b> before you connect the <b>Teams and Microsoft 365 Copilot</b> channel. Choosing <b>Show to everyone in my org</b> submits it to the org catalog, which needs admin approval. An admin reviews it under <b>Agents > All agents > Requests</b> and selects <b>Publish to store</b>. Co-author sharing doesn't publish an agent, and trial licenses can't publish.</p>",
+   "reason": "Publish, add the Teams and Microsoft 365 channel, submit to the org catalog, then an admin approves it in Requests.",
+   "learn": {
+    "title": "Connect and configure an agent for Teams and Microsoft Copilot",
+    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams#show-an-agent-in-the-teams-app-store-or-in-the-microsoft-365-agent-store"
+   },
+   "hint": {
+    "text": "<p>Copilot Studio agents reach users through channels, and a channel can only be added to an agent that has been published. Making an agent available to the whole organization goes through an approval queue in the Microsoft 365 admin center.</p>",
+    "links": [
+     {
+      "title": "Show an agent in the Agent Store",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams#show-an-agent-in-the-teams-app-store-or-in-the-microsoft-365-agent-store"
+     },
+     {
+      "title": "Manage agent requests",
+      "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests#actions-for-requested-agents"
+     }
+    ]
+   },
+   "section": "main"
+  },
+  {
+   "id": "c1",
+   "section": "case-tailwind",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You need to meet the licensing requirement for the Copilot pilot.</p><p>What should you do?</p>",
+   "options": [
+    "Assign the Copilot licenses to each pilot user on the Active users page.",
+    "Assign the Copilot licenses to the all-staff distribution group.",
+    "Assign the Copilot licenses to the Store-Managers group by using a pay-as-you-go billing policy.",
+    "Assign the Copilot licenses to the Copilot-Pilot security group on the Licenses page."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Assigning licenses user by user isn't automatic when people join the pilot.",
+    "Licensing the all-staff group would give licenses to everyone, not just the pilot.",
+    "Pay-as-you-go billing policies don't assign Copilot licenses.",
+    "Correct: group-based licensing assigns licenses automatically to members of Copilot-Pilot."
+   ],
+   "explanation": "<p><b>Group-based licensing</b> on the <b>Billing > Licenses</b> page assigns licenses to the members of a security group, mail-enabled group or Microsoft 365 group. When someone is added to Copilot-Pilot, they automatically get a license; when removed, the license is released. Only direct members are licensed.</p>",
+   "reason": "Group-based licensing on Copilot-Pilot licenses users automatically as they join the group.",
+   "learn": {
+    "title": "Assign or unassign licenses to a group",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses#assign-licenses-to-a-group"
+   },
+   "hint": {
+    "text": "<p>The requirement says licenses must follow group membership without manual work. The Microsoft 365 admin center can assign a product to a group so that membership drives licensing. Check which group types are supported.</p>",
+    "links": [
+     {
+      "title": "Assign licenses to a group",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses#assign-licenses-to-a-group"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "section": "case-tailwind",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p>You need to meet the security requirement for the HR-Confidential site.</p><p>What should you configure?</p>",
+   "options": [
+    "Restricted Content Discovery on the HR-Confidential site",
+    "Restricted site access (restricted access control) on the HR-Confidential site with the HR-Team group",
+    "A retention policy for the HR-Confidential site",
+    "A Communication Compliance policy for HR-Team"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "RCD hides the site from search and Copilot, but people outside HR-Team could still open the content directly.",
+    "Correct: restricted access control lets only HR-Team members access the site, even if others have permissions or links, and Copilot honors it.",
+    "Retention controls how long content is kept, not who can access it.",
+    "Communication Compliance reviews messages; it doesn't control site access."
+   ],
+   "explanation": "<p><b>Restricted access control</b> (restricted site access) limits a site to members of up to 10 Microsoft 365 or Entra security groups, <b>even if other users have permissions or sharing links</b>. Org-wide search and Copilot honor it. Restricted Content Discovery doesn't change who can open content, so it doesn't meet the requirement that other employees can't open the files.</p>",
+   "reason": "Restricted access control limits the site to HR-Team regardless of existing permissions, and Copilot honors it.",
+   "learn": {
+    "title": "Restrict SharePoint site access with groups",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+   },
+   "hint": {
+    "text": "<p>SharePoint Advanced Management offers controls that change who can <i>access</i> a site and controls that only change whether content is <i>discovered</i> in search and Copilot. The requirement says people outside HR must not be able to open the files, even though they currently have permissions.</p>",
+    "links": [
+     {
+      "title": "Restricted access control",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+     },
+     {
+      "title": "SharePoint Advanced Management – Prevent oversharing",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/advanced-management#prevent-oversharing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "section": "case-tailwind",
+   "domain": "protect",
+   "type": "dropdown",
+   "difficulty": "medium",
+   "stem": "<p>You need to configure retention to meet the compliance requirement for Copilot interactions.</p><p>How should you complete the retention policy? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<table class=\"ddt\"><tr><th>Setting</th><th>Value</th></tr><tr><td>Location</td><td>{{0}}</td></tr><tr><td>Retention setting</td><td>{{1}}</td></tr><tr><td>Where the retained interactions are stored</td><td>{{2}}</td></tr></table>",
+   "dropdowns": [
+    {
+     "label": "Location",
+     "options": [
+      "Microsoft Copilot experiences",
+      "SharePoint classic and communication sites",
+      "Teams channel messages",
+      "Other AI apps"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Retention",
+     "options": [
+      "Retain items for 3 years, then delete them automatically",
+      "Retain items forever",
+      "Delete items after 3 years only",
+      "Retain items for 3 years only"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Storage",
+     "options": [
+      "A hidden folder in each user's Exchange mailbox",
+      "The Preservation Hold library of the root site",
+      "Each user's OneDrive",
+      "An Azure storage account"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>Retention policies for Microsoft 365 Copilot use the <b>Microsoft Copilot experiences</b> location (Other AI apps covers third-party consumer AI). The requirement to keep and then delete matches <b>retain and then delete</b>. Copilot prompts and responses are stored in a <b>hidden folder in the user's mailbox</b>, which is also what eDiscovery searches.</p>",
+   "reason": "Use the Microsoft Copilot experiences location with retain-then-delete; interactions are stored in a hidden mailbox folder.",
+   "learn": {
+    "title": "Learn about retention for Copilot & AI apps",
+    "url": "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"
+   },
+   "hint": {
+    "text": "<p>Retention policies are scoped to locations, and Copilot interactions now have their own location separate from Teams chats and from third-party AI apps. Read the requirement carefully: it has both a keep period and an end-of-life action. Copilot interactions are stored alongside other user messaging data.</p>",
+    "links": [
+     {
+      "title": "Retention for Copilot & AI apps – What's included",
+      "url": "https://learn.microsoft.com/en-us/purview/retention-policies-copilot#whats-included-for-retention-and-deletion"
+     },
+     {
+      "title": "Retention policies and retention labels",
+      "url": "https://learn.microsoft.com/en-us/purview/retention#retention-policies-and-retention-labels"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "section": "case-tailwind",
+   "domain": "admin",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p>You need to meet the reporting requirement for the leadership team.</p><p>What should you use?</p>",
+   "options": [
+    "The Microsoft 365 admin center Copilot Chat usage report",
+    "Microsoft Purview activity explorer",
+    "The Copilot Dashboard in Viva Insights",
+    "Copilot Studio analytics"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "The Copilot Chat usage report covers unlicensed Copilot Chat users and doesn't show impact metrics.",
+    "Activity explorer shows data protection activity, not adoption or impact.",
+    "Correct: the Copilot Dashboard shows readiness, adoption, impact (such as Copilot assisted hours) and sentiment, and leaders can get access.",
+    "Copilot Studio analytics covers individual Copilot Studio agents, not Copilot adoption."
+   ],
+   "explanation": "<p>The <b>Copilot Dashboard</b> (part of Copilot Analytics in Viva Insights) shows <b>Readiness, Adoption, Impact and Sentiment</b>, including <b>Copilot assisted hours</b>. With 50 or more Copilot licenses, it adds features such as benchmarks and manager views. Users don't need a paid Viva Insights license, and leaders can be given access.</p>",
+   "reason": "The Copilot Dashboard shows adoption and impact metrics such as assisted hours for leaders.",
+   "learn": {
+    "title": "Connect to the Microsoft Copilot Dashboard",
+    "url": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses"
+   },
+   "hint": {
+    "text": "<p>The Microsoft 365 admin center reports count usage. Leadership is asking about business <i>impact</i> (time saved) and trends over time, shown in a dashboard that is part of Copilot Analytics. Check what the license count of 500 unlocks.</p>",
+    "links": [
+     {
+      "title": "Copilot Dashboard – Feature availability",
+      "url": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses"
+     },
+     {
+      "title": "Copilot Analytics introduction",
+      "url": "https://learn.microsoft.com/en-us/viva/insights/copilot-analytics-introduction"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "section": "case-tailwind",
+   "domain": "m365",
+   "type": "yesno",
+   "difficulty": "medium",
+   "stem": "<p>You are assigning admin roles to meet the delegation requirements. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Assigning Priya the AI Administrator role lets her manage Copilot settings and agents.",
+     "correct": true
+    },
+    {
+     "text": "The AI Administrator role also lets Priya assign Copilot licenses to the Copilot-Pilot group.",
+     "correct": false
+    },
+    {
+     "text": "Assigning Ben the License Administrator role lets him assign licenses to groups and reprocess group-based licensing errors.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>The <b>AI Administrator</b> manages all aspects of Microsoft Copilot and agents, but <b>doesn't manage user licensing</b>. The <b>License Administrator</b> assigns and removes licenses, including group-based licensing, and can reprocess errors. Splitting these roles meets least privilege without using Global Administrator.</p>",
+   "reason": "AI Administrator manages Copilot and agents but not licenses; License Administrator manages licenses, including groups.",
+   "learn": {
+    "title": "About administrator roles – Commonly used roles",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles#commonly-used-microsoft-365-admin-center-roles"
+   },
+   "hint": {
+    "text": "<p>Microsoft 365 admin roles are deliberately narrow. Read the role descriptions for the AI-focused role and the licensing role, and note what each role explicitly excludes.</p>",
+    "links": [
+     {
+      "title": "Commonly used Microsoft 365 admin center roles",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles#commonly-used-microsoft-365-admin-center-roles"
+     },
+     {
+      "title": "Group-based licensing – Before you begin",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses#before-you-begin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "section": "series-discovery",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "easy",
+   "stem": "<p><b>Solution:</b> In the SharePoint admin center, you turn on <b>Restrict content from Microsoft Copilot</b> (Restricted Content Discovery) for the Mergers site.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 0,
+   "shuffleOptions": false,
+   "explanation": "<p><b>Restricted Content Discovery</b> stops a site's content from appearing in <b>organization-wide search and Copilot responses</b> without changing permissions, so current members can still open the site directly. It's intended as a temporary control while you remediate. This meets the goal.</p>",
+   "reason": "RCD hides the site from org-wide search and Copilot without changing who can open it.",
+   "learn": {
+    "title": "Restrict discovery of SharePoint sites and content",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery#how-restricted-content-discovery-works"
+   },
+   "hint": {
+    "text": "<p>SharePoint Advanced Management has a site setting designed to limit how a site's content is <i>discovered</i>, as opposed to who can <i>access</i> it. Check whether it affects both org-wide search and Copilot, and what happens to existing permissions.</p>",
+    "links": [
+     {
+      "title": "How Restricted Content Discovery works",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery#how-restricted-content-discovery-works"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "section": "series-discovery",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "medium",
+   "stem": "<p><b>Solution:</b> You configure <b>restricted site access</b> (restricted access control) on the Mergers site and add the Mergers-Core security group as the control group.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>Restricted access control limits <b>access</b> to members of the control group. Users who currently have permissions but aren't in Mergers-Core would lose access to the site, which breaks the requirement not to change who can open it. It also doesn't hide the site from the people who remain allowed. This doesn't meet the goal.</p>",
+   "reason": "Restricted access control changes who can open the site, which the goal forbids.",
+   "learn": {
+    "title": "Restrict SharePoint site access with groups",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+   },
+   "hint": {
+    "text": "<p>Compare what each SharePoint Advanced Management control changes. A control group decides who may enter a site at all. The goal asks to change discoverability while leaving access exactly as it is.</p>",
+    "links": [
+     {
+      "title": "Restricted access control",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+     },
+     {
+      "title": "When to use Restricted Content Discovery",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery#when-to-use-restricted-content-discovery"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "section": "series-discovery",
+   "domain": "protect",
+   "type": "single",
+   "difficulty": "hard",
+   "stem": "<p><b>Solution:</b> You apply the sensitivity label <b>Mergers</b> to every file in the site and create a DLP policy for the <b>Microsoft 365 Copilot and Copilot Chat</b> location that prevents Copilot from processing items with that label.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>The DLP policy stops Copilot from using the labeled files, but it has <b>no effect on organization-wide search</b>, so the files would still appear in Microsoft Search results. The goal requires hiding the content from both Copilot and org-wide search. This doesn't meet the goal.</p>",
+   "reason": "A Copilot DLP policy affects only Copilot, not organization-wide search.",
+   "learn": {
+    "title": "Purview for Copilot – Data loss prevention and AI interactions",
+    "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#data-loss-prevention-and-ai-interactions"
+   },
+   "hint": {
+    "text": "<p>Check the scope of the control in the solution: which experiences its policy location covers. The goal names two experiences, and a solution must cover both.</p>",
+    "links": [
+     {
+      "title": "Data loss prevention and AI interactions",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot#data-loss-prevention-and-ai-interactions"
+     },
+     {
+      "title": "Restricted Content Discovery",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+     }
+    ]
+   }
+  }
+ ]
+}

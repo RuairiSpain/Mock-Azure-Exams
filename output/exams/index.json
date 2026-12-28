@@ -1,0 +1,96 @@
+{
+  "kind": "mock-exam-catalog",
+  "exams": [
+    {
+      "file": "ab-900.exam.json",
+      "code": "AB-900",
+      "title": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+      "version": "1.0.0",
+      "questions": 48
+    },
+    {
+      "file": "ai-103.exam.json",
+      "code": "AI-103",
+      "title": "Developing AI Apps and Agents on Azure",
+      "version": "1.2.0",
+      "questions": 49
+    },
+    {
+      "file": "ai-200.exam.json",
+      "code": "AI-200",
+      "title": "Developing AI Cloud Solutions on Azure",
+      "version": "1.0.0",
+      "questions": 50
+    },
+    {
+      "file": "az-305.exam.json",
+      "code": "AZ-305",
+      "title": "Designing Microsoft Azure Infrastructure Solutions",
+      "version": "1.0.0",
+      "questions": 51
+    },
+    {
+      "file": "az-400.exam.json",
+      "code": "AZ-400",
+      "title": "Designing and Implementing Microsoft DevOps Solutions",
+      "version": "1.0.0",
+      "questions": 55
+    },
+    {
+      "file": "az-700.exam.json",
+      "code": "AZ-700",
+      "title": "Designing and Implementing Microsoft Azure Networking Solutions",
+      "version": "1.0.0",
+      "questions": 50
+    },
+    {
+      "file": "dp-300.exam.json",
+      "code": "DP-300",
+      "title": "Administering Microsoft Azure SQL Solutions",
+      "version": "1.0.0",
+      "questions": 53
+    },
+    {
+      "file": "dp-420.exam.json",
+      "code": "DP-420",
+      "title": "Building AI Applications with Azure Cosmos DB",
+      "version": "1.0.0",
+      "questions": 50
+    },
+    {
+      "file": "dp-600.exam.json",
+      "code": "DP-600",
+      "title": "Implementing Analytics Solutions Using Microsoft Fabric",
+      "version": "1.0.0",
+      "questions": 52
+    },
+    {
+      "file": "dp-700.exam.json",
+      "code": "DP-700",
+      "title": "Implementing Data Engineering Solutions Using Microsoft Fabric",
+      "version": "1.0.0",
+      "questions": 50
+    },
+    {
+      "file": "dp-800.exam.json",
+      "code": "DP-800",
+      "title": "Developing AI-Enabled Database Solutions",
+      "version": "1.0.0",
+      "questions": 50
+    },
+    {
+      "file": "gh-300.exam.json",
+      "code": "GH-300",
+      "title": "GitHub Copilot",
+      "version": "1.0.0",
+      "questions": 55
+    },
+    {
+      "file": "sc-500.exam.json",
+      "code": "SC-500",
+      "title": "Implementing End-to-End Security Controls for Cloud and AI Workloads",
+      "version": "1.0.0",
+      "questions": 50
+    }
+  ]
+}

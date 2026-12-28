@@ -1,0 +1,2521 @@
+{
+ "$schema": "https://example.org/mock-exam.schema.json",
+ "schemaVersion": "1.2",
+ "exam": {
+  "code": "DP-300",
+  "title": "Administering Microsoft Azure SQL Solutions",
+  "certification": "Microsoft Certified: Azure Database Administrator Associate",
+  "provider": "Microsoft",
+  "level": "Intermediate",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "durationMinutes": 100,
+  "skillsMeasuredAsOf": "2026-10-27",
+  "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300",
+  "language": "en",
+  "version": "1.0.0",
+  "author": "Generated with Copilot Cowork",
+  "description": "Practice exam for DP-300: Administering Microsoft Azure SQL Solutions. 53 questions across Azure SQL Database, Azure SQL Managed Instance and SQL Server on Azure VMs, in three sections: a standard section, a Fabrikam Logistics case study and a repeated-scenario series. Includes T-SQL, PowerShell, Azure CLI and Bicep items. Every question has a learning hint with links to Microsoft Learn.",
+  "disclaimer": "Unofficial practice exam. The questions are original and written against the published DP-300 skills outline (skills measured as of 27 October 2026) and current Microsoft Learn documentation. They are not actual exam content. Azure SQL changes frequently; check the linked documentation for the latest behavior.",
+  "settings": {
+   "allowPause": true,
+   "allowRestart": true,
+   "allowStop": true,
+   "allowGiveUp": true,
+   "allowLearnSearch": true,
+   "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+   "allowHints": true,
+   "defaultConfidence": "sure"
+  },
+  "selection": {
+   "mode": "all"
+  }
+ },
+ "domains": [
+  {
+   "id": "plan",
+   "name": "Plan and implement data platform resources",
+   "weight": "15-20%",
+   "studyLinks": [
+    {
+     "title": "Features comparison: Azure SQL Database and Azure SQL Managed Instance",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison"
+    },
+    {
+     "title": "vCore purchasing model - Azure SQL Database",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-sql-database-vcore"
+    },
+    {
+     "title": "Overview of the Managed Instance link",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/managed-instance-link-feature-overview"
+    }
+   ]
+  },
+  {
+   "id": "secure",
+   "name": "Implement a secure environment",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "Configure and manage Microsoft Entra authentication with Azure SQL",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure"
+    },
+    {
+     "title": "Transparent data encryption for SQL Database and SQL Managed Instance",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview"
+    },
+    {
+     "title": "Always Encrypted",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine"
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "name": "Monitor, configure, and optimize database resources",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "Monitor performance by using the Query Store",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store"
+    },
+    {
+     "title": "Monitor performance by using DMVs",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-with-dmvs"
+    },
+    {
+     "title": "Automatic tuning in Azure SQL",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview"
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "name": "Configure and manage automation of tasks",
+   "weight": "15-20%",
+   "studyLinks": [
+    {
+     "title": "Elastic jobs in Azure SQL Database",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview"
+    },
+    {
+     "title": "SQL Agent jobs in Azure SQL Managed Instance",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/job-automation-managed-instance"
+    },
+    {
+     "title": "Quickstart: Create a single database by using Bicep",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-create-bicep-quickstart"
+    }
+   ]
+  },
+  {
+   "id": "hadr",
+   "name": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
+   "weight": "20-25%",
+   "studyLinks": [
+    {
+     "title": "Business continuity in Azure SQL Database",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview"
+    },
+    {
+     "title": "Failover groups overview and best practices - Azure SQL Database",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db"
+    },
+    {
+     "title": "Automated backups in Azure SQL Database",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "title": "Section 1",
+   "type": "standard"
+  },
+  {
+   "id": "case-fabrikam",
+   "title": "Case study: Fabrikam Logistics",
+   "type": "caseStudy",
+   "caseStudy": {
+    "title": "Fabrikam Logistics",
+    "tabs": [
+     {
+      "title": "Overview",
+      "content": "<h3>Overview</h3><p>Fabrikam Logistics is a freight and warehousing company headquartered in Rotterdam, with 40 warehouses across Europe. Fabrikam is closing its on-premises datacenter and moving all database workloads to Azure. West Europe is the primary Azure region and North Europe is the disaster recovery region.</p><p>Fabrikam uses a Microsoft Entra tenant named fabrikam.com.</p>"
+     },
+     {
+      "title": "Existing environment",
+      "content": "<h3>Existing environment</h3><ul><li><b>WMS:</b> an on-premises SQL Server 2019 Enterprise instance named SQLWMS01 hosts the 1.8-TB WMS database for the warehouse management system. WMS uses SQL Server Agent jobs, a CLR assembly and cross-database queries to a database named WMSArchive. WMS runs at compatibility level 150.</li><li><b>RoutePlanner:</b> a third-party route-planning application uses SQL Server 2022 on an Azure VM named SQLVM1 that runs Windows Server 2022. The vendor requires local administrator access to install its monitoring agent. SQLVM1 is registered with the SQL IaaS Agent extension and isn't part of a failover cluster.</li><li><b>Customer portal:</b> a web app uses an Azure SQL database named PortalDB on the logical server <b>sql-fab-weu</b> (West Europe, General Purpose, 8 vCores). A failover group named <b>fog-portal</b> replicates PortalDB to the logical server <b>sql-fab-neu</b> in North Europe.</li><li>The monitoring team are members of the Microsoft Entra group <b>SG-DBMonitoring</b>.</li></ul>"
+     },
+     {
+      "title": "Requirements",
+      "content": "<h3>Migration requirements</h3><ul><li>Migrate WMS to an Azure SQL Managed Instance named MI1 in the <b>Business Critical</b> service tier in West Europe.</li><li>Downtime during cutover must be less than five minutes.</li></ul><h3>Performance requirements</h3><ul><li>After migration, WMS must first run at its current compatibility level.</li><li>The database will later move to compatibility level 160. Plan regressions caused by the change must be detected by comparison with a captured baseline and corrected.</li></ul><h3>SQLVM1 requirements</h3><ul><li>Data files and transaction log files must be on separate Premium SSD data disks configured according to Microsoft best practices.</li><li>tempdb must be placed according to Microsoft best practices.</li><li>Windows and SQL Server updates must be installed automatically, only on Sundays between 01:00 and 04:00. Administrative effort must be minimized.</li></ul><h3>Security requirements</h3><ul><li>Members of SG-DBMonitoring must be able to read server-level performance DMVs for all databases on sql-fab-weu.</li><li>They must not be able to read table data or change any configuration. Follow the principle of least privilege.</li></ul><h3>Customer portal requirements</h3><ul><li>The web app's connection string must not change after a geo-failover.</li><li>A nightly reporting service must read from the geo-secondary copy of PortalDB.</li></ul>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series-zone",
+   "title": "Repeated-scenario questions",
+   "type": "repeatedScenario",
+   "scenario": {
+    "content": "<p>You have an Azure SQL database named db1 in the <b>Business Critical</b> service tier on a logical server in West Europe. db1 isn't zone redundant.</p><p>You need to ensure that db1 stays available with <b>no data loss</b> if a single availability zone in West Europe fails. Failover must be <b>automatic</b>, and application connection strings must not change. The solution must minimize cost.</p>"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "section": "main",
+   "domain": "plan",
+   "type": "single",
+   "stem": "<p>You are migrating an on-premises line-of-business database to Azure. The database uses SQL Server Agent jobs, CLR assemblies and cross-database queries that use three-part names to read a second database on the same instance.</p><p>You need to choose a target that supports these features without code changes. The solution must minimize administrative effort for patching, backups and high availability.</p><p>What should you use?</p>",
+   "options": [
+    "A single database in Azure SQL Database",
+    "Azure SQL Database Hyperscale",
+    "Azure SQL Managed Instance",
+    "SQL Server on an Azure virtual machine"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "SQL Database has no SQL Server Agent (it uses elastic jobs), no CLR and no three-part-name cross-database queries.",
+    "Hyperscale is a SQL Database tier and has the same feature gaps as other SQL Database tiers.",
+    "Correct: Managed Instance supports SQL Server Agent, CLR and cross-database queries, and it is a PaaS service with automated patching, backups and HA.",
+    "A SQL Server VM supports everything, but you must manage the OS, patching and HA yourself, which doesn't minimize administrative effort."
+   ],
+   "explanation": "<p>Azure SQL Managed Instance offers near-complete SQL Server instance compatibility, including <b>SQL Server Agent</b>, <b>CLR</b> and <b>cross-database (three-part name) queries</b>, as a platform-managed service. Azure SQL Database lacks these instance-scoped features. SQL Server on Azure VMs is compatible but is IaaS, so you keep responsibility for OS and SQL Server maintenance.</p>",
+   "reason": "Managed Instance provides instance-level features such as SQL Agent, CLR and cross-database queries as a managed PaaS service.",
+   "learn": {
+    "title": "Features comparison: Azure SQL Database and Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison#features-of-sql-database-and-sql-managed-instance"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Compare the deployment options along two axes: how much of the SQL Server <i>instance</i> surface (agent, assemblies, queries across databases) each one exposes, and who is responsible for patching and HA. Database-scoped PaaS offerings remove instance-level features; IaaS keeps all features but also keeps the maintenance work with you.</p>",
+    "links": [
+     {
+      "title": "Features comparison: Azure SQL Database and Azure SQL Managed Instance – Features of SQL Database and SQL Managed Instance",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison#features-of-sql-database-and-sql-managed-instance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "section": "main",
+   "domain": "plan",
+   "type": "single",
+   "stem": "<p>You plan to move a 60-TB OLTP database to Azure SQL Database. The database grows by about 5 TB per year. You need the target to support the database size, provide fast backups and restores regardless of size, and let you add read-only replicas for reporting.</p><p>Which service tier should you use?</p>",
+   "options": [
+    "Business Critical",
+    "General Purpose",
+    "Hyperscale",
+    "Premium (DTU) in an elastic pool"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Business Critical supports up to 4 TB of storage, far below 60 TB.",
+    "General Purpose also tops out at 4 TB.",
+    "Correct: Hyperscale supports databases up to 128 TB, uses snapshot-based backups, and supports HA replicas and up to 30 named replicas for read scale-out.",
+    "DTU Premium databases are limited to a few terabytes and elastic pools are for many small databases, not one very large one."
+   ],
+   "explanation": "<p>In the vCore model, General Purpose and Business Critical support up to 4 TB per database, while <b>Hyperscale</b> supports up to 128 TB. Hyperscale's architecture (page servers and snapshot backups) keeps backup and restore times largely independent of size, and you can add HA secondary replicas and named replicas for read scale-out.</p>",
+   "reason": "Only Hyperscale supports a 60-TB database that grows toward 80 TB, with fast restores and read replicas.",
+   "learn": {
+    "title": "What is the Hyperscale service tier?",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale#who-should-consider-the-hyperscale-service-tier"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Start with the maximum storage of each vCore tier: two of them share the same single-digit-terabyte ceiling. The remaining tier separates compute from storage, which is also why its backup and restore times don't scale with database size and why it can add many read replicas.</p>",
+    "links": [
+     {
+      "title": "vCore purchasing model - Azure SQL Database – Service tiers",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-sql-database-vcore#service-tiers"
+     },
+     {
+      "title": "What is the Hyperscale service tier? – Who should consider Hyperscale",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale#who-should-consider-the-hyperscale-service-tier"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q3",
+   "section": "main",
+   "domain": "plan",
+   "type": "match",
+   "stem": "<p>Contoso has several data platform requirements. Match each requirement to the most appropriate offering.</p><p>Each offering may be used once, more than once, or not at all.</p>",
+   "values": [
+    "SQL Server enabled by Azure Arc",
+    "SQL database in Microsoft Fabric",
+    "Azure SQL Database elastic pool",
+    "SQL Server on Azure Virtual Machines",
+    "Azure SQL Managed Instance"
+   ],
+   "targets": [
+    {
+     "text": "On-premises SQL Server 2019 servers must stay on-premises but be licensed pay-as-you-go through Azure and protected by Microsoft Defender for Cloud.",
+     "correct": 0
+    },
+    {
+     "text": "A new operational database for a translytical app must have its data replicated automatically into OneLake for analytics.",
+     "correct": 1
+    },
+    {
+     "text": "200 SaaS tenant databases each have low average usage with occasional, unpredictable spikes. Costs must be minimized.",
+     "correct": 2
+    },
+    {
+     "text": "A vendor application requires administrator access to the operating system of the database server to install an agent.",
+     "correct": 3
+    }
+   ],
+   "explanation": "<p><b>Azure Arc</b> projects on-premises SQL Server into Azure for pay-as-you-go licensing, Defender for Cloud, Purview and best practices assessment without moving it. <b>SQL database in Fabric</b> is based on Azure SQL Database and automatically replicates data to OneLake. <b>Elastic pools</b> share resources across many databases with low average and spiky use. Only <b>SQL Server on Azure VMs</b> gives OS-level access. Managed Instance isn't needed for any requirement.</p>",
+   "reason": "Arc for on-premises management and billing, Fabric SQL database for OneLake integration, elastic pool for many spiky databases, and a VM for OS access.",
+   "learn": {
+    "title": "SQL Server enabled by Azure Arc",
+    "url": "https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Ask where each workload must run and what it needs: staying on-premises but managed from Azure, landing data in an analytics lake without ETL, sharing compute across many small and spiky databases, or full control of the operating system. Only one offering hands you the operating system.</p>",
+    "links": [
+     {
+      "title": "SQL Server enabled by Azure Arc – Pay-as-you-go for SQL Server",
+      "url": "https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview#pay-as-you-go-for-sql-server"
+     },
+     {
+      "title": "SQL database in Microsoft Fabric – Why use SQL database in Fabric?",
+      "url": "https://learn.microsoft.com/en-us/fabric/database/sql/overview#why-use-sql-database-in-fabric"
+     },
+     {
+      "title": "Elastic pools in Azure SQL Database – When to consider an elastic pool",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview#when-to-consider-a-sql-database-elastic-pool"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q4",
+   "section": "main",
+   "domain": "plan",
+   "type": "dropdown",
+   "stem": "<p>You have an Azure SQL Database named SalesDB. You need to partition the <code>dbo.Orders</code> table by month on the <code>OrderDate</code> column. Each boundary value must be the <b>first day</b> of the partition that contains it.</p><p>How should you complete the Transact-SQL statements? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">CREATE PARTITION {{0}} pfOrderMonth (date)\n    AS RANGE {{1}} FOR VALUES ('2026-01-01', '2026-02-01', '2026-03-01');\n\nCREATE PARTITION {{2}} psOrderMonth\n    AS PARTITION pfOrderMonth ALL TO ([PRIMARY]);\n\nCREATE TABLE dbo.Orders (OrderId bigint NOT NULL, OrderDate date NOT NULL, Amount money NOT NULL)\n    ON psOrderMonth (OrderDate);</pre>",
+   "dropdowns": [
+    {
+     "label": "Object 1",
+     "options": [
+      "FUNCTION",
+      "SCHEME",
+      "TABLE"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Range type",
+     "options": [
+      "LEFT",
+      "RIGHT"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Object 2",
+     "options": [
+      "FUNCTION",
+      "SCHEME",
+      "FILEGROUP"
+     ],
+     "correct": 1
+    }
+   ],
+   "explanation": "<p>A <b>partition function</b> defines the boundaries, and a <b>partition scheme</b> maps the partitions to filegroups; the table is then created on the scheme. With <b>RANGE RIGHT</b> each boundary value belongs to the partition on its right, so '2026-02-01' is the first day of the February partition. LEFT is the default and would make each boundary the last value of the previous partition. In Azure SQL Database every partition must be on PRIMARY.</p>",
+   "reason": "Create a partition function with RANGE RIGHT for first-day boundaries, then a partition scheme that maps it to PRIMARY.",
+   "learn": {
+    "title": "Partitioned tables and indexes",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes#components-and-concepts"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Partitioning uses two objects in a fixed order: one defines <i>where</i> the boundaries are, the other defines <i>where</i> each partition is stored. For the range type, think about which side of the boundary the boundary value itself falls on, and what the default is if you don't say.</p>",
+    "links": [
+     {
+      "title": "Partitioned tables and indexes – Components and concepts",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes#components-and-concepts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q5",
+   "section": "main",
+   "domain": "plan",
+   "type": "single",
+   "stem": "<p>You manage a 3-TB fact table in Azure SQL Managed Instance. The table has a clustered columnstore index and is partitioned by year. Partitions older than three years are queried only a few times a year.</p><p>You need to minimize the storage used by the old partitions. The solution must not affect the current partitions.</p><p>What should you do?</p>",
+   "options": [
+    "Rebuild the old partitions with DATA_COMPRESSION = PAGE.",
+    "Rebuild the old partitions with DATA_COMPRESSION = COLUMNSTORE_ARCHIVE.",
+    "Rebuild the whole table with DATA_COMPRESSION = ROW.",
+    "Convert the rarely used columns to sparse columns."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "PAGE compression applies to rowstore tables and indexes, not to a clustered columnstore index.",
+    "Correct: archival compression applies extra XPRESS compression to columnstore data and can be set per partition for rarely accessed data.",
+    "ROW compression is a rowstore option, and rebuilding the whole table would also affect current partitions.",
+    "Sparse columns are incompatible with data compression and only save space for NULL values."
+   ],
+   "explanation": "<p>Columnstore tables support <b>COLUMNSTORE</b> and <b>COLUMNSTORE_ARCHIVE</b> compression. Archive compression further compresses the data with the XPRESS algorithm, trading CPU for storage, which suits data that is rarely accessed. Compression can be set per partition (<code>ALTER INDEX ... REBUILD PARTITION = ... WITH (DATA_COMPRESSION = COLUMNSTORE_ARCHIVE)</code>), so current partitions keep standard columnstore compression. ROW and PAGE apply to rowstore.</p>",
+   "reason": "Columnstore archive compression, applied only to the old partitions, minimizes storage for rarely queried columnstore data.",
+   "learn": {
+    "title": "Data compression",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/data-compression/data-compression#columnstore-and-columnstore-archive-compression"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Compression options depend on the storage format: rowstore and columnstore each have their own pair of settings. One of the columnstore settings is designed for cold data and trades CPU at query time for a smaller footprint. Compression can be applied per partition.</p>",
+    "links": [
+     {
+      "title": "Data compression – Columnstore and columnstore archive compression",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/data-compression/data-compression#columnstore-and-columnstore-archive-compression"
+     },
+     {
+      "title": "Data compression – Impact on partitioned tables and indexes",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/data-compression/data-compression#impact-on-partitioned-tables-and-indexes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q6",
+   "section": "main",
+   "domain": "plan",
+   "type": "single",
+   "stem": "<p>You need to migrate a 400-GB database from SQL Server 2019 on-premises to a single database in Azure SQL Database. The application can be offline for no more than 10 minutes during cutover.</p><p>Which migration method should you use?</p>",
+   "options": [
+    "Azure Database Migration Service in offline mode",
+    "Log Replay Service (LRS)",
+    "Transactional replication with the Azure SQL database as a push subscriber",
+    "Export a BACPAC file and import it by using SqlPackage"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "The DMS path to Azure SQL Database is offline: the source must be unavailable for the whole data copy, which takes far longer than 10 minutes for 400 GB.",
+    "LRS restores native backups and is available only for Azure SQL Managed Instance.",
+    "Correct: transactional replication keeps the Azure SQL database in sync while the source stays online, so cutover only needs a short stop of the application.",
+    "BACPAC export and import is an offline method; the application must stay offline for the whole export and import."
+   ],
+   "explanation": "<p>For SQL Server to <b>Azure SQL Database</b>, the documented online (minimal-downtime) method is <b>transactional replication</b>, with Azure SQL Database configured as a push subscriber. BACPAC/BCP and DMS are offline for this target, and Log Replay Service and the Managed Instance link target only SQL Managed Instance.</p>",
+   "reason": "Transactional replication is the online method to Azure SQL Database and keeps cutover downtime to minutes.",
+   "learn": {
+    "title": "Features comparison: Azure SQL Database and Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison#migration-methods"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Separate offline methods (copy once while the app is down) from online methods (keep the target synchronized, then switch). Also check which methods can target a <i>single database</i> rather than a managed instance: tools based on restoring native backups need an instance.</p>",
+    "links": [
+     {
+      "title": "Features comparison: Azure SQL Database and Azure SQL Managed Instance – Migration methods",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison#migration-methods"
+     },
+     {
+      "title": "Migration guide: SQL Server to Azure SQL Database – Migrate",
+      "url": "https://learn.microsoft.com/en-us/data-migration/sql-server/database/guide#migrate"
+     },
+     {
+      "title": "What is Azure Database Migration Service? – Compare versions",
+      "url": "https://learn.microsoft.com/en-us/azure/dms/dms-overview#compare-versions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q7",
+   "section": "main",
+   "domain": "plan",
+   "type": "sequence",
+   "stem": "<p>You are migrating a 2-TB SQL Server 2017 database named Billing to Azure SQL Managed Instance by using Log Replay Service (LRS). Users must keep working on the source until the planned cutover.</p><p>Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Create a blob container in an Azure Storage account and generate a SAS token for it.",
+    "Back up the database (full, then differential and log backups) with CHECKSUM to the blob container.",
+    "Start LRS in continuous mode by running Start-AzSqlInstanceDatabaseLogReplay.",
+    "Stop the application workload and take a final log backup to the container.",
+    "Complete the migration by running Complete-AzSqlInstanceDatabaseLogReplay with the last backup file name.",
+    "Export a BACPAC file of Billing and upload it to the container.",
+    "Run RESTORE DATABASE Billing FROM URL WITH NORECOVERY on the managed instance."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "<p>LRS is based on log-shipping technology: you place full, differential and log backups in Azure Blob Storage, start LRS (continuous mode for an active workload), keep uploading log backups, then stop the workload, take a final log backup and run the <b>complete</b> (cutover) command. A BACPAC isn't a native backup, and Managed Instance's <code>RESTORE FROM URL</code> doesn't support WITH options such as NORECOVERY, which is why LRS exists.</p>",
+   "reason": "Stage backups in Blob Storage, start LRS in continuous mode, take a final log backup, then complete the cutover.",
+   "learn": {
+    "title": "Log Replay Service (LRS) for Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/log-replay-service-overview#how-lrs-works"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>LRS replays native SQL Server backups that it reads from Azure Blob Storage, so storage and backups come before the service is started. Continuous mode keeps restoring new log backups until you explicitly trigger cutover, which should happen only after the last changes have been captured.</p>",
+    "links": [
+     {
+      "title": "Log Replay Service (LRS) for Azure SQL Managed Instance – How LRS works",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/log-replay-service-overview#how-lrs-works"
+     },
+     {
+      "title": "Log Replay Service (LRS) for Azure SQL Managed Instance – Autocomplete vs. continuous mode",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/log-replay-service-overview#autocomplete-vs-continuous-mode-migration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "section": "main",
+   "domain": "plan",
+   "type": "yesno",
+   "stem": "<p>You manage two Azure SQL Managed Instances, MI1 and MI2. You plan to use the database copy and move feature to relocate databases between them.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "When a move operation completes, the source database on MI1 is dropped.",
+     "correct": true
+    },
+    {
+     "text": "MI2 can be in a different Azure region from MI1.",
+     "correct": false
+    },
+    {
+     "text": "After seeding finishes, the operation is canceled automatically if you don't complete it within 24 hours.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Copy and move are online operations based on Always On availability group technology. A copy leaves the source online; a move drops the source once completed. Both instances must be in the <b>same Azure region</b> (subscriptions can differ within the same tenant). After seeding you have <b>24 hours</b> to complete the operation, otherwise it's canceled and the destination database is dropped.</p>",
+   "reason": "Move drops the source, both instances must be in the same region, and you must complete within 24 hours.",
+   "learn": {
+    "title": "Copy or move a database - Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/database-copy-move-how-to#workflow"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>This feature uses availability group technology to seed the database while the source stays online; you then make an explicit decision to finish. Think about the difference between copying and moving, the regional scope of the feature, and what happens if nobody finishes the operation.</p>",
+    "links": [
+     {
+      "title": "Copy or move a database - Azure SQL Managed Instance – Workflow",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/database-copy-move-how-to#workflow"
+     },
+     {
+      "title": "Copy or move a database - Azure SQL Managed Instance – Limitations",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/database-copy-move-how-to#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q9",
+   "section": "main",
+   "domain": "secure",
+   "type": "dropdown",
+   "stem": "<p>You have an Azure SQL database named HRDB. A Microsoft Entra administrator is configured for the logical server. You need to give the members of the Microsoft Entra group <b>HR-Analysts</b> read-only access to all tables in HRDB. The solution must not create a login in the master database and must follow the principle of least privilege.</p><p>How should you complete the Transact-SQL statements? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">-- Run in HRDB\nCREATE USER [HR-Analysts] {{0}};\nALTER ROLE {{1}} ADD MEMBER [HR-Analysts];</pre>",
+   "dropdowns": [
+    {
+     "label": "User source",
+     "options": [
+      "FROM EXTERNAL PROVIDER",
+      "FROM LOGIN [HR-Analysts]",
+      "WITH PASSWORD = 'P@ssw0rd!'",
+      "WITHOUT LOGIN"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Role",
+     "options": [
+      "db_datareader",
+      "db_ddladmin",
+      "db_owner",
+      "db_securityadmin"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p><code>CREATE USER [name] FROM EXTERNAL PROVIDER</code> creates a <b>contained database user</b> mapped to a Microsoft Entra principal, so no login in master is needed. <code>FROM LOGIN</code> requires a server login, <code>WITH PASSWORD</code> creates a SQL-authenticated contained user, and <code>WITHOUT LOGIN</code> creates a user that can't connect. <b>db_datareader</b> reads all user tables; the other roles grant DDL, full control or permission management.</p>",
+   "reason": "A contained user FROM EXTERNAL PROVIDER plus db_datareader gives the Entra group read-only access without a master login.",
+   "learn": {
+    "title": "Configure and manage Microsoft Entra authentication with Azure SQL",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure#create-microsoft-entra-principals-in-sql"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Microsoft Entra identities can be added either as server logins or directly as contained database users; the contained form names the identity provider rather than a login. For least privilege, pick the fixed role whose only purpose is reading data in all user tables.</p>",
+    "links": [
+     {
+      "title": "Configure and manage Microsoft Entra authentication with Azure SQL – Create Microsoft Entra principals in SQL",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure#create-microsoft-entra-principals-in-sql"
+     },
+     {
+      "title": "Database-level roles – Fixed database roles",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles#fixed-database-roles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q10",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>Your Azure SQL Database logical server has a system-assigned managed identity and a Microsoft Entra administrator. When the administrator runs <code>CREATE USER [app-billing] FROM EXTERNAL PROVIDER;</code> for the service principal of an application, the statement fails because the principal can't be resolved in Microsoft Entra ID.</p><p>You need to resolve the issue. The solution must follow the principle of least privilege.</p><p>What should you do?</p>",
+   "options": [
+    "Add the Microsoft Entra administrator to the Directory Readers role.",
+    "Grant the Application.Read.All Microsoft Graph permission to the server's managed identity.",
+    "Assign the Directory Readers role to the server's managed identity.",
+    "Enable Microsoft Entra-only authentication on the server."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "The lookup is performed by the server identity, not by the administrator's account.",
+    "Correct: Azure SQL Database supports fine-grained Graph permissions on the server identity, and Application.Read.All is the minimum needed to create users for service principals and managed identities.",
+    "Directory Readers works, but it is a broader role than the single Graph permission required.",
+    "Entra-only authentication disables SQL authentication; it doesn't give the server permission to read Entra ID."
+   ],
+   "explanation": "<p>To create users for Microsoft Entra principals, the <b>server identity</b> must be able to query Microsoft Graph. SQL Database supports assigning fine-grained permissions directly: <b>User.Read.All</b> for users, <b>GroupMember.Read.All</b> for groups and <b>Application.Read.All</b> for service principals and managed identities. The Directory Readers role also works but is broader.</p>",
+   "reason": "The server identity needs Microsoft Graph permission to read applications; Application.Read.All is the least-privilege fix.",
+   "learn": {
+    "title": "Configure and manage Microsoft Entra authentication with Azure SQL",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure#assign-microsoft-graph-permissions"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>When SQL resolves an Entra name it calls Microsoft Graph using the logical server's own identity, not the identity of the person running the statement. Graph has separate read permissions for users, groups and applications, and there is also a broad directory role that covers all of them.</p>",
+    "links": [
+     {
+      "title": "Configure and manage Microsoft Entra authentication with Azure SQL – Assign Microsoft Graph permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure#assign-microsoft-graph-permissions"
+     },
+     {
+      "title": "Microsoft Entra authentication for Azure SQL",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "section": "main",
+   "domain": "secure",
+   "type": "multi",
+   "stem": "<p>You need to configure transparent data encryption (TDE) for an Azure SQL Database logical server to use a customer-managed key stored in an existing Azure Key Vault named kv1. The vault uses access policies. Soft-delete is enabled on kv1.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Enable purge protection on kv1.",
+    "Grant the server's managed identity the get, wrapKey and unwrapKey key permissions on kv1.",
+    "Grant your own account the encrypt and decrypt key permissions on kv1.",
+    "Run ALTER DATABASE ENCRYPTION KEY in each database to switch the protector to the Key Vault key.",
+    "Disable soft-delete on kv1 so that compromised keys can be removed immediately."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: soft-delete and purge protection must both be enabled on the key vault.",
+    "Correct: the server identity uses get to read the key and wrapKey/unwrapKey to protect and unprotect the database encryption key.",
+    "The server, not an administrator account, accesses the key at run time.",
+    "You can't switch the TDE protector to a Key Vault key by using T-SQL; you set it at the server (or database) level through Azure.",
+    "Soft-delete is required, and it can't be disabled once enabled on new vaults."
+   ],
+   "explanation": "<p>Customer-managed TDE requires a key vault with <b>soft-delete and purge protection</b>, and the server (or database) identity needs <b>get, wrapKey and unwrapKey</b> (or the Key Vault Crypto Service Encryption User role with RBAC). The protector is set by using the portal, PowerShell, CLI or REST, not T-SQL. If key access is lost, databases become inaccessible.</p>",
+   "reason": "Key Vault needs purge protection, and the server identity needs get, wrapKey and unwrapKey on the key.",
+   "learn": {
+    "title": "Azure SQL TDE with customer-managed key",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-byok-overview#requirements-to-configure-customer-managed-tde"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>With customer-managed TDE the logical server itself wraps and unwraps the database encryption key by calling Key Vault, so think about which identity needs key permissions and which three operations it performs. Also think about vault-level protections that stop a key from being permanently destroyed by accident.</p>",
+    "links": [
+     {
+      "title": "Azure SQL TDE with customer-managed key – Requirements to configure customer-managed TDE",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-byok-overview#requirements-to-configure-customer-managed-tde"
+     },
+     {
+      "title": "Transparent data encryption for SQL Database and SQL Managed Instance – Customer-managed TDE",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview#customer-managed-transparent-data-encryption---bring-your-own-key"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You have an Azure SQL database that stores customer records. The <code>TaxId</code> column must be protected so that database administrators and cloud operators can never see plaintext values. The support application must be able to search for customers by using <code>WHERE TaxId LIKE '%1234'</code>.</p><p>What should you implement?</p>",
+   "options": [
+    "Always Encrypted with deterministic encryption on TaxId",
+    "Dynamic data masking with the partial() function on TaxId",
+    "Transparent data encryption with a customer-managed key",
+    "Always Encrypted with secure enclaves and randomized encryption on TaxId"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Deterministic encryption supports equality lookups, joins and grouping, but not pattern matching with LIKE.",
+    "Masking only hides values in query results; administrators and db_owner members still see the data.",
+    "TDE encrypts data at rest; anyone who can query the database sees plaintext.",
+    "Correct: secure enclaves let the server evaluate LIKE and range comparisons on enclave-enabled columns that use randomized encryption, while keys stay out of reach of administrators."
+   ],
+   "explanation": "<p>Always Encrypted keeps keys on the client side, so DBAs can't see plaintext. Without enclaves, <b>deterministic</b> encryption allows only equality operations and <b>randomized</b> allows none. <b>Secure enclaves</b> add pattern matching (LIKE), comparison operators and in-place encryption; these operations require randomized encryption on enclave-enabled keys. TDE and masking don't protect data from privileged database users.</p>",
+   "reason": "Only Always Encrypted with secure enclaves (randomized) supports LIKE on encrypted data while hiding it from administrators.",
+   "learn": {
+    "title": "Always Encrypted with secure enclaves",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-enclaves"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Two requirements pull in opposite directions: the database engine must <i>not</i> be able to read the data, yet it must evaluate a pattern-matching predicate. Consider what kinds of computation are possible on ciphertext alone, and which technology lets the server compute on protected data inside a trusted memory region.</p>",
+    "links": [
+     {
+      "title": "Always Encrypted – Configure Always Encrypted",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#configure-always-encrypted"
+     },
+     {
+      "title": "Always Encrypted with secure enclaves – Supported enclave technologies",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-enclaves#supported-enclave-technologies"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q13",
+   "section": "main",
+   "domain": "secure",
+   "type": "yesno",
+   "stem": "<p>You configure dynamic data masking on the <code>Email</code> and <code>Phone</code> columns of a table in Azure SQL Database.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "Members of the db_owner role see the original, unmasked values.",
+     "correct": true
+    },
+    {
+     "text": "You can grant the UNMASK permission on the Email column only.",
+     "correct": true
+    },
+    {
+     "text": "Dynamic data masking encrypts the column values so they can't be read from database backups.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p>Dynamic data masking is a presentation-layer feature: it changes query results for non-privileged users and doesn't change stored data. Administrators such as the server admin, the Microsoft Entra admin and <b>db_owner</b> members always see unmasked values. <b>UNMASK</b> can be granted at database, schema, table or <b>column</b> level. Masking isn't encryption.</p>",
+   "reason": "Masking hides values from non-privileged users only, UNMASK can be column-level, and stored data isn't encrypted.",
+   "learn": {
+    "title": "Dynamic data masking",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/dynamic-data-masking-overview#permissions"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Dynamic data masking rewrites what a query <i>returns</i>; it doesn't touch what is <i>stored</i>. Think about which principals bypass it by design, and how granular the permission that reveals data can be.</p>",
+    "links": [
+     {
+      "title": "Dynamic data masking – Dynamic data masking basics",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/dynamic-data-masking-overview#dynamic-data-masking-basics"
+     },
+     {
+      "title": "Dynamic data masking – Granular permission example",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/dynamic-data-masking-overview#granular-permission-example"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q14",
+   "section": "main",
+   "domain": "secure",
+   "type": "dropdown",
+   "stem": "<p>A multitenant app connects to an Azure SQL database by using a single application user. After opening a connection, the app runs <code>EXEC sp_set_session_context @key = N'TenantId', @value = @tid, @read_only = 1;</code></p><p>You need to implement row-level security on <code>dbo.Orders</code> so that:</p><ul><li>Queries silently return only rows for the current tenant.</li><li>The app can't insert rows for a different tenant.</li></ul><p>How should you complete the Transact-SQL statements? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">CREATE FUNCTION Security.fn_tenant(@TenantId int)\n    RETURNS TABLE\n    WITH {{0}}\nAS RETURN SELECT 1 AS fn_result\n    WHERE @TenantId = CAST({{1}}(N'TenantId') AS int);\nGO\nCREATE SECURITY POLICY Security.TenantPolicy\n    ADD {{2}} PREDICATE Security.fn_tenant(TenantId) ON dbo.Orders,\n    ADD BLOCK PREDICATE Security.fn_tenant(TenantId) ON dbo.Orders {{3}}\n    WITH (STATE = ON);</pre>",
+   "dropdowns": [
+    {
+     "label": "Function option",
+     "options": [
+      "SCHEMABINDING",
+      "ENCRYPTION",
+      "RECOMPILE",
+      "EXECUTE AS OWNER"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Context function",
+     "options": [
+      "SESSION_CONTEXT",
+      "CONTEXT_INFO",
+      "USER_NAME",
+      "SUSER_SNAME"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Predicate type",
+     "options": [
+      "FILTER",
+      "BLOCK",
+      "MASK"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Block operation",
+     "options": [
+      "AFTER INSERT",
+      "BEFORE DELETE",
+      "BEFORE UPDATE"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>RLS predicates are inline table-valued functions, normally created <b>WITH SCHEMABINDING</b>. Because all tenants share one database user, the predicate reads the tenant from <b>SESSION_CONTEXT(N'TenantId')</b>; USER_NAME() would be the same for every tenant. A <b>FILTER</b> predicate silently filters reads, and a <b>BLOCK</b> predicate <b>AFTER INSERT</b> rejects inserted rows that would violate the predicate.</p>",
+   "reason": "Use a schema-bound function on SESSION_CONTEXT, a FILTER predicate for reads and a BLOCK predicate AFTER INSERT for writes.",
+   "learn": {
+    "title": "Row-level security",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security#description"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Row-level security has two kinds of predicate: one hides rows from reads, the other rejects writes, and each write predicate is tied to a specific operation and timing. With a shared application user, the tenant identity can't come from the database user name; it must come from a value the app sets on the connection.</p>",
+    "links": [
+     {
+      "title": "Row-level security – Description",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security#description"
+     },
+     {
+      "title": "Row-level security – Examples",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security#examples"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q15",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>A logical server in Azure SQL Database hosts two databases, DB1 and DB2. A partner connects from the public IP address 203.0.113.25.</p><p>You need to let the partner connect to DB1 only. The partner must not reach DB2.</p><p>What should you do?</p>",
+   "options": [
+    "Run sp_set_firewall_rule in the master database.",
+    "Enable Allow Azure services and resources to access this server.",
+    "Add a virtual network rule for the partner's network.",
+    "Run sp_set_database_firewall_rule in DB1."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "A server-level rule allows the address to reach every database on the server, including DB2.",
+    "This setting allows Azure resources (including other customers') and doesn't apply to an external public IP.",
+    "Virtual network rules apply to Azure virtual network subnets with service endpoints, not to an external partner's public IP.",
+    "Correct: a database-level IP firewall rule is stored in DB1 and grants access to that database only."
+   ],
+   "explanation": "<p>Server-level IP rules (in master) grant access to all databases on the server. <b>Database-level IP firewall rules</b>, created with <code>sp_set_database_firewall_rule</code> inside the database, grant access only to that database, and they are evaluated first. VNet rules are for Azure subnets.</p>",
+   "reason": "A database-level IP firewall rule in DB1 scopes the partner's access to that database only.",
+   "learn": {
+    "title": "Azure SQL Database IP firewall rules",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure#server-level-versus-database-level-ip-firewall-rules"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Azure SQL Database has IP firewall rules at two scopes. One is stored in master and applies to everything on the logical server; the other is stored inside a single database and is checked first for connections to that database.</p>",
+    "links": [
+     {
+      "title": "Azure SQL Database IP firewall rules – Server-level versus database-level IP firewall rules",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure#server-level-versus-database-level-ip-firewall-rules"
+     },
+     {
+      "title": "Azure SQL Database IP firewall rules – How the firewall works",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure#how-the-firewall-works"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "section": "main",
+   "domain": "secure",
+   "type": "multi",
+   "stem": "<p>Your company connects its on-premises network to an Azure virtual network named VNet1 by using ExpressRoute private peering. You have an Azure SQL Database logical server named sql1.</p><p>You need to ensure that on-premises applications connect to sql1 over a private IP address and that sql1 can't be reached from the internet.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Create a virtual network service endpoint for Microsoft.Sql on a VNet1 subnet and add a virtual network rule.",
+    "Create a private endpoint for sql1 in a VNet1 subnet.",
+    "Add a server-level IP firewall rule for the on-premises public IP range.",
+    "Set Allow Azure services and resources to access this server to Yes.",
+    "Set public network access for sql1 to Deny."
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Service endpoints and VNet rules don't apply to traffic from on-premises over ExpressRoute or VPN, and the server keeps a public endpoint.",
+    "Correct: a private endpoint gives sql1 a private IP address in VNet1 that on-premises clients reach over ExpressRoute private peering.",
+    "An IP rule allows traffic over the public endpoint, which is the opposite of the requirement.",
+    "This opens the public endpoint to Azure resources, including those of other customers.",
+    "Correct: public network access isn't denied by default; denying it blocks connections through the public endpoint."
+   ],
+   "explanation": "<p>Azure Private Link gives the logical server a <b>private IP address</b> in a VNet subnet that is reachable from peered networks and from on-premises over ExpressRoute private peering or VPN. Creating the endpoint doesn't block public access; you must also select <b>Deny public network access</b>. Virtual network rules don't cover on-premises traffic.</p>",
+   "reason": "A private endpoint provides the private IP, and denying public network access removes internet reachability.",
+   "learn": {
+    "title": "Azure Private Link for Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/private-endpoint-overview#on-premises-connectivity-over-private-peering"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Of the two VNet integration options for Azure SQL Database, only one gives the server an IP address inside your network that on-premises routes can reach; the other only identifies traffic coming from Azure subnets. Adding private connectivity doesn't automatically close the public door.</p>",
+    "links": [
+     {
+      "title": "Azure Private Link for Azure SQL Database – Disable public access to your logical server",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/private-endpoint-overview#disable-public-access-to-your-logical-server"
+     },
+     {
+      "title": "Virtual network service endpoints and rules for Azure SQL Database – Limitations of virtual network rules",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/vnet-service-endpoint-rule-overview#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You are designing an audit table in Azure SQL Database for regulatory evidence. Rows are only ever inserted; updates and deletes must be impossible. Auditors must be able to cryptographically verify that no row has been tampered with.</p><p>What should you create?</p>",
+   "options": [
+    "A system-versioned temporal table",
+    "An updatable ledger table",
+    "An append-only ledger table",
+    "A table with change data capture enabled"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Temporal tables keep row history but provide no cryptographic tamper evidence.",
+    "Updatable ledger tables allow updates and deletes and keep history; the requirement forbids changes.",
+    "Correct: append-only ledger tables allow only inserts and are protected by ledger's cryptographic hashes and digests.",
+    "CDC captures changes for downstream processing; it doesn't prevent changes or prove integrity."
+   ],
+   "explanation": "<p>Ledger provides tamper evidence by hashing transactions into a chain whose digests can be stored in immutable storage or Azure Confidential Ledger. <b>Append-only ledger tables</b> allow only INSERT, which suits logs and audit records; <b>updatable ledger tables</b> allow updates and deletes and keep a history table.</p>",
+   "reason": "An append-only ledger table blocks updates and deletes and provides cryptographic tamper evidence.",
+   "learn": {
+    "title": "Ledger overview",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview#how-it-works"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Ledger comes in two table flavors that differ in which DML they allow. Match the flavor to a workload where history is never rewritten, and remember that other history features don't provide cryptographic verification.</p>",
+    "links": [
+     {
+      "title": "Ledger overview – How it works",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview#how-it-works"
+     },
+     {
+      "title": "Ledger overview – Use cases for ledger",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview#use-cases-for-ledger"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "section": "main",
+   "domain": "secure",
+   "type": "match",
+   "stem": "<p>You manage an Azure SQL database that contains personal and financial data. Match each requirement to the feature you should use.</p><p>Each feature may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Data Discovery & Classification",
+    "Change tracking",
+    "Change data capture (CDC)",
+    "Auditing",
+    "Dynamic data masking",
+    "Ledger"
+   ],
+   "targets": [
+    {
+     "text": "Label sensitive columns with a sensitivity label and information type, and report which sensitive columns queries return.",
+     "correct": 0
+    },
+    {
+     "text": "A mobile sync service must learn which rows changed since its last sync; it doesn't need the old values.",
+     "correct": 1
+    },
+    {
+     "text": "A downstream data warehouse needs every change, including intermediate values of each changed row.",
+     "correct": 2
+    },
+    {
+     "text": "Database events, such as logins and queries, must be written to a Log Analytics workspace.",
+     "correct": 3
+    }
+   ],
+   "explanation": "<p><b>Data Discovery & Classification</b> applies labels and information types, and the audit log records sensitive data returned. <b>Change tracking</b> records only that a row changed, which is ideal for sync. <b>CDC</b> captures the changed data values, including intermediate changes. <b>Auditing</b> writes database events to Azure Storage, Log Analytics or Event Hubs. Masking and ledger aren't needed.</p>",
+   "reason": "Classification labels data, change tracking flags changed rows, CDC captures values, and auditing logs events to Log Analytics.",
+   "learn": {
+    "title": "Data Discovery & Classification",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/data-discovery-and-classification-overview"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Two of the features both track data changes but differ in depth: one records only <i>that</i> a row changed, the other records <i>what</i> it changed from and to. Another feature attaches sensitivity metadata to columns, and another writes database events to an Azure destination.</p>",
+    "links": [
+     {
+      "title": "Data Discovery & Classification – Manage classifications",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/data-discovery-and-classification-overview#manage-classifications"
+     },
+     {
+      "title": "About change tracking – How change tracking works",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-tracking-sql-server#how-change-tracking-works"
+     },
+     {
+      "title": "Auditing for Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "section": "main",
+   "domain": "secure",
+   "type": "multi",
+   "stem": "<p>You have an Azure VM that runs SQL Server 2022 on Windows Server. The VM isn't joined to any domain. You need to enable Microsoft Entra authentication for the SQL Server instance.</p><p>Which two prerequisites must be in place? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Register the VM with the SQL IaaS Agent extension.",
+    "Join the VM to an Active Directory Domain Services domain.",
+    "Deploy Microsoft Entra Domain Services in the VM's virtual network.",
+    "Assign a managed identity to the VM and grant it the required Microsoft Graph permissions.",
+    "Upgrade SQL Server to Enterprise edition."
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: Microsoft Entra authentication is enabled for the instance through the SQL IaaS Agent extension.",
+    "Domain join is needed for Windows authentication, not for Microsoft Entra authentication.",
+    "Entra Domain Services isn't required.",
+    "Correct: SQL Server uses a system-assigned or user-assigned managed identity with User.Read.All, GroupMember.Read.All and Application.Read.All (or Directory Readers) to query Microsoft Graph.",
+    "Microsoft Entra authentication isn't limited to Enterprise edition."
+   ],
+   "explanation": "<p>To enable Microsoft Entra authentication on SQL Server on Azure VMs you need SQL Server 2022 or later, the VM registered with the <b>SQL IaaS Agent extension</b>, and a <b>managed identity</b> in the same tenant with Microsoft Graph read permissions (or the Directory Readers role). No domain join is required.</p>",
+   "reason": "Entra authentication on a SQL VM is enabled through the SQL IaaS Agent extension and uses a managed identity with Graph permissions.",
+   "learn": {
+    "title": "Enable Microsoft Entra authentication for SQL Server on Azure VMs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/configure-azure-ad-authentication-for-sql-vm#prerequisites"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>On Azure VMs, the Azure-side management component for SQL Server is what switches Entra authentication on. Like Azure SQL Database, the instance needs an identity of its own that can look up users and groups in Microsoft Entra ID. Domain services aren't part of this model.</p>",
+    "links": [
+     {
+      "title": "Enable Microsoft Entra authentication for SQL Server on Azure VMs – Prerequisites",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/configure-azure-ad-authentication-for-sql-vm#prerequisites"
+     },
+     {
+      "title": "Enable Microsoft Entra authentication for SQL Server on Azure VMs – Grant permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/configure-azure-ad-authentication-for-sql-vm#grant-permissions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q20",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>Users report that an Azure SQL database was slow for about 10 minutes, starting 20 minutes ago. You need to review CPU, data I/O and log write utilization for that period at the finest available granularity.</p><p>Which object should you query?</p>",
+   "options": [
+    "sys.dm_db_resource_stats in the user database",
+    "sys.resource_stats in the master database",
+    "sys.dm_os_wait_stats in the user database",
+    "sys.dm_exec_query_stats in the user database"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: it records resource use every 15 seconds and keeps about one hour of data, which covers the incident window.",
+    "sys.resource_stats aggregates at 5-minute intervals (kept about 14 days), which is coarser than needed.",
+    "Wait statistics show what sessions waited on, not resource utilization percentages over time.",
+    "Query statistics are cumulative per cached plan and don't show utilization over time."
+   ],
+   "explanation": "<p><b>sys.dm_db_resource_stats</b> returns CPU, data I/O, log write and memory percentages in <b>15-second</b> intervals for roughly the last hour. <b>sys.resource_stats</b> in master keeps about 14 days of data at 5-minute granularity, useful for longer trends.</p>",
+   "reason": "sys.dm_db_resource_stats gives 15-second resource usage for about the last hour.",
+   "learn": {
+    "title": "Monitor performance by using DMVs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-with-dmvs#monitor-resource-use"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Azure SQL Database exposes two resource-usage views with different trade-offs: one is fine-grained but short-lived and lives in the user database, the other is coarse but keeps about two weeks of history in master. The incident happened recently and was short.</p>",
+    "links": [
+     {
+      "title": "Monitor performance by using DMVs – Monitor resource use",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-with-dmvs#monitor-resource-use"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q21",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>Users of an Azure SQL database report that order updates hang. You run a query that joins <code>sys.dm_exec_sessions</code> and <code>sys.dm_exec_requests</code>. The output is shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>Which session is the head of the blocking chain?</p>",
+   "options": [
+    "Session 81",
+    "Session 85",
+    "Session 72",
+    "Session 90"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Session 81 is itself blocked by session 72, so it's in the middle of the chain.",
+    "Session 85 is waiting on session 81 and is at the end of the chain.",
+    "Correct: session 72 blocks others, isn't blocked itself, and is sleeping with an open transaction, which typically means an uncommitted transaction left open by the app.",
+    "Session 90 is running and isn't involved in the blocking chain."
+   ],
+   "explanation": "<p>Follow <code>blocking_session_id</code>: 85 waits on 81, and 81 waits on 72. Session 72 has <code>blocking_session_id</code> 0, so it's the <b>head blocker</b>. A sleeping session with <code>open_transaction_count</code> greater than 0 usually indicates an application that didn't commit or roll back. Fix the app's transaction handling, or, as a last resort, end the session with <code>KILL</code>.</p>",
+   "reason": "Session 72 isn't blocked but blocks 81, which in turn blocks 85, so it heads the chain.",
+   "learn": {
+    "title": "Understand and resolve blocking problems",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/understand-resolve-blocking#gather-information-from-dmvs"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A blocking chain is read by following the blocking-session column from waiter to holder until you reach a session that is not waiting on anyone but appears as a blocker. Such a session may not even be executing; a session that is idle but still holds an open transaction keeps its locks.</p>",
+    "links": [
+     {
+      "title": "Understand and resolve blocking problems – Understand blocking",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/understand-resolve-blocking#understand-blocking"
+     },
+     {
+      "title": "Understand and resolve blocking problems – Gather information from DMVs",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/understand-resolve-blocking#gather-information-from-dmvs"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Blocking query output",
+     "type": "html",
+     "content": "<table><thead><tr><th>session_id</th><th>status</th><th>blocking_session_id</th><th>wait_type</th><th>wait_time_ms</th><th>command</th><th>open_transaction_count</th></tr></thead><tbody><tr><td>72</td><td>sleeping</td><td>0</td><td>NULL</td><td>0</td><td>AWAITING COMMAND</td><td>1</td></tr><tr><td>81</td><td>suspended</td><td>72</td><td>LCK_M_U</td><td>48210</td><td>UPDATE</td><td>1</td></tr><tr><td>85</td><td>suspended</td><td>81</td><td>LCK_M_U</td><td>31044</td><td>UPDATE</td><td>1</td></tr><tr><td>90</td><td>running</td><td>0</td><td>NULL</td><td>0</td><td>SELECT</td><td>0</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "section": "main",
+   "domain": "monitor",
+   "type": "multi",
+   "stem": "<p>Query Store on an Azure SQL database stopped capturing new queries. You run a query against <code>sys.database_query_store_options</code>. The output is shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>You need Query Store to resume capturing data and prevent the issue from recurring soon.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Increase MAX_STORAGE_SIZE_MB.",
+    "Set QUERY_CAPTURE_MODE to ALL.",
+    "Set OPERATION_MODE to READ_WRITE.",
+    "Disable automatic tuning for the database.",
+    "Set the database compatibility level to 160."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: readonly_reason 65536 means the size quota was reached; raising the maximum size gives Query Store room to grow.",
+    "Capturing all queries stores more data and fills the quota faster; AUTO filters out insignificant ad hoc queries.",
+    "Correct: after freeing or adding space, you set the operation mode back to READ_WRITE so capture resumes.",
+    "Automatic tuning relies on Query Store data but isn't why Query Store became read-only.",
+    "Compatibility level doesn't affect the Query Store storage quota."
+   ],
+   "explanation": "<p>When Query Store reaches <b>MAX_STORAGE_SIZE_MB</b> it switches to READ_ONLY and reports <code>readonly_reason = 65536</code>. Increase the maximum size (and/or clear old data), then run <code>ALTER DATABASE ... SET QUERY_STORE (OPERATION_MODE = READ_WRITE)</code>. Keeping <code>QUERY_CAPTURE_MODE = AUTO</code> limits growth.</p>",
+   "reason": "The size quota was reached, so raise MAX_STORAGE_SIZE_MB and set OPERATION_MODE back to READ_WRITE.",
+   "learn": {
+    "title": "Best practices for monitoring workloads with Query Store",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/best-practice-with-the-query-store#verify-that-query-store-collects-query-data-continuously"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Compare the desired state with the actual state, then decode the read-only reason and compare current size with the configured limit. Query Store doesn't automatically switch back after it goes read-only; you must address the cause and then explicitly change the mode.</p>",
+    "links": [
+     {
+      "title": "Best practices for monitoring workloads with Query Store – Verify that Query Store collects query data continuously",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/best-practice-with-the-query-store#verify-that-query-store-collects-query-data-continuously"
+     },
+     {
+      "title": "Monitor performance by using the Query Store – Configuration options",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store#configuration-options"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "sys.database_query_store_options",
+     "type": "html",
+     "content": "<table><thead><tr><th>desired_state_desc</th><th>actual_state_desc</th><th>readonly_reason</th><th>current_storage_size_mb</th><th>max_storage_size_mb</th><th>query_capture_mode_desc</th></tr></thead><tbody><tr><td>READ_WRITE</td><td>READ_ONLY</td><td>65536</td><td>1024</td><td>1024</td><td>AUTO</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>You have a database in Azure SQL Managed Instance. After statistics updates, several queries occasionally switch to slower execution plans.</p><p>You need the platform to automatically detect and correct these plan regressions in the future. The solution must minimize administrative effort.</p><p>What should you do?</p>",
+   "options": [
+    "Run ALTER DATABASE current SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON).",
+    "Enable the CREATE_INDEX automatic tuning option in the Azure portal.",
+    "Run sp_query_store_force_plan for each regressed query.",
+    "Run ALTER DATABASE SCOPED CONFIGURATION SET LEGACY_CARDINALITY_ESTIMATION = ON."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: FORCE_LAST_GOOD_PLAN automatically forces the last known good plan when a regression is detected, and it's the automatic tuning option supported on Managed Instance (configured by using T-SQL).",
+    "CREATE_INDEX isn't supported on Managed Instance, and Managed Instance automatic tuning isn't configured in the portal.",
+    "Forcing plans manually fixes current regressions but doesn't handle future ones automatically.",
+    "The legacy cardinality estimator changes plan choices for every query and doesn't correct regressions."
+   ],
+   "explanation": "<p>Automatic tuning's <b>FORCE_LAST_GOOD_PLAN</b> uses Query Store to detect plan regressions and forces the previous good plan, then verifies the improvement. On SQL Managed Instance it is the only supported option and is enabled with T-SQL. CREATE_INDEX and DROP_INDEX are Azure SQL Database options.</p>",
+   "reason": "FORCE_LAST_GOOD_PLAN automatically corrects plan regressions and is the automatic tuning option available on Managed Instance.",
+   "learn": {
+    "title": "Automatic tuning in Azure SQL",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview#automatic-tuning-options"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Automatic tuning has plan-correction and index-management options, and not every option is available on every Azure SQL offering. Also distinguish a one-off manual fix from a setting that keeps watching the workload for you.</p>",
+    "links": [
+     {
+      "title": "Automatic tuning in Azure SQL – Automatic tuning options",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview#automatic-tuning-options"
+     },
+     {
+      "title": "Automatic tuning in Azure SQL – Enable automatic tuning",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview#enable-automatic-tuning"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q24",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>A vendor application runs on Azure SQL Database. One query generated by the application requests a very large memory grant and causes RESOURCE_SEMAPHORE waits for other queries. You can't change the application code.</p><p>You need to limit the memory grant for that query only.</p><p>What should you use?</p>",
+   "options": [
+    "ALTER DATABASE SCOPED CONFIGURATION to change a database-wide setting",
+    "A Resource Governor workload group with REQUEST_MAX_MEMORY_GRANT_PERCENT",
+    "sys.sp_query_store_set_hints with OPTION(MAX_GRANT_PERCENT = 10)",
+    "Automatic tuning with CREATE_INDEX = ON"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Database-scoped configurations apply to every query in the database, not one query.",
+    "User-defined Resource Governor pools and workload groups aren't supported in Azure SQL Database.",
+    "Correct: Query Store hints attach query hints to a specific query_id without changing application code.",
+    "Index recommendations don't directly control memory grants."
+   ],
+   "explanation": "<p><b>Query Store hints</b> let you apply hints such as <code>MAX_GRANT_PERCENT</code> or <code>MAXDOP</code> to a single query identified by its Query Store <code>query_id</code>, without changing code: <code>EXEC sys.sp_query_store_set_hints @query_id = 39, @query_hints = N'OPTION(MAX_GRANT_PERCENT=10)';</code> The hint persists across plan recompilation and can be removed with <code>sys.sp_query_store_clear_hints</code>.</p>",
+   "reason": "Query Store hints apply a memory grant hint to one query without changing application code.",
+   "learn": {
+    "title": "Query Store hints",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-store-hints"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The constraint is scope: one query, no code change. Database-wide settings are too broad, and some instance-level controls aren't exposed in Azure SQL Database. Look for a Query Store capability that attaches a hint to a captured query by its identifier.</p>",
+    "links": [
+     {
+      "title": "Query Store hints",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-store-hints"
+     },
+     {
+      "title": "Monitor performance by using the Query Store – Related views, functions, and procedures",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store#related-views-functions-and-procedures"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q25",
+   "section": "main",
+   "domain": "monitor",
+   "type": "yesno",
+   "stem": "<p>You plan to capture deadlock and long-running query events from an Azure SQL database by using Extended Events.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "You create the event session by using CREATE EVENT SESSION ... ON DATABASE.",
+     "correct": true
+    },
+    {
+     "text": "The event_file target writes .xel files to the local disk of the logical server.",
+     "correct": false
+    },
+    {
+     "text": "The ring_buffer target is available in Azure SQL Database.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>In Azure SQL Database, event sessions are database-scoped, so you use <b>ON DATABASE</b> (SQL Server and Managed Instance use ON SERVER). The <b>event_file</b> target always writes to blobs in <b>Azure Storage</b>, authorized through a database-scoped credential (SAS) or managed identity. <b>ring_buffer</b>, event_counter and histogram targets are also available.</p>",
+   "reason": "Event sessions in Azure SQL Database are ON DATABASE, event_file uses Azure Storage, and ring_buffer is supported.",
+   "learn": {
+    "title": "Extended Events in Azure SQL Database and SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/xevent-db-diff-from-svr#transact-sql-differences"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Azure SQL Database has no server-wide scope you control and no local file system you can access. Think about what that means for the scope keyword in the DDL and for where file-based targets must write.</p>",
+    "links": [
+     {
+      "title": "Extended Events in Azure SQL Database and SQL Managed Instance – Transact-SQL differences",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/xevent-db-diff-from-svr#transact-sql-differences"
+     },
+     {
+      "title": "Extended Events in Azure SQL Database and SQL Managed Instance – Storage container authorization and control",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/xevent-db-diff-from-svr#storage-container-authorization-and-control"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q26",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>An Azure SQL database runs at compatibility level 150. A stored procedure performs well for most customer IDs but very slowly for a few large customers, because one cached plan is reused for all parameter values.</p><p>You need to let the engine cache multiple plans for the statement based on parameter values. The solution must not require code changes.</p><p>What should you do?</p>",
+   "options": [
+    "Set the database compatibility level to 160.",
+    "Run ALTER DATABASE SCOPED CONFIGURATION SET LEGACY_CARDINALITY_ESTIMATION = ON.",
+    "Disable Query Store for the database.",
+    "Run ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE every hour."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Parameter Sensitive Plan (PSP) optimization requires compatibility level 160 and caches multiple plans for a parameterized statement.",
+    "The legacy cardinality estimator changes estimates for all queries and doesn't keep multiple plans per parameter range.",
+    "Query Store doesn't cause parameter sensitivity, and disabling it removes troubleshooting data.",
+    "Clearing the cache just causes a new, possibly bad, plan to be compiled for whichever parameter runs next."
+   ],
+   "explanation": "<p><b>Parameter Sensitive Plan optimization</b> is an intelligent query processing feature enabled at <b>compatibility level 160</b>. It lets one parameterized statement have several active plans chosen by parameter value ranges. Other IQP features have their own levels, for example memory grant feedback (row mode) at 150.</p>",
+   "reason": "PSP optimization at compatibility level 160 caches multiple plans for parameter-sensitive statements.",
+   "learn": {
+    "title": "Intelligent query processing",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/intelligent-query-processing"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Intelligent query processing features are switched on by database compatibility level, without code changes. One feature in the family specifically addresses a single cached plan that is bad for some parameter values. Check which level introduced it.</p>",
+    "links": [
+     {
+      "title": "Intelligent query processing – feature availability by compatibility level",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/intelligent-query-processing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>You have a Business Critical Azure SQL database with read scale-out enabled. Reporting queries routed to the read-only replica (<code>ApplicationIntent=ReadOnly</code>) use excessive parallelism. The OLTP workload on the primary must keep its current MAXDOP setting of 8.</p><p>Which statement should you run?</p>",
+   "options": [
+    "ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 1;",
+    "ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 1;",
+    "EXEC sp_configure 'max degree of parallelism', 1; RECONFIGURE;",
+    "ALTER WORKLOAD GROUP [default] WITH (MAX_DOP = 1);"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Without FOR SECONDARY the setting applies to the primary as well.",
+    "Correct: FOR SECONDARY sets a different value for secondary replicas while the primary keeps MAXDOP 8.",
+    "sp_configure server options can't be changed in Azure SQL Database.",
+    "User-configured Resource Governor workload groups aren't supported in Azure SQL Database."
+   ],
+   "explanation": "<p>Database-scoped configurations can have a different value on secondaries by using <b>FOR SECONDARY</b>: <code>ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 1;</code> The primary keeps its setting. In Azure SQL Database the default MAXDOP for new databases is 8, and server-level settings and Resource Governor aren't user-configurable.</p>",
+   "reason": "FOR SECONDARY applies a separate MAXDOP to secondary replicas and leaves the primary unchanged.",
+   "learn": {
+    "title": "ALTER DATABASE SCOPED CONFIGURATION",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql#examples"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Database-scoped configuration options can carry one value for the primary and a separate value for secondaries, which lets you tune read-only workloads independently. Instance-wide knobs and workload management objects aren't available to you in Azure SQL Database.</p>",
+    "links": [
+     {
+      "title": "ALTER DATABASE SCOPED CONFIGURATION – Arguments",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql#arguments"
+     },
+     {
+      "title": "ALTER DATABASE SCOPED CONFIGURATION – Examples",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql#examples"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "section": "main",
+   "domain": "monitor",
+   "type": "sequence",
+   "stem": "<p>You have an Azure SQL Managed Instance. Connections from the login <code>ReportingApp</code> must be limited to 30% of CPU when there is contention. Other workloads must not be limited.</p><p>Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "CREATE RESOURCE POOL ReportPool WITH (MAX_CPU_PERCENT = 30);",
+    "CREATE WORKLOAD GROUP ReportGroup USING ReportPool;",
+    "In master, create a schema-bound classifier function that returns N'ReportGroup' when SUSER_NAME() = N'ReportingApp'.",
+    "ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.fnClassifier);",
+    "ALTER RESOURCE GOVERNOR RECONFIGURE;",
+    "ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 1; in the reporting database.",
+    "Create the classifier function in the reporting user database."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "<p>Resource Governor (available on SQL Server and Managed Instance, not Azure SQL Database) uses a <b>resource pool</b> for limits, a <b>workload group</b> that uses the pool, and a <b>classifier function</b> in master that routes sessions to a group. You register the classifier, then run <b>ALTER RESOURCE GOVERNOR RECONFIGURE</b> so the configuration takes effect for new sessions. MAXDOP doesn't cap CPU percentage, and the classifier must live in master.</p>",
+   "reason": "Create the pool, then the group that uses it, then the classifier in master, register it and reconfigure.",
+   "learn": {
+    "title": "Resource governor",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/resource-governor/resource-governor#resource-concepts"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Resource Governor objects depend on each other: a group references a pool, and the classifier returns a group name for each new session. Nothing takes effect until the configuration is applied. Consider which database the classifier function must be created in.</p>",
+    "links": [
+     {
+      "title": "Resource governor – Resource concepts",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/resource-governor/resource-governor#resource-concepts"
+     },
+     {
+      "title": "Enable resource governor – Enable resource governor",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/resource-governor/enable-resource-governor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q29",
+   "section": "main",
+   "domain": "monitor",
+   "type": "single",
+   "stem": "<p>You manage a 40-TB database in the Azure SQL Database Hyperscale service tier. Your weekly maintenance plan from on-premises runs <code>DBCC CHECKDB</code>. The step fails on the Hyperscale database.</p><p>You need to continue checking the logical and physical integrity of the largest tables.</p><p>What should you do?</p>",
+   "options": [
+    "Run DBCC CHECKDB WITH PHYSICAL_ONLY.",
+    "Run DBCC CHECKTABLE for each large table WITH TABLOCK.",
+    "Run DBCC CHECKFILEGROUP on the PRIMARY filegroup.",
+    "Rely on automatic tuning to detect corruption."
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "DBCC CHECKDB isn't supported on Hyperscale, with or without PHYSICAL_ONLY.",
+    "Correct: the documented workaround for Hyperscale is DBCC CHECKTABLE ('TableName') WITH TABLOCK.",
+    "DBCC CHECKFILEGROUP isn't supported on Hyperscale either.",
+    "Automatic tuning manages plans and indexes; it doesn't check integrity."
+   ],
+   "explanation": "<p>DBCC CHECKDB and DBCC CHECKFILEGROUP aren't currently supported for Hyperscale databases. As a workaround, run <b>DBCC CHECKTABLE ('TableName') WITH TABLOCK</b> for the tables you need to check, scheduled through your automation tool of choice.</p>",
+   "reason": "Hyperscale doesn't support CHECKDB or CHECKFILEGROUP, so check tables with DBCC CHECKTABLE WITH TABLOCK.",
+   "learn": {
+    "title": "What is the Hyperscale service tier?",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale#limitations"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Hyperscale's storage architecture is different from the other tiers, and some database-wide and filegroup-wide consistency commands aren't supported. Look at the tier's limitations list for the documented workaround, which works at a smaller scope.</p>",
+    "links": [
+     {
+      "title": "What is the Hyperscale service tier? – Limitations",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "section": "main",
+   "domain": "auto",
+   "type": "dropdown",
+   "stem": "<p>You have an elastic job agent. You need a job that rebuilds indexes in every database on the logical server <code>sales.database.windows.net</code>, including databases added later, <b>except</b> the database SalesArchive.</p><p>How should you complete the Transact-SQL script? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">EXEC jobs.sp_add_target_group @target_group_name = N'AllSalesDbs';\n\nEXEC jobs.sp_add_target_group_member @target_group_name = N'AllSalesDbs',\n     @target_type = {{0}}, @server_name = N'sales.database.windows.net';\n\nEXEC jobs.sp_add_target_group_member @target_group_name = N'AllSalesDbs',\n     @membership_type = {{1}}, @target_type = N'SqlDatabase',\n     @server_name = N'sales.database.windows.net', @database_name = N'SalesArchive';\n\nEXEC jobs.sp_add_job @job_name = N'RebuildIndexes';\nEXEC jobs.sp_add_jobstep @job_name = N'RebuildIndexes',\n     @command = N'EXEC dbo.usp_RebuildIndexes;', {{2}} = N'AllSalesDbs';\n\nEXEC jobs.{{3}} N'RebuildIndexes';</pre>",
+   "dropdowns": [
+    {
+     "label": "Target type",
+     "options": [
+      "N'SqlServer'",
+      "N'SqlDatabase'",
+      "N'SqlElasticPool'"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Membership type",
+     "options": [
+      "N'Exclude'",
+      "N'Include'",
+      "N'Deny'"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Step parameter",
+     "options": [
+      "@target_group_name",
+      "@credential_name",
+      "@server_name"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Run procedure",
+     "options": [
+      "sp_start_job",
+      "sp_run_job",
+      "sp_update_job"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>A target group member of type <b>SqlServer</b> is enumerated at run time, so databases added later are included. A second member with <b>@membership_type = N'Exclude'</b> removes SalesArchive. The job step runs against <b>@target_group_name</b>, and <b>jobs.sp_start_job</b> runs the job. <code>@credential_name</code> is used only with database-scoped credentials, not with a managed identity.</p>",
+   "reason": "A SqlServer target plus an Exclude member covers all current and future databases except one; start the job with sp_start_job.",
+   "learn": {
+    "title": "Create and manage elastic jobs by using T-SQL",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-tsql-create-manage#exclude-an-individual-database"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Elastic job targets can be a whole server, an elastic pool or a single database, and server or pool targets are expanded each time the job runs. A target group can also contain members that remove databases from the expanded set. Job steps point at a target group, and a separate procedure triggers an immediate run.</p>",
+    "links": [
+     {
+      "title": "Create and manage elastic jobs by using T-SQL – Exclude an individual database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-tsql-create-manage#exclude-an-individual-database"
+     },
+     {
+      "title": "Elastic jobs in Azure SQL Database – Elastic job targets",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview#elastic-job-targets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "section": "main",
+   "domain": "auto",
+   "type": "multi",
+   "stem": "<p>You are deploying elastic jobs to run maintenance scripts across 40 Azure SQL databases. You need to configure authentication and the job database by following Microsoft recommendations.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Assign a user-assigned managed identity to the elastic job agent and create a contained user for it in each target database.",
+    "Assign a system-assigned managed identity to the elastic job agent.",
+    "Use a database with the S1 service objective or higher as the job database.",
+    "Use a serverless Hyperscale database with auto-pause as the job database.",
+    "Write job scripts that assume each step runs exactly once, without retries."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: Microsoft Entra authentication with a user-assigned managed identity is the recommended method for elastic jobs.",
+    "System-assigned managed identities aren't supported for the elastic job agent.",
+    "Correct: the recommended minimum for the job database is the S1 service objective (DTU) or higher.",
+    "Hyperscale databases and serverless databases with auto-pause aren't supported as the job database.",
+    "Failed steps are retried automatically, so scripts must be idempotent."
+   ],
+   "explanation": "<p>The elastic job agent authenticates to targets preferably with a <b>user-assigned managed identity</b> (database-scoped credentials are the alternative; system-assigned identities aren't supported). The job database stores definitions and history and should be <b>S1 or higher</b>; Hyperscale and auto-pausing serverless databases can't be used. Because steps can be retried, write idempotent T-SQL.</p>",
+   "reason": "Use a user-assigned managed identity for authentication and an S1-or-higher job database.",
+   "learn": {
+    "title": "Elastic jobs in Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview#authentication"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The job agent needs an identity that can exist independently of the agent and be added as a user in many databases. The job database is a normal Azure SQL database that must be online whenever the agent runs, which rules out some tiers and pausing compute.</p>",
+    "links": [
+     {
+      "title": "Elastic jobs in Azure SQL Database – Authentication",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview#authentication"
+     },
+     {
+      "title": "Elastic jobs in Azure SQL Database – Elastic job database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview#elastic-job-database"
+     },
+     {
+      "title": "Elastic jobs in Azure SQL Database – Best practices",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview#best-practices"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q32",
+   "section": "main",
+   "domain": "auto",
+   "type": "single",
+   "stem": "<p>You manage 25 single databases in Azure SQL Database across two logical servers. You need to run a T-SQL statistics-update script against all of them every night. The solution must use a native Azure SQL capability.</p><p>What should you use?</p>",
+   "options": [
+    "SQL Server Agent jobs in each database",
+    "Database Mail",
+    "Elastic jobs",
+    "Log shipping"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "SQL Server Agent isn't available in Azure SQL Database; it exists in SQL Server and Managed Instance.",
+    "Database Mail sends email and isn't available in Azure SQL Database.",
+    "Correct: elastic jobs run T-SQL on a schedule across many Azure SQL databases, servers or pools.",
+    "Log shipping is an HA/DR feature, not a task scheduler."
+   ],
+   "explanation": "<p><b>Elastic jobs</b> are the Azure SQL Database counterpart of SQL Server Agent: an elastic job agent runs T-SQL job steps on a schedule against target groups of databases, servers or elastic pools. SQL Server Agent is available only in SQL Server and SQL Managed Instance.</p>",
+   "reason": "Elastic jobs schedule T-SQL across many Azure SQL databases; SQL Agent isn't available in SQL Database.",
+   "learn": {
+    "title": "Automate management tasks: SQL Agent and elastic jobs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Azure SQL Database doesn't include the instance-level scheduler that SQL Server and Managed Instance have. Microsoft provides a separate Azure resource that plays the same role and can run a script against many databases at once.</p>",
+    "links": [
+     {
+      "title": "Automate management tasks: SQL Agent and elastic jobs",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview"
+     },
+     {
+      "title": "Elastic jobs in Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q33",
+   "section": "main",
+   "domain": "auto",
+   "type": "dropdown",
+   "stem": "<p>You have a SQL Server Agent job named <b>IndexMaint</b> on Azure SQL Managed Instance. The job must run every <b>Sunday at 02:00</b>.</p><p>How should you complete the Transact-SQL statements? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">EXEC msdb.dbo.sp_add_schedule\n     @schedule_name = N'WeeklySunday0200',\n     @freq_type = {{0}},\n     @freq_interval = {{1}},\n     @freq_recurrence_factor = 1,\n     @active_start_time = 020000;\n\nEXEC msdb.dbo.{{2}}\n     @job_name = N'IndexMaint',\n     @schedule_name = N'WeeklySunday0200';</pre>",
+   "dropdowns": [
+    {
+     "label": "freq_type",
+     "options": [
+      "4",
+      "8",
+      "16",
+      "32"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "freq_interval",
+     "options": [
+      "1",
+      "2",
+      "7",
+      "64"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Procedure",
+     "options": [
+      "sp_attach_schedule",
+      "sp_add_jobserver",
+      "sp_update_schedule"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>For <code>sp_add_schedule</code>, <b>@freq_type = 8</b> means weekly (4 is daily, 16 monthly, 32 monthly relative). For weekly schedules <code>@freq_interval</code> is a day bitmask where <b>1 = Sunday</b>, 2 = Monday and 64 = Saturday. <b>sp_attach_schedule</b> links the schedule to the job; sp_add_jobserver targets the job at a server.</p>",
+   "reason": "freq_type 8 is weekly, freq_interval 1 is Sunday, and sp_attach_schedule links the schedule to the job.",
+   "learn": {
+    "title": "sp_add_schedule (Transact-SQL)",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Agent schedules encode the frequency as a power-of-two code, and for weekly schedules the interval is a bitmask of days that starts with Sunday as the lowest bit. Creating a schedule and connecting it to a job are separate steps.</p>",
+    "links": [
+     {
+      "title": "sp_add_schedule (Transact-SQL)",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql"
+     },
+     {
+      "title": "Create a SQL Server Agent job – Use Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/ssms/agent/create-a-job#use-transact-sql"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "section": "main",
+   "domain": "auto",
+   "type": "single",
+   "stem": "<p>You configure SQL Server Agent jobs on Azure SQL Managed Instance to email the operator <b>DBA-Team</b> when a job fails. Database Mail is configured with a profile named <b>Contoso-Mail</b> that sends successfully, but no job notifications arrive.</p><p>What should you do?</p>",
+   "options": [
+    "Create SQL Server Agent alerts for severity 16 errors.",
+    "Configure a pager schedule for the DBA-Team operator.",
+    "Enable the Database Mail XPs option in the user database.",
+    "Create a Database Mail profile named AzureManagedInstance_dbmail_profile."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "SQL Server Agent alerts aren't supported on Managed Instance.",
+    "Pager notifications aren't supported on Managed Instance, and the problem is the mail profile.",
+    "Database Mail is already working; the Agent just can't find the profile it needs.",
+    "Correct: SQL Agent on Managed Instance sends email only through a profile with this exact name."
+   ],
+   "explanation": "<p>On SQL Managed Instance, SQL Agent email notifications require a Database Mail profile named <b>AzureManagedInstance_dbmail_profile</b>. Without it, Agent can't send email even if other profiles work. Operators are notified with <code>@notify_level_email</code> (2 = on failure). Alerts, proxies, pager and NetSend aren't supported.</p>",
+   "reason": "SQL Agent on Managed Instance requires a mail profile named AzureManagedInstance_dbmail_profile.",
+   "learn": {
+    "title": "SQL Agent jobs in Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/job-automation-managed-instance#job-notifications"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>On Managed Instance you can't choose which mail profile SQL Agent uses in the Agent properties as you would on SQL Server. Instead the platform looks for a profile with a reserved name. Some classic notification channels aren't available at all.</p>",
+    "links": [
+     {
+      "title": "SQL Agent jobs in Azure SQL Managed Instance – Job notifications",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/job-automation-managed-instance#job-notifications"
+     },
+     {
+      "title": "SQL Agent jobs in Azure SQL Managed Instance – SQL Agent job limitations in SQL Managed Instance",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/job-automation-managed-instance#sql-agent-job-limitations-in-sql-managed-instance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q35",
+   "section": "main",
+   "domain": "auto",
+   "type": "dropdown",
+   "stem": "<p>You need to create an Azure SQL database named devdb by using the Azure CLI. The database must use 2 vCores on standard-series (Gen5) hardware, bill compute per second only while active, and pause automatically after <b>two hours</b> of inactivity.</p><p>How should you complete the command? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">az sql db create --resource-group rg-dev --server sql-dev-01 --name devdb \\\n    --edition {{0}} --compute-model {{1}} --family Gen5 --capacity 2 \\\n    --auto-pause-delay {{2}}</pre>",
+   "dropdowns": [
+    {
+     "label": "Edition",
+     "options": [
+      "GeneralPurpose",
+      "BusinessCritical",
+      "Standard"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Compute model",
+     "options": [
+      "Serverless",
+      "Provisioned"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Auto-pause delay",
+     "options": [
+      "2",
+      "120",
+      "7200"
+     ],
+     "correct": 1
+    }
+   ],
+   "explanation": "<p>Serverless compute is available in the <b>General Purpose</b> (and Hyperscale) tiers, not Business Critical or the DTU model. <code>--compute-model Serverless</code> bills compute per second, and <code>--auto-pause-delay</code> is in <b>minutes</b> (minimum 15 for General Purpose, -1 disables), so two hours is 120.</p>",
+   "reason": "General Purpose serverless with an auto-pause delay of 120 minutes meets the requirements.",
+   "learn": {
+    "title": "Serverless compute tier for Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview#auto-pause-and-auto-resume"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Per-second compute billing with automatic pause is a property of one compute model that only some vCore tiers support. The pause delay is expressed in a specific time unit; check its minimum and unit before converting two hours.</p>",
+    "links": [
+     {
+      "title": "Serverless compute tier for Azure SQL Database – Purchasing model and service tier",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview#purchasing-model-and-service-tier"
+     },
+     {
+      "title": "Serverless compute tier for Azure SQL Database – Auto-pause and auto-resume",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview#auto-pause-and-auto-resume"
+     },
+     {
+      "title": "Quickstart: Create a single database - Azure SQL Database – Create a single database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-create-quickstart#create-a-single-database"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q36",
+   "section": "main",
+   "domain": "auto",
+   "type": "single",
+   "stem": "<p>You deploy the Bicep file shown in the exhibit by running the following command:</p><pre>New-AzResourceGroupDeployment -ResourceGroupName rg-sales -TemplateFile ./main.bicep -Name sales-deploy</pre><p>The deployment fails. You need to identify which resource operation failed and read its error message.</p><p>Which command should you run?</p>",
+   "options": [
+    "Test-AzResourceGroupDeployment -ResourceGroupName rg-sales -TemplateFile ./main.bicep",
+    "Get-AzResourceGroupDeploymentOperation -ResourceGroupName rg-sales -DeploymentName sales-deploy",
+    "Get-AzSqlDatabase -ResourceGroupName rg-sales -ServerName sql-contoso-01",
+    "Export-AzResourceGroup -ResourceGroupName rg-sales"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Test validates a template before deployment; it doesn't report what failed in an earlier deployment.",
+    "Correct: deployment operations list each resource operation with its provisioning state and status message.",
+    "This shows databases that exist; it doesn't show deployment errors.",
+    "Exporting creates a template from existing resources; it doesn't show deployment history."
+   ],
+   "explanation": "<p>Resource Manager keeps deployment history per resource group. <b>Get-AzResourceGroupDeploymentOperation</b> (or <code>az deployment operation group list</code>) returns each operation of a deployment; filter on <code>ProvisioningState -eq 'Failed'</code> and read <code>StatusMessage</code> to see the error.</p>",
+   "reason": "Deployment operations show each resource's provisioning state and error message for a named deployment.",
+   "learn": {
+    "title": "View deployment history with Azure Resource Manager",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-history#deployment-operations-and-error-message"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Azure Resource Manager records every deployment in the resource group's history, broken down into one operation per resource. To troubleshoot, query those operations for the deployment by name rather than inspecting the resources themselves or re-validating the template.</p>",
+    "links": [
+     {
+      "title": "View deployment history with Azure Resource Manager – Deployment operations and error message",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-history#deployment-operations-and-error-message"
+     },
+     {
+      "title": "Quickstart: Create a single database by using Bicep – Deploy the Bicep file",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-create-bicep-quickstart#deploy-the-bicep-file"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "main.bicep",
+     "type": "code",
+     "content": "param serverName string = 'sql-contoso-01'\nparam location string = resourceGroup().location\nparam administratorLogin string\n@secure()\nparam administratorLoginPassword string\n\nresource sqlServer 'Microsoft.Sql/servers@2022-05-01-preview' = {\n  name: serverName\n  location: location\n  properties: {\n    administratorLogin: administratorLogin\n    administratorLoginPassword: administratorLoginPassword\n  }\n}\n\nresource sqlDB 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {\n  parent: sqlServer\n  name: 'SalesDB'\n  location: location\n  sku: {\n    name: 'Standard'\n    tier: 'Standard'\n  }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "q37",
+   "section": "main",
+   "domain": "auto",
+   "type": "sequence",
+   "stem": "<p>You are scripting a new SQL Server Agent job on SQL Server 2022 on an Azure VM. The job must run a T-SQL maintenance step nightly on the local server.</p><p>Which five procedures should you run in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "msdb.dbo.sp_add_job",
+    "msdb.dbo.sp_add_jobstep",
+    "msdb.dbo.sp_add_schedule",
+    "msdb.dbo.sp_attach_schedule",
+    "msdb.dbo.sp_add_jobserver",
+    "jobs.sp_add_target_group",
+    "msdb.dbo.sp_start_job"
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "<p>A SQL Server Agent job is created with <b>sp_add_job</b>, given steps with <b>sp_add_jobstep</b>, scheduled with <b>sp_add_schedule</b> and <b>sp_attach_schedule</b>, and finally targeted at the local server with <b>sp_add_jobserver</b>; without a job server, the job never runs. <code>jobs.sp_add_target_group</code> belongs to elastic jobs, and <code>sp_start_job</code> runs a job once on demand.</p>",
+   "reason": "Create the job, add its step, create and attach a schedule, then assign the job to the server.",
+   "learn": {
+    "title": "Create a SQL Server Agent job",
+    "url": "https://learn.microsoft.com/en-us/ssms/agent/create-a-job#use-transact-sql"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A job is a container: it must exist before you can add steps to it or attach a schedule to it. A schedule is its own object that is linked to the job. A final step tells SQL Server Agent which server should run the job. On-demand starts and elastic job procedures aren't part of the definition.</p>",
+    "links": [
+     {
+      "title": "Create a SQL Server Agent job – Use Transact-SQL",
+      "url": "https://learn.microsoft.com/en-us/ssms/agent/create-a-job#use-transact-sql"
+     },
+     {
+      "title": "sp_add_schedule (Transact-SQL)",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "section": "main",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p>You have 12 Azure SQL databases on a logical server in East US. You need a disaster recovery solution for a regional outage. All 12 databases must fail over together, and application connection strings must not change after a failover.</p><p>What should you configure?</p>",
+   "options": [
+    "Active geo-replication",
+    "Geo-restore",
+    "Zone-redundant configuration",
+    "A failover group"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Active geo-replication fails over each database individually, and the endpoint changes because the new primary is on a different server.",
+    "Geo-restore creates new databases from geo-replicated backups, with an RTO and RPO of minutes to hours and new connection targets.",
+    "Zone redundancy protects against an availability zone failure within the region, not a regional outage.",
+    "Correct: a failover group fails over multiple databases together and provides read-write and read-only listeners that stay the same after failover."
+   ],
+   "explanation": "<p><b>Failover groups</b> build on geo-replication but add group failover of many databases and stable <b>listener endpoints</b>, so connection strings don't change. Active geo-replication is per database and changes the endpoint. Geo-restore has a much higher RTO/RPO, and zone redundancy doesn't cover a region.</p>",
+   "reason": "Failover groups fail over multiple databases together and keep connection strings unchanged through listeners.",
+   "learn": {
+    "title": "Business continuity in Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview#features-that-provide-business-continuity"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Compare the business continuity features on three points: does it protect against the loss of a whole region, can several databases switch together, and does the client keep using the same DNS name afterwards. Only one feature has all three.</p>",
+    "links": [
+     {
+      "title": "Business continuity in Azure SQL Database – Features that provide business continuity",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview#features-that-provide-business-continuity"
+     },
+     {
+      "title": "Failover groups overview and best practices - Azure SQL Database – Overview",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db#overview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q39",
+   "section": "main",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p>Database db1 on the logical server sql-weu (West Europe) uses active geo-replication to a secondary on sql-neu (North Europe). West Europe suffers an outage and sql-weu is unreachable. The business accepts possible loss of recent transactions to restore write access as quickly as possible.</p><p>What should you do?</p>",
+   "options": [
+    "Connect to master on sql-neu and run ALTER DATABASE [db1] FAILOVER;",
+    "Connect to master on sql-weu and run ALTER DATABASE [db1] REMOVE SECONDARY ON SERVER [sql-neu];",
+    "Geo-restore db1 to sql-neu from the latest geo-replicated backup.",
+    "Connect to master on sql-neu and run ALTER DATABASE [db1] FORCE_FAILOVER_ALLOW_DATA_LOSS;"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "A planned failover synchronizes with the primary first, so it can't complete while the primary is unreachable.",
+    "The primary server is unreachable, and removing the secondary wouldn't make it writable.",
+    "Geo-restore has a much longer RTO and larger potential data loss than promoting the existing geo-secondary.",
+    "Correct: a forced failover, run on the secondary's server, immediately makes the secondary the primary without waiting for unreplicated changes."
+   ],
+   "explanation": "<p>A <b>planned failover</b> (FAILOVER) synchronizes fully and guarantees no data loss, but it needs the primary to be accessible. A <b>forced failover</b> (<code>FORCE_FAILOVER_ALLOW_DATA_LOSS</code>), run in master on the <b>secondary</b> server, switches roles immediately and might lose transactions that weren't replicated. Afterwards, the application must connect to sql-neu, because active geo-replication changes the endpoint.</p>",
+   "reason": "When the primary is unreachable, only a forced failover on the secondary server restores write access quickly.",
+   "learn": {
+    "title": "Active geo-replication",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/active-geo-replication-overview#prepare-for-geo-failover"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Geo-failover has two modes: one waits to synchronize with the primary to guarantee zero data loss, the other promotes the secondary immediately. Ask which mode can work when the primary can't be contacted, and on which server you must run the command when the old primary is gone.</p>",
+    "links": [
+     {
+      "title": "Active geo-replication – Prepare for geo-failover",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/active-geo-replication-overview#prepare-for-geo-failover"
+     },
+     {
+      "title": "Failover groups overview and best practices - Azure SQL Database – Potential data loss after forced failover",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db#potential-data-loss-after-forced-failover"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "section": "main",
+   "domain": "hadr",
+   "type": "dropdown",
+   "stem": "<p>You must configure long-term retention (LTR) for an Azure SQL database named Ledger:</p><ul><li>Keep each weekly full backup for 8 weeks.</li><li>Keep the first full backup of each month for 12 months.</li><li>Keep the full backup taken in the first week of each year for 7 years.</li></ul><p>How should you complete the PowerShell command? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">Set-AzSqlDatabaseBackupLongTermRetentionPolicy -ResourceGroupName rg-fin `\n    -ServerName sql-fin -DatabaseName Ledger `\n    -WeeklyRetention {{0}} -MonthlyRetention {{1}} `\n    -YearlyRetention {{2}} -WeekOfYear {{3}}</pre>",
+   "dropdowns": [
+    {
+     "label": "Weekly",
+     "options": [
+      "P8W",
+      "P8M",
+      "8"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Monthly",
+     "options": [
+      "P12W",
+      "P12M",
+      "P12D"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Yearly",
+     "options": [
+      "P7M",
+      "P7W",
+      "P7Y"
+     ],
+     "correct": 2
+    },
+    {
+     "label": "Week of year",
+     "options": [
+      "1",
+      "7",
+      "52"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>LTR policies use ISO 8601 durations: <b>W</b> (weekly, e.g. P8W), <b>M</b> (monthly, the first backup of each month, e.g. P12M), <b>Y</b> (yearly, e.g. P7Y) and <b>WeekOfYear</b>, which selects the week whose full backup is kept as the yearly backup. LTR can keep backups for up to 10 years.</p>",
+   "reason": "Use P8W, P12M and P7Y with WeekOfYear 1 to express the weekly, monthly and yearly retention.",
+   "learn": {
+    "title": "Long-term retention backups",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview#how-long-term-retention-works"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The LTR policy has four settings: three retention periods written as ISO 8601 durations (a P followed by a number and a unit letter) and one number that picks which week's backup becomes the yearly copy. Match each duration's unit letter to the period in the requirement.</p>",
+    "links": [
+     {
+      "title": "Long-term retention backups – How long-term retention works",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview#how-long-term-retention-works"
+     },
+     {
+      "title": "Long-term retention backups – Configure long-term backup retention",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview#configure-long-term-backup-retention"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q41",
+   "section": "main",
+   "domain": "hadr",
+   "type": "yesno",
+   "stem": "<p>You manage a General Purpose database in Azure SQL Database that uses the default automated backup settings.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "You can restore the database to a point in time by overwriting the existing database.",
+     "correct": false
+    },
+    {
+     "text": "You can set point-in-time restore retention to any value from 1 to 35 days.",
+     "correct": true
+    },
+    {
+     "text": "If you change backup storage redundancy to locally redundant storage, geo-restore is no longer available for the database.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Point-in-time restore always creates a <b>new database</b>; you can't overwrite an existing one. PITR retention defaults to 7 days and can be set from <b>1 to 35 days</b> (Basic is limited to 7). Geo-restore needs geo-redundant backup storage (GRS or GZRS), so switching to LRS or ZRS disables it.</p>",
+   "reason": "PITR creates a new database, retention ranges from 1 to 35 days, and LRS backup storage disables geo-restore.",
+   "learn": {
+    "title": "Automated backups in Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview#backup-retention"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Automated backups in Azure SQL Database are fully managed: restores always land somewhere new, the retention window is configurable within fixed limits, and the ability to restore in another region depends on where the backup files are replicated.</p>",
+    "links": [
+     {
+      "title": "Automated backups in Azure SQL Database – Backup retention",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview#backup-retention"
+     },
+     {
+      "title": "Automated backups in Azure SQL Database – Backup storage redundancy",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview#backup-storage-redundancy"
+     },
+     {
+      "title": "Restore a database from a backup in Azure SQL Database – Point-in-time restore",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/recovery-using-backups#point-in-time-restore"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q42",
+   "section": "main",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p>You need to take a native backup of the Sales database on Azure SQL Managed Instance so you can restore it on an on-premises SQL Server 2022 instance. Sales uses the default TDE configuration. You run the Transact-SQL shown in the exhibit, and the BACKUP statement fails.</p><p>What should you do first?</p>",
+   "options": [
+    "Configure TDE on the managed instance to use a customer-managed key in Azure Key Vault.",
+    "Remove the COPY_ONLY option from the BACKUP statement.",
+    "Re-create the credential by using the storage account access key.",
+    "Add WITH COMPRESSION to the BACKUP statement."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: copy-only backups can't be taken of databases encrypted with service-managed TDE. With a customer-managed key, you can back up and also make the key available to the target server.",
+    "COPY_ONLY is mandatory for user-initiated backups on Managed Instance.",
+    "Managed Instance authenticates to storage with a SAS token or managed identity; storage account access keys aren't supported.",
+    "Compression doesn't remove the TDE restriction."
+   ],
+   "explanation": "<p>User-initiated backups on SQL Managed Instance must be <b>COPY_ONLY</b> and go to Azure Blob Storage with a SAS token or managed identity. You <b>can't</b> run <code>BACKUP ... WITH COPY_ONLY</code> on a database encrypted with <b>service-managed TDE</b>, because that key can't be exported. Switch to a customer-managed key (or disable TDE on the database) first.</p>",
+   "reason": "Copy-only backups aren't allowed for service-managed TDE databases, so switch to a customer-managed TDE key first.",
+   "learn": {
+    "title": "T-SQL differences between SQL Server and Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Think about what the destination server needs to read an encrypted backup: the key that protects it. If the platform manages that key and never lets it leave the service, a portable backup can't be useful elsewhere. Also check which backup options and storage authentication methods Managed Instance requires.</p>",
+    "links": [
+     {
+      "title": "T-SQL differences between SQL Server and Azure SQL Managed Instance – Backup",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server"
+     },
+     {
+      "title": "Transparent data encryption for SQL Database and SQL Managed Instance – Move a TDE-protected database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview#move-a-transparent-data-encryption-protected-database"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Backup script",
+     "type": "code",
+     "content": "CREATE CREDENTIAL [https://stcontoso.blob.core.windows.net/backups]\n    WITH IDENTITY = 'SHARED ACCESS SIGNATURE',\n    SECRET = '<SAS token without leading ?>';\n\nBACKUP DATABASE Sales\n    TO URL = 'https://stcontoso.blob.core.windows.net/backups/Sales.bak'\n    WITH COPY_ONLY;\n"
+    }
+   ]
+  },
+  {
+   "id": "q43",
+   "section": "main",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p>You are deploying a SQL Server failover cluster instance (FCI) on two Azure VMs in different availability zones in the same region. The application uses distributed transactions that require MSDTC.</p><p>You need to choose the shared storage for the FCI.</p><p>What should you use?</p>",
+   "options": [
+    "Azure shared disks that use Premium SSD ZRS",
+    "Storage Spaces Direct",
+    "Premium file shares",
+    "Azure shared disks that use Ultra Disks"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: Premium SSD ZRS shared disks can be attached across availability zones, and shared disks are the storage option that supports MSDTC.",
+    "Storage Spaces Direct supports availability sets only, not availability zones.",
+    "Premium file shares support zones but don't support MSDTC.",
+    "Ultra Disk shared disks are supported only within a single availability zone."
+   ],
+   "explanation": "<p>FCI storage options on Azure VMs include Azure shared disks, Premium file shares, Storage Spaces Direct and Azure Elastic SAN. Only <b>shared disks</b> support <b>MSDTC</b>, and <b>Premium SSD ZRS</b> shared disks can span availability zones, whereas Ultra Disks stay within one zone. Storage Spaces Direct doesn't support zones.</p>",
+   "reason": "Only shared disks support MSDTC, and Premium SSD ZRS shared disks can span availability zones.",
+   "learn": {
+    "title": "Failover cluster instances with SQL Server on Azure VMs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/failover-cluster-instance-overview#storage"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Two constraints filter the storage options: spanning availability zones, and support for distributed transactions. Check the comparison table of FCI storage options for each constraint; the disk type matters too, because some disk types are zonal and others replicate across zones.</p>",
+    "links": [
+     {
+      "title": "Failover cluster instances with SQL Server on Azure VMs – Storage",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/failover-cluster-instance-overview#storage"
+     },
+     {
+      "title": "Failover cluster instances with SQL Server on Azure VMs – Limitations",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/failover-cluster-instance-overview#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q44",
+   "section": "main",
+   "domain": "hadr",
+   "type": "match",
+   "stem": "<p>You configure log shipping for a SQL Server database on Azure VMs, with a separate monitor server. Match each SQL Server Agent job to the server where it runs.</p><p>Each server may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Primary server",
+    "Secondary server",
+    "Monitor server",
+    "Cloud witness"
+   ],
+   "targets": [
+    {
+     "text": "Backup job",
+     "correct": 0
+    },
+    {
+     "text": "Copy job",
+     "correct": 1
+    },
+    {
+     "text": "Restore job",
+     "correct": 1
+    },
+    {
+     "text": "Alert job",
+     "correct": 2
+    }
+   ],
+   "explanation": "<p>Log shipping uses SQL Server Agent jobs: the <b>backup job</b> on the primary backs up the log; the <b>copy job</b> and <b>restore job</b> on each secondary copy and restore it; and the <b>alert job</b> on the monitor server raises alerts when thresholds are exceeded. A cloud witness is used for cluster quorum, not log shipping.</p>",
+   "reason": "Backup runs on the primary, copy and restore on the secondary, and alerting on the monitor server.",
+   "learn": {
+    "title": "About log shipping",
+    "url": "https://learn.microsoft.com/en-us/sql/database-engine/log-shipping/about-log-shipping-sql-server#log-shipping-overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Follow a log backup through its lifecycle: it's produced where the database is writable, pulled to and applied where the standby copy lives, and watched by a separate server that only tracks status. Quorum components belong to clustering, not log shipping.</p>",
+    "links": [
+     {
+      "title": "About log shipping – Log shipping overview",
+      "url": "https://learn.microsoft.com/en-us/sql/database-engine/log-shipping/about-log-shipping-sql-server#log-shipping-overview"
+     },
+     {
+      "title": "About log shipping – Terms and definitions",
+      "url": "https://learn.microsoft.com/en-us/sql/database-engine/log-shipping/about-log-shipping-sql-server#terms-and-definitions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "section": "case-fabrikam",
+   "domain": "plan",
+   "type": "single",
+   "stem": "<p>You need to recommend a migration method for the WMS database that meets the migration requirements.</p><p>What should you recommend?</p>",
+   "options": [
+    "The Managed Instance link",
+    "Log Replay Service in autocomplete mode",
+    "Azure Database Migration Service offline migration",
+    "Export a BACPAC file and import it into MI1"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: the link replicates continuously by using distributed availability groups and is the only truly online migration to the Business Critical tier; SQL Server 2019 is supported.",
+    "Autocomplete LRS restores a fixed set of backups and requires the workload to stop before the last backup, so downtime is longer.",
+    "An offline migration keeps the source unavailable for the entire copy of 1.8 TB.",
+    "BACPAC export and import is offline and slow for a 1.8-TB database, and it doesn't carry Agent jobs."
+   ],
+   "explanation": "<p>The <b>Managed Instance link</b> uses distributed availability groups to replicate from SQL Server 2016–2022 to Azure SQL Managed Instance in near real time. It is the only solution for true online migration to the <b>Business Critical</b> tier, with cutover in seconds to minutes. LRS is minimal-downtime but still needs a final log backup and restore; offline methods don't meet the 5-minute requirement.</p>",
+   "reason": "The Managed Instance link provides near-real-time replication and is the only true online path to Business Critical.",
+   "learn": {
+    "title": "Overview of the Managed Instance link",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/managed-instance-link-feature-overview#migrate-to-azure"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The requirements combine a specific service tier, a source version and a very short cutover. Compare methods that restore backups with a method that keeps a live replica in sync over an availability group connection, and check which one the documentation calls truly online for that tier.</p>",
+    "links": [
+     {
+      "title": "Overview of the Managed Instance link – Migrate to Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/managed-instance-link-feature-overview#migrate-to-azure"
+     },
+     {
+      "title": "Overview of the Managed Instance link – Version supportability",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/managed-instance-link-feature-overview#version-supportability"
+     },
+     {
+      "title": "Log Replay Service (LRS) for Azure SQL Managed Instance – When to use Log Replay Service",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/log-replay-service-overview#when-to-use-log-replay-service"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "section": "case-fabrikam",
+   "domain": "plan",
+   "type": "yesno",
+   "stem": "<p>You are configuring storage on SQLVM1 to meet the SQLVM1 requirements.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "You should set host caching to Read-only on the data disk that stores the data files.",
+     "correct": true
+    },
+    {
+     "text": "You should set host caching to Read/write on the data disk that stores the transaction log.",
+     "correct": false
+    },
+    {
+     "text": "You should place tempdb on the local temporary (D:) drive.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>The SQL Server on Azure VMs checklist recommends <b>read-only</b> host caching for data-file disks and <b>none</b> for log-file disks; never enable read/write caching on disks that hold data or log files. For workloads that aren't part of an FCI, place <b>tempdb on the local ephemeral drive</b> (D:) for low latency.</p>",
+   "reason": "Use read-only caching for data, no caching for the log, and put tempdb on the local temporary drive.",
+   "learn": {
+    "title": "Checklist: Best practices for SQL Server on Azure VMs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/performance-guidelines-best-practices-checklist#storage"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Host caching helps read-heavy random I/O but can harm durability for write-heavy sequential I/O. tempdb is rebuilt every time SQL Server starts, so it can live on storage that doesn't survive a VM restart, provided the instance isn't clustered with shared storage.</p>",
+    "links": [
+     {
+      "title": "Checklist: Best practices for SQL Server on Azure VMs – Storage",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/performance-guidelines-best-practices-checklist#storage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "section": "case-fabrikam",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You need to meet the security requirement for the monitoring team on sql-fab-weu.</p><p>Which Transact-SQL should you run in the master database?</p>",
+   "options": [
+    "CREATE USER [SG-DBMonitoring] FROM EXTERNAL PROVIDER; ALTER ROLE db_datareader ADD MEMBER [SG-DBMonitoring];",
+    "CREATE LOGIN [SG-DBMonitoring] FROM EXTERNAL PROVIDER; ALTER SERVER ROLE ##MS_ServerStateManager## ADD MEMBER [SG-DBMonitoring];",
+    "CREATE LOGIN [SG-DBMonitoring] FROM EXTERNAL PROVIDER; ALTER SERVER ROLE ##MS_DatabaseManager## ADD MEMBER [SG-DBMonitoring];",
+    "CREATE LOGIN [SG-DBMonitoring] FROM EXTERNAL PROVIDER; ALTER SERVER ROLE ##MS_ServerStateReader## ADD MEMBER [SG-DBMonitoring];"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "db_datareader reads data, which the team must not do, and a role in master doesn't cover the other databases.",
+    "##MS_ServerStateManager## adds ALTER SERVER STATE, which goes beyond read-only monitoring.",
+    "##MS_DatabaseManager## lets members create and delete databases.",
+    "Correct: a Microsoft Entra login in the ##MS_ServerStateReader## server role can read the server-state DMVs without data access or change rights."
+   ],
+   "explanation": "<p>Azure SQL Database provides fixed <b>server-level roles</b> in master. <b>##MS_ServerStateReader##</b> grants VIEW SERVER STATE (and the performance and security state equivalents) for reading DMVs. ##MS_ServerStateManager## adds ALTER SERVER STATE, and ##MS_DatabaseManager## manages databases. Server roles are granted to <b>logins</b>, which you create for Entra groups with <code>CREATE LOGIN ... FROM EXTERNAL PROVIDER</code>.</p>",
+   "reason": "##MS_ServerStateReader## gives read-only server-state access for monitoring, granted to a Microsoft Entra login.",
+   "learn": {
+    "title": "Server roles for Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-server-roles"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Server-wide permissions in Azure SQL Database come from fixed server roles that are granted to logins in master, not to database users. The roles come in reader and manager pairs; least privilege for monitoring means being able to view state without changing it or touching data.</p>",
+    "links": [
+     {
+      "title": "Server roles for Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-server-roles"
+     },
+     {
+      "title": "Authorize database access to Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/logins-create-manage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "section": "case-fabrikam",
+   "domain": "monitor",
+   "type": "sequence",
+   "stem": "<p>You need to meet the performance requirements for the WMS database.</p><p>Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Migrate WMS to MI1 and keep compatibility level 150.",
+    "Ensure Query Store is in READ_WRITE mode and let it capture a representative workload baseline.",
+    "Change the database compatibility level to 160.",
+    "Use the Regressed Queries report to compare current plans with the baseline.",
+    "Force the previous plan, or apply a Query Store hint, for each regressed query.",
+    "Clear all Query Store data so that only plans compiled at level 160 are kept.",
+    "Set LEGACY_CARDINALITY_ESTIMATION = ON before you migrate the database."
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "explanation": "<p>The recommended upgrade pattern is to keep the original compatibility level, use <b>Query Store</b> to capture a baseline, raise the compatibility level, then use <b>Regressed Queries</b> to find queries whose performance got worse and <b>force the last good plan</b> (or add a hint). Clearing Query Store would destroy the baseline, and enabling the legacy cardinality estimator up front changes plans before you have a baseline.</p>",
+   "reason": "Keep the old level, capture a baseline in Query Store, upgrade, find regressions, then force good plans.",
+   "learn": {
+    "title": "Monitor performance by using the Query Store",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store#use-the-regressed-queries-feature"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>To detect a regression you need something to compare with, so the old plans and their runtime statistics must be captured before the change that might cause regressions. After the change, use the Query Store tooling that compares the two periods, and fix only the queries that got worse.</p>",
+    "links": [
+     {
+      "title": "Monitor performance by using the Query Store – Use the Regressed Queries feature",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store#use-the-regressed-queries-feature"
+     },
+     {
+      "title": "Best practices for monitoring workloads with Query Store – Check the status of forced plans regularly",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/best-practice-with-the-query-store#check-the-status-of-forced-plans-regularly"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "section": "case-fabrikam",
+   "domain": "auto",
+   "type": "single",
+   "stem": "<p>You need to meet the patching requirement for SQLVM1.</p><p>What should you do?</p>",
+   "options": [
+    "Use the SQL IaaS Agent extension's automated patching through Azure Update Manager with a Sunday maintenance window from 01:00 to 04:00.",
+    "Create a SQL Server Agent job that downloads and installs cumulative updates every Sunday.",
+    "Enable automatic tuning on the SQL Server instance.",
+    "Create an elastic job that runs Windows Update on SQLVM1."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: automated patching installs Windows and SQL Server updates, including cumulative updates, during a configured maintenance window, with minimal administrative effort.",
+    "A custom Agent job is fragile, needs more administration, and doesn't cover Windows updates cleanly.",
+    "Automatic tuning manages query plans and indexes, not software updates.",
+    "Elastic jobs run T-SQL against Azure SQL databases; they can't patch a VM's operating system."
+   ],
+   "explanation": "<p>The <b>SQL IaaS Agent extension</b> enables management features for SQL Server on Azure VMs, including automated backup, license model changes and <b>automatic patching through Azure Update Manager</b>. It installs Windows and SQL Server security and cumulative updates during a configured <b>maintenance window</b>.</p>",
+   "reason": "Automated patching through Azure Update Manager installs updates only in the configured maintenance window.",
+   "learn": {
+    "title": "Automate management with the SQL Server IaaS Agent extension",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-server-iaas-agent-extension-automate-management#feature-benefits"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>SQL Server on Azure VMs can be registered with an Azure extension that adds management features, one of which schedules OS and SQL Server updates in a window you define. Query-tuning and T-SQL job tools don't install software.</p>",
+    "links": [
+     {
+      "title": "Automate management with the SQL Server IaaS Agent extension – Feature benefits",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-server-iaas-agent-extension-automate-management#feature-benefits"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c6",
+   "section": "case-fabrikam",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p>You need to configure the connection strings for the customer portal to meet the portal requirements.</p><p>Which server names should you use?</p>",
+   "options": [
+    "Web app: sql-fab-weu.database.windows.net. Reporting service: sql-fab-neu.database.windows.net.",
+    "Web app: fog-portal.database.windows.net. Reporting service: fog-portal.database.windows.net with ApplicationIntent=ReadOnly.",
+    "Web app: fog-portal.secondary.database.windows.net. Reporting service: fog-portal.database.windows.net.",
+    "Web app: fog-portal.database.windows.net. Reporting service: fog-portal.secondary.database.windows.net with ApplicationIntent=ReadOnly."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Server names point to fixed servers, so the web app would need a new connection string after failover.",
+    "The read-write listener always resolves to the current primary, so the reporting service would read from the primary, not the geo-secondary.",
+    "The web app must write, so it can't use the read-only listener.",
+    "Correct: the read-write listener follows the primary, and the read-only listener follows the geo-secondary."
+   ],
+   "explanation": "<p>A failover group provides a <b>read-write listener</b> (<code>&lt;fog-name&gt;.database.windows.net</code>) that always points to the current primary and a <b>read-only listener</b> (<code>&lt;fog-name&gt;.secondary.database.windows.net</code>) that points to the geo-secondary. Both DNS names stay the same after failover, so connection strings don't change.</p>",
+   "reason": "Use the failover group's read-write listener for writes and its secondary (read-only) listener for reporting.",
+   "learn": {
+    "title": "Failover groups overview and best practices - Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db#use-the-read-only-listener-secondary"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Failover groups publish two DNS names that are updated automatically when roles switch: one always follows whichever server is currently writable, the other always follows the readable geo-secondary. Logical server names never move.</p>",
+    "links": [
+     {
+      "title": "Failover groups overview and best practices - Azure SQL Database – Use the read-write listener (primary)",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db#use-the-read-write-listener-primary"
+     },
+     {
+      "title": "Failover groups overview and best practices - Azure SQL Database – Use the read-only listener (secondary)",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db#use-the-read-only-listener-secondary"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "section": "series-zone",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You enable zone redundancy for db1.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 0,
+   "shuffleOptions": false,
+   "explanation": "<p>With <b>zone redundancy</b>, the replicas of a Business Critical database are spread across availability zones in the region. If a zone fails, the platform fails over automatically to a synchronous replica in another zone, with an RPO of 0 and the same connection string. For Business Critical, zone redundancy has no extra cost. This meets the goal.</p>",
+   "reason": "Zone redundancy gives automatic, zero-data-loss failover across zones without changing the connection string, at no extra cost for Business Critical.",
+   "learn": {
+    "title": "Availability through redundancy - Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla-local-zone-redundancy#high-availability-through-zone-redundancy"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Within one region, Azure SQL Database can spread its high-availability replicas across physically separate zones. Consider how the Business Critical replicas are kept in sync, who triggers failover, and whether the endpoint changes.</p>",
+    "links": [
+     {
+      "title": "Availability through redundancy - Azure SQL Database – High availability through zone redundancy",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla-local-zone-redundancy#high-availability-through-zone-redundancy"
+     },
+     {
+      "title": "Business continuity in Azure SQL Database – RTO and RPO",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview#rto-and-rpo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "section": "series-zone",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You create an active geo-replication secondary of db1 in North Europe.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>Active geo-replication protects against a regional outage, but failover is initiated per database by you (it isn't automatic), it replicates asynchronously, and the endpoint changes because the new primary is on a different logical server. It also adds the cost of a second database. This doesn't meet the goal.</p>",
+   "reason": "Geo-replication needs manual failover, can lose data, changes the endpoint and adds cost.",
+   "learn": {
+    "title": "Active geo-replication",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/active-geo-replication-overview"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Cross-region replication is designed for regional disasters. Check how it replicates (synchronously or not), who starts the failover, and what happens to the server name the application uses.</p>",
+    "links": [
+     {
+      "title": "Active geo-replication – Prepare for geo-failover",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/active-geo-replication-overview#prepare-for-geo-failover"
+     },
+     {
+      "title": "Business continuity in Azure SQL Database – RTO and RPO",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview#rto-and-rpo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "section": "series-zone",
+   "domain": "hadr",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You change the backup storage redundancy of db1 to zone-redundant storage (ZRS).</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>Backup storage redundancy only controls how <b>backup files</b> are replicated. ZRS backups survive a zone failure, but the database itself doesn't fail over automatically; you'd have to restore from backup, which takes time and creates a new database. This doesn't meet the goal.</p>",
+   "reason": "Backup redundancy protects backup files only; it doesn't provide automatic failover of the database.",
+   "learn": {
+    "title": "Automated backups in Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview#backup-storage-redundancy"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Distinguish between protecting the <i>backups</i> and keeping the <i>database</i> online. A restore always produces a new database and takes time, so ask whether this setting changes how the running database reacts to a zone failure.</p>",
+    "links": [
+     {
+      "title": "Automated backups in Azure SQL Database – Backup storage redundancy",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview#backup-storage-redundancy"
+     },
+     {
+      "title": "Availability through redundancy - Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla-local-zone-redundancy"
+     }
+    ]
+   }
+  }
+ ]
+}

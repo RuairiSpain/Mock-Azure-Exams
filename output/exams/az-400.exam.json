@@ -1,0 +1,2571 @@
+{
+  "$schema": "https://example.org/mock-exam.schema.json",
+  "schemaVersion": "1.2",
+  "exam": {
+    "code": "AZ-400",
+    "title": "Designing and Implementing Microsoft DevOps Solutions",
+    "certification": "Microsoft Certified: DevOps Engineer Expert",
+    "provider": "Microsoft",
+    "level": "Advanced",
+    "passingScore": 700,
+    "maxScore": 1000,
+    "durationMinutes": 100,
+    "skillsMeasuredAsOf": "2026-07-27",
+    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400",
+    "language": "en",
+    "version": "1.0.0",
+    "author": "Generated with Copilot Cowork",
+    "description": "Practice exam for AZ-400: Designing and Implementing Microsoft DevOps Solutions. 55 questions on Azure DevOps (Pipelines YAML, Boards, Repos, Artifacts) and GitHub (Actions, Advanced Security, branch protection), in three sections: a standard section, a Fabrikam case study and a repeated-scenario series. Every question has a learning hint with links to the documentation.",
+    "disclaimer": "Unofficial practice exam. The questions are original and written against the published AZ-400 skills outline (skills measured as of 27 July 2026) and the current Microsoft Learn and GitHub documentation. They are not actual exam content. Microsoft has announced that this certification and exam retire on 1 February 2027. Products change frequently; check the linked documentation for the latest behaviour.",
+    "settings": {
+      "allowPause": true,
+      "allowRestart": true,
+      "allowStop": true,
+      "allowGiveUp": true,
+      "allowLearnSearch": true,
+      "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+      "allowHints": true,
+      "defaultConfidence": "sure"
+    },
+    "selection": {
+      "mode": "all"
+    }
+  },
+  "domains": [
+    {
+      "id": "proc",
+      "name": "Design and implement processes and communications",
+      "weight": "10-15%",
+      "studyLinks": [
+        {
+          "title": "Link GitHub commits and pull requests to Azure Boards work items",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github"
+        },
+        {
+          "title": "Configure lead time and cycle time widgets",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time"
+        },
+        {
+          "title": "Use Markdown in Azure DevOps wikis",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance"
+        },
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+        }
+      ]
+    },
+    {
+      "id": "src",
+      "name": "Design and implement a source control strategy",
+      "weight": "10-15%",
+      "studyLinks": [
+        {
+          "title": "Set and manage branch policies (Azure Repos)",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies"
+        },
+        {
+          "title": "About protected branches (GitHub)",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "title": "About rulesets (GitHub)",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+        },
+        {
+          "title": "Work with large files in your Git repo",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/manage-large-files"
+        }
+      ]
+    },
+    {
+      "id": "pipe",
+      "name": "Design and implement build and release pipelines",
+      "weight": "50-55%",
+      "studyLinks": [
+        {
+          "title": "Add stages, dependencies and conditions",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages"
+        },
+        {
+          "title": "Use YAML templates in pipelines",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates"
+        },
+        {
+          "title": "Deployment jobs and strategies",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs"
+        },
+        {
+          "title": "Define approvals and checks",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals"
+        },
+        {
+          "title": "Reuse workflows (GitHub Actions)",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+        },
+        {
+          "title": "Set up staging environments in Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "Develop a security and compliance plan",
+      "weight": "10-15%",
+      "studyLinks": [
+        {
+          "title": "Configuring OpenID Connect in Azure (GitHub Actions)",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure"
+        },
+        {
+          "title": "Connect to Azure with an Azure Resource Manager service connection",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure"
+        },
+        {
+          "title": "Configure GitHub Advanced Security for Azure DevOps",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features"
+        },
+        {
+          "title": "Overview of Microsoft Defender for Cloud DevOps security",
+          "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction"
+        }
+      ]
+    },
+    {
+      "id": "instr",
+      "name": "Implement an instrumentation strategy",
+      "weight": "5-10%",
+      "studyLinks": [
+        {
+          "title": "Get started with log queries in Azure Monitor Logs",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries"
+        },
+        {
+          "title": "Introduction to Application Insights",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
+        },
+        {
+          "title": "Viewing GitHub Actions metrics",
+          "url": "https://docs.github.com/en/actions/how-tos/administer/view-metrics"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "main",
+      "title": "Section 1",
+      "type": "standard"
+    },
+    {
+      "id": "case-fabrikam",
+      "title": "Case study: Fabrikam, Inc.",
+      "type": "caseStudy",
+      "caseStudy": {
+        "title": "Fabrikam, Inc.",
+        "tabs": [
+          {
+            "title": "Overview",
+            "content": "<h3>Overview</h3><p>Fabrikam, Inc. runs an online booking platform for outdoor activities. About 120 engineers work in an Azure DevOps organization named <b>fabrikam</b>, in a project named <b>Booking</b>. Source code is in Azure Repos.</p><p>Fabrikam is modernizing its delivery process before a peak-season launch and wants to remove manual steps and long-lived secrets.</p>"
+          },
+          {
+            "title": "Existing environment",
+            "content": "<h3>Existing environment</h3><ul><li>A classic build pipeline named <b>Booking-CI</b> and a classic release pipeline named <b>Booking-CD</b>. Several variables are defined in the classic pipeline UI.</li><li>The web front end runs on Azure App Service on Linux (Premium v3 plan) in a web app named <b>booking-web</b>. The app has a deployment slot named <b>staging</b>.</li><li>Each slot has an app setting named <code>BookingDb</code> that holds a database connection string. The staging slot points to a test database.</li><li>An Azure Artifacts feed named <b>booking-feed</b> hosts internal npm packages, such as <code>@fabrikam/ui</code>, and has npmjs.com configured as an upstream source.</li><li>Pipelines deploy to Azure through an Azure Resource Manager service connection that uses a service principal with a client secret. The secret is rotated manually every 90 days.</li><li>Feature configuration is stored in Azure App Configuration.</li></ul>"
+          },
+          {
+            "title": "Requirements",
+            "content": "<h3>Requirements</h3><ul><li><b>Pipelines:</b> Move Booking-CI to a YAML pipeline that is stored with the code.</li><li><b>Deployment:</b> Swapping staging into production must never cause production to use the test database.</li><li><b>Release:</b> A new checkout experience must be enabled only for a group of beta testers at first, then for everyone, without redeploying the app.</li><li><b>Packages:</b> Builds must keep working for packages they already use, even when npmjs.com is unreachable. Only engineers who are allowed to add new external packages can cause the feed to keep a copy of them.</li><li><b>Security:</b> The connection to Azure must not depend on a stored secret.</li><li><b>Audit:</b> Pipeline runs that deploy to production must be kept for two years, while other runs follow the project retention settings.</li></ul>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "series-approvals",
+      "title": "Repeated-scenario questions",
+      "type": "repeatedScenario",
+      "scenario": {
+        "content": "<p>You have an Azure DevOps project that contains a multi-stage YAML pipeline. The stage <code>Deploy_Prod</code> contains a deployment job that targets an environment named <b>production</b>.</p><p>Members of the Contributors group can edit <code>azure-pipelines.yml</code> and run the pipeline.</p><p>You need to ensure that every deployment to production is approved by a member of the <b>Release Managers</b> group. Pipeline authors must not be able to remove this requirement by editing the YAML file.</p>"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1",
+      "section": "main",
+      "domain": "proc",
+      "type": "single",
+      "stem": "<p>Your team uses Azure Boards. A product owner wants a dashboard widget that shows how long it takes, on average, for a user story to be delivered from the moment it's <b>requested</b> (created) until it's <b>completed</b>.</p><p>Which widget should you add?</p>",
+      "options": [
+        "Lead Time",
+        "Cycle Time",
+        "Velocity",
+        "Sprint Burndown"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: lead time measures the elapsed time from work item creation to a Completed state.",
+        "Cycle time starts when the item first enters an In Progress state, not when it's created.",
+        "Velocity shows the amount of work completed per sprint, not elapsed time per item.",
+        "A burndown shows remaining work within one sprint, not per-item delivery time."
+      ],
+      "explanation": "<p><b>Lead time</b> is measured from the moment a work item is created until it reaches a state in the Completed category, so it reflects the customer's view of waiting time. <b>Cycle time</b> only starts when work actually begins (first In Progress state). Velocity and burndown charts measure throughput and remaining work, not elapsed time.</p>",
+      "reason": "Lead time runs from creation to completion, which matches the requested measure.",
+      "learn": {
+        "title": "Configure lead time and cycle time widgets – Key definitions",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time#key-definitions"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure Boards has two time-based flow metrics. They differ only in their <i>start</i> point: one starts when the item is created and the other when someone starts working on it. Compare each start point with what the product owner asked for.</p>",
+        "links": [
+          {
+            "title": "Configure lead time and cycle time widgets – Key definitions",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time#key-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "section": "main",
+      "domain": "proc",
+      "type": "single",
+      "stem": "<p>A product backlog item in Azure Boards has the following history:</p><ul><li>1 March: created (New)</li><li>4 March: moved to <i>Committed</i> (In Progress category)</li><li>8 March: moved to <i>Done</i> (Completed category)</li><li>10 March: reactivated and moved to <i>Committed</i></li><li>15 March: moved to <i>Done</i></li></ul><p>What cycle time does the Cycle Time widget report for this item?</p>",
+      "options": [
+        "4 days",
+        "9 days",
+        "11 days",
+        "14 days"
+      ],
+      "correct": 2,
+      "optionReasons": [
+        "4 days is only the first working interval and ignores the reactivation.",
+        "9 days adds the two working intervals together, but the widget doesn't sum intervals.",
+        "Correct: cycle time runs from the first In Progress state (4 March) to the final Completed state (15 March).",
+        "14 days is the lead time, measured from creation on 1 March."
+      ],
+      "explanation": "<p>For reactivated items, the Cycle Time widget measures from the <b>first</b> time the item entered an In Progress state until the <b>final</b> time it reached a Completed state: 4 March to 15 March = 11 days. Summing intervals (9 days) or using only the first interval (4 days) is wrong, and 14 days is the lead time.</p>",
+      "reason": "Cycle time spans from the first In Progress state to the final Completed state, 4 to 15 March.",
+      "learn": {
+        "title": "How cycle time handles reactivated work items",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time#how-cycle-time-handles-reactivated-work-items"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Cycle time starts when work begins, not when the item is created. When an item is reopened, Azure Boards doesn't reset the clock or add up separate intervals; read how the widget chooses its start and end dates for items that moved back and forth between categories.</p>",
+        "links": [
+          {
+            "title": "How cycle time handles reactivated work items",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time#how-cycle-time-handles-reactivated-work-items"
+          },
+          {
+            "title": "Key definitions",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time#key-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "section": "main",
+      "domain": "proc",
+      "type": "multi",
+      "stem": "<p>Your team plans work in Azure Boards and stores code in GitHub. The Azure Boards app is connected to the GitHub repository. You need work item 452 to show links to the related GitHub development activity.</p><p>Which two actions create a link to work item 452? Each correct answer presents a complete solution.</p>",
+      "options": [
+        "Include <code>AB#452</code> in a commit message.",
+        "Include <code>AB#452</code> in the pull request description.",
+        "Include <code>AB#452</code> in the pull request title.",
+        "Add a pull request comment that contains <code>AB#452</code>.",
+        "Include <code>#452</code> in a commit message."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: AB# mentions in commit messages create a link on the work item.",
+        "Correct: AB# mentions in a pull request description create a link.",
+        "AB# in a pull request title doesn't create a link.",
+        "AB# in a pull request comment doesn't create a link.",
+        "#452 without the AB prefix refers to a GitHub issue or pull request, not an Azure Boards work item."
+      ],
+      "explanation": "<p>The <code>AB#{ID}</code> syntax creates a link when it appears in a <b>commit message</b>, a <b>pull request description</b> or a GitHub <b>issue description</b>. It doesn't create a link from a pull request title or from comments, and <code>#452</code> alone is GitHub's own issue and pull request reference.</p>",
+      "reason": "AB# links are created from commit messages and pull request descriptions only.",
+      "learn": {
+        "title": "Use AB# to link from GitHub to Azure Boards work items",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github#use-ab-to-link-from-github-to-azure-boards-work-items"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>The Azure Boards app looks for a special prefix followed by the work item ID, but only in certain text fields of GitHub objects. Check the documented list of fields that are scanned, and notice which commonly used fields are explicitly excluded.</p>",
+        "links": [
+          {
+            "title": "Use AB# to link from GitHub to Azure Boards work items",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github#use-ab-to-link-from-github-to-azure-boards-work-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "section": "main",
+      "domain": "proc",
+      "type": "yesno",
+      "stem": "<p>Your Azure Boards project uses the Agile process and is connected to a GitHub repository whose default branch is <code>main</code>. Developers use keywords in pull request descriptions to update work items automatically.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "A pull request into main with the description <code>Fixes AB#101, AB#102</code> transitions both work items when it's merged.",
+          "correct": false
+        },
+        {
+          "text": "A pull request into <code>release/3.1</code> with the description <code>Fixes AB#205</code> transitions work item 205 when it's merged.",
+          "correct": false
+        },
+        {
+          "text": "When a keyword such as fixes is used, the work item moves to the first state in the Resolved category, or to the first Completed state if no Resolved state exists.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Only the first ID after a keyword transitions, so <code>Fixes AB#101, AB#102</code> transitions only 101; repeat the keyword before each ID to transition all of them. State transitions apply only when the pull request merges into the <b>default branch</b>. The target state is the first state in the Resolved category or, if there's none, the first Completed state.</p>",
+      "reason": "Keywords transition only the first listed ID, and only on merge into the default branch.",
+      "learn": {
+        "title": "Automatic link updates",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github#automatic-link-updates"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Transition keywords are parsed strictly: think about how many IDs one keyword applies to, and which branch the merge must target before Azure Boards changes any state. Also look at how the target state is chosen from the process's state categories.</p>",
+        "links": [
+          {
+            "title": "Automatic link updates",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github#automatic-link-updates"
+          },
+          {
+            "title": "Use AB# to link from GitHub to Azure Boards work items",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github#use-ab-to-link-from-github-to-azure-boards-work-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "section": "main",
+      "domain": "proc",
+      "type": "dropdown",
+      "stem": "<p>You're documenting your release process in an Azure DevOps project wiki. The page must show an automatically generated table of contents at the top and a diagram of the release flow drawn from text.</p><p>How should you complete the Markdown? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">{{0}}\n\n## Release flow\n\n{{1}}\ngraph LR\n  A[Commit] --&gt; B[CI build] --&gt; C[Release]\n:::</pre>",
+      "dropdowns": [
+        {
+          "label": "Table of contents",
+          "options": [
+            "[[_TOC_]]",
+            "[[_TOSP_]]",
+            "[TOC]",
+            "&lt;!-- toc --&gt;"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Diagram block",
+          "options": [
+            "::: mermaid",
+            "::: diagram",
+            "```graph",
+            "&lt;mermaid&gt;"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p><code>[[_TOC_]]</code> (case-sensitive) inserts a table of contents built from the page headings; <code>[[_TOSP_]]</code> lists subpages instead. Mermaid diagrams use either the <code>::: mermaid</code> container syntax closed with <code>:::</code> or a fenced code block tagged <code>mermaid</code>. Use <code>graph</code> rather than the <code>flowchart</code> keyword, which the wiki doesn't support.</p>",
+      "reason": "[[_TOC_]] builds the table of contents and ::: mermaid … ::: renders the diagram.",
+      "learn": {
+        "title": "Work with Mermaid diagrams",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance#work-with-mermaid-diagrams"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure DevOps wikis add special double-bracket tags for generated content: one for the headings on the page and another for child pages. Diagrams come from a widely used text-to-diagram language, wrapped in a container whose closing marker is already visible in the answer area.</p>",
+        "links": [
+          {
+            "title": "Table of contents for a wiki page",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance#table-of-contents-for-a-wiki-page"
+          },
+          {
+            "title": "Work with Mermaid diagrams",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance#work-with-mermaid-diagrams"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "section": "main",
+      "domain": "proc",
+      "type": "single",
+      "stem": "<p>Your team tracks issues in a GitHub project. The engineering manager wants a chart that shows how the numbers of open and completed items in the project <b>changed over the last month</b>.</p><p>What should you create?</p>",
+      "options": [
+        "A historical chart in project insights with the X-axis set to Time",
+        "A current chart in project insights grouped by Status",
+        "A saved board view filtered on <code>is:closed</code>",
+        "A roadmap layout grouped by iteration"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: historical charts track item state over time; the default is a burn-up chart.",
+        "Current charts show a snapshot of items now, not how counts changed.",
+        "A filtered view lists items; it doesn't chart trends.",
+        "A roadmap shows items on a timeline by date fields, not open and completed counts over time."
+      ],
+      "explanation": "<p>GitHub project insights offer <b>current charts</b> (a snapshot) and <b>historical charts</b>, which need the X-axis set to <b>Time</b> and track states such as Open, Completed and Not planned. The default historical chart is a burn-up chart, which is exactly what the manager asked for.</p>",
+      "reason": "Only historical charts (X-axis: Time) show how item states change over a period.",
+      "learn": {
+        "title": "About historical charts",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects#about-historical-charts"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Project insights have two chart families. One answers \"what does the project look like now?\"; the other answers \"how has it changed?\" and needs a particular X-axis setting.</p>",
+        "links": [
+          {
+            "title": "About insights for Projects",
+            "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+          },
+          {
+            "title": "About historical charts",
+            "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects#about-historical-charts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "section": "main",
+      "domain": "proc",
+      "type": "sequence",
+      "stem": "<p>Your team is adopting GitHub flow for a web app repository.</p><p>You need to describe the sequence a developer follows to deliver a change. Which five actions should be performed in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+      "actions": [
+        "Open a pull request to propose the change.",
+        "Create a short-lived branch from the default branch.",
+        "Merge the pull request into the default branch.",
+        "Make and commit the changes to the branch.",
+        "Address review comments and push further commits.",
+        "Create a long-lived release branch for each feature."
+      ],
+      "correct": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ],
+      "explanation": "<p>GitHub flow is a lightweight, branch-based workflow: create a branch, commit changes, open a pull request, respond to review feedback, then merge (and delete the branch). It doesn't use long-lived release branches per feature.</p>",
+      "reason": "GitHub flow: branch, commit, pull request, review, merge.",
+      "learn": {
+        "title": "Following GitHub flow",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow#following-github-flow"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>GitHub flow keeps the default branch always deployable and uses one short-lived branch per change. Review happens on the pull request, so the pull request must exist before feedback can be addressed, and merging is the last step.</p>",
+        "links": [
+          {
+            "title": "GitHub flow",
+            "url": "https://docs.github.com/en/get-started/using-github/github-flow#following-github-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s1",
+      "section": "main",
+      "domain": "src",
+      "type": "multi",
+      "stem": "<p>You manage an Azure Repos Git repository. You need to ensure that a pull request into <code>main</code> can be completed only if the CI pipeline succeeds for the merged code and the pull request is associated with an Azure Boards work item.</p><p>Which two branch policies should you configure? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Build validation",
+        "Check for linked work items set to Required",
+        "Limit merge types",
+        "Automatically included reviewers",
+        "Check for comment resolution"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: build validation runs a pipeline and blocks completion until it succeeds.",
+        "Correct: a Required linked-work-items policy blocks completion without a linked work item.",
+        "Limit merge types controls how the merge is done, not whether CI passed.",
+        "Automatically included reviewers adds people, but doesn't check CI or work items.",
+        "Comment resolution requires comments to be resolved, which isn't asked for."
+      ],
+      "explanation": "<p>A <b>build validation</b> policy queues a pipeline for the pull request and blocks completion until it succeeds. <b>Check for linked work items</b> set to Required blocks completion when no work item is linked (Optional only warns). The other policies control merge strategy, reviewers and comments.</p>",
+      "reason": "Build validation enforces a green CI run; Required linked work items enforces traceability.",
+      "learn": {
+        "title": "Set build validation",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies#set-build-validation"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Branch policies each enforce one rule before a pull request can complete. Match each requirement – a successful pipeline run and traceability to planning – to the policy that checks exactly that, and remember that some policies can be Optional (warning only) or Required.</p>",
+        "links": [
+          {
+            "title": "Set build validation",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies#set-build-validation"
+          },
+          {
+            "title": "Require linked work items",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies#require-linked-work-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "section": "main",
+      "domain": "src",
+      "type": "match",
+      "stem": "<p>You're configuring a branch protection rule for <code>main</code> in a GitHub repository.</p><p>Which setting should you enable for each requirement? To answer, drag the appropriate settings to the correct requirements. Each setting may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Require linear history",
+        "Dismiss stale pull request approvals when new commits are pushed",
+        "Require review from Code Owners",
+        "Require branches to be up to date before merging",
+        "Do not allow bypassing the above settings",
+        "Require signed commits"
+      ],
+      "targets": [
+        {
+          "text": "An approval must be given again if commits that change the diff are pushed after approval.",
+          "correct": 1
+        },
+        {
+          "text": "Merge commits must not appear in the history of main.",
+          "correct": 0
+        },
+        {
+          "text": "Changes to files in <code>/infra</code> must be approved by the platform team.",
+          "correct": 2
+        },
+        {
+          "text": "A pull request must be tested against the latest commit on main before it merges.",
+          "correct": 3
+        },
+        {
+          "text": "Repository administrators must also follow these rules.",
+          "correct": 4
+        }
+      ],
+      "explanation": "<p>Dismissing stale approvals forces re-review after new commits; linear history allows only squash or rebase merges; code owner review routes approval to the owners defined in CODEOWNERS; the strict status-check option requires the branch to be up to date; and by default admins can bypass rules unless <i>Do not allow bypassing the above settings</i> is enabled.</p>",
+      "reason": "Each requirement maps to the protection setting that enforces it; admins are bound only when bypass is disallowed.",
+      "learn": {
+        "title": "About protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#about-branch-protection-settings"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Read each requirement for its key word: <i>again</i> after new commits, <i>no merge commits</i>, <i>specific team</i> for a path, <i>latest</i> base commit, and <i>administrators</i>. Each maps to one branch protection setting; one setting isn't needed.</p>",
+        "links": [
+          {
+            "title": "About branch protection settings",
+            "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#about-branch-protection-settings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "section": "main",
+      "domain": "src",
+      "type": "single",
+      "stem": "<p>The <code>main</code> branch of a GitHub repository is targeted by:</p><ul><li>A branch protection rule that requires 2 approving reviews.</li><li>Ruleset A, which requires 3 approving reviews.</li><li>Ruleset B, which requires the status check <code>build</code> to pass.</li></ul><p>What's required to merge a pull request into main?</p>",
+      "options": [
+        "3 approving reviews and a passing <code>build</code> check",
+        "2 approving reviews and a passing <code>build</code> check",
+        "3 approving reviews only, because the most recently created ruleset takes priority",
+        "2 approving reviews only, because branch protection rules override rulesets"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: rules from all rulesets and the branch protection rule are aggregated and the most restrictive applies.",
+        "The less restrictive review count doesn't win when layered rules disagree.",
+        "Rulesets have no priority order; all of them apply together.",
+        "Branch protection rules don't override rulesets; both are combined."
+      ],
+      "explanation": "<p>Rulesets layer: when several rulesets and branch protection rules target the same branch, their rules are <b>aggregated</b>, and where the same rule is configured differently, the <b>most restrictive</b> version applies. So 3 reviews (from Ruleset A) and the build check (from Ruleset B) are both required.</p>",
+      "reason": "Rule layering aggregates all rules and applies the most restrictive version of each.",
+      "learn": {
+        "title": "About rule layering",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets#about-rule-layering"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>GitHub rulesets don't have priorities and don't replace classic branch protection rules. Think about what happens when several sources of rules target the same branch and two of them configure the same rule with different values.</p>",
+        "links": [
+          {
+            "title": "About rule layering",
+            "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets#about-rule-layering"
+          },
+          {
+            "title": "About rulesets and protected branches",
+            "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets#about-rulesets-and-protected-branches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "section": "main",
+      "domain": "src",
+      "type": "single",
+      "stem": "<p>The exhibit shows the <code>.github/CODEOWNERS</code> file in a GitHub repository. Branch protection requires review from code owners.</p><p>A developer opens a pull request that changes only <code>src/payments/main.tf</code>. Whose approval satisfies the code owner requirement?</p>",
+      "options": [
+        "@contoso/platform",
+        "@contoso/payments",
+        "@contoso/backend",
+        "@contoso/dev-leads"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "*.tf matches, but a later line in the file also matches and takes precedence.",
+        "Correct: /src/payments/ is the last matching pattern, so it defines the owner.",
+        "/src/ matches, but later matching lines override it.",
+        "* matches every file, but it's the first line and is overridden by later matches."
+      ],
+      "explanation": "<p>In a CODEOWNERS file, the <b>last matching pattern takes precedence</b>. The file <code>src/payments/main.tf</code> matches <code>*</code>, <code>/src/</code>, <code>*.tf</code> and <code>/src/payments/</code>; the last of these is <code>/src/payments/</code>, so @contoso/payments must approve.</p>",
+      "reason": "The last matching CODEOWNERS pattern wins, and /src/payments/ comes after *.tf.",
+      "learn": {
+        "title": "CODEOWNERS syntax",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-syntax"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Several lines in the exhibit match the changed file. CODEOWNERS doesn't combine owners from all matches or choose the most specific pattern; it uses a simple ordering rule. Work through the file from top to bottom and decide which matching line GitHub keeps.</p>",
+        "links": [
+          {
+            "title": "CODEOWNERS syntax",
+            "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-syntax"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": ".github/CODEOWNERS",
+          "type": "code",
+          "content": "*                 @contoso/dev-leads\n/src/             @contoso/backend\n*.tf              @contoso/platform\n/src/payments/    @contoso/payments\ndocs/             @contoso/docs\n"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "section": "main",
+      "domain": "src",
+      "type": "single",
+      "stem": "<p>A game studio stores source code in Azure Repos. Artists need to version 200-MB texture and audio files alongside the code. Clones are becoming slow because every clone downloads the full history of these binaries.</p><p>What should you use?</p>",
+      "options": [
+        "Git Large File Storage (Git LFS)",
+        "A <code>.gitignore</code> entry for the binary files",
+        "Shallow clones with <code>--depth 1</code> for all users",
+        "Attachments in the project wiki"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Git LFS stores pointers in the repo and the binary content in separate storage.",
+        ".gitignore stops the files being versioned at all, which doesn't meet the requirement.",
+        "Shallow clones reduce history but don't solve storing large binaries, and don't suit everyday development.",
+        "Wiki attachments aren't versioned with the code."
+      ],
+      "explanation": "<p><b>Git LFS</b> replaces large files in the repository with small pointer files and keeps the binary content in separate remote storage, so clones download only the versions they need. Azure Repos fully supports Git LFS at no extra cost.</p>",
+      "reason": "Git LFS keeps large binaries versioned but out of the main Git history.",
+      "learn": {
+        "title": "What is Git Large File Storage (Git LFS)?",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/manage-large-files#what-is-git-large-file-storage-git-lfs"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Git stores every version of every file in the full history that each clone downloads, which hurts with large binaries that change often. Look for the Git extension that keeps the files versioned while storing only lightweight references in the repository itself.</p>",
+        "links": [
+          {
+            "title": "What is Git Large File Storage (Git LFS)?",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/manage-large-files#what-is-git-large-file-storage-git-lfs"
+          },
+          {
+            "title": "Strategies for large binary source files",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/manage-large-files#strategies-for-large-binary-source-files"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "section": "main",
+      "domain": "src",
+      "type": "sequence",
+      "stem": "<p>A developer accidentally committed a storage account key to a GitHub repository and pushed it to <code>main</code> three days ago. Several collaborators have cloned the repository since then.</p><p>You need to remove the key from the repository history and limit the risk. Which five actions should you perform in sequence?</p>",
+      "actions": [
+        "Push the rewritten history with <code>git push --force --mirror origin</code>.",
+        "Revoke or rotate the exposed storage account key.",
+        "Ask collaborators to rebase, not merge, their branches onto the rewritten history.",
+        "Run <code>git filter-repo --sensitive-data-removal --invert-paths --path &lt;file&gt;</code> on a fresh clone.",
+        "Contact GitHub Support to remove cached views and references to the old commits.",
+        "Delete the file in a new commit and push it to main."
+      ],
+      "correct": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ],
+      "explanation": "<p>First <b>rotate or revoke</b> the secret, because rewriting history doesn't make an exposed credential safe. Then rewrite history with <b>git filter-repo</b>, <b>force-push</b> the result, ask <b>GitHub Support</b> to purge cached views and pull request refs, and have collaborators <b>rebase</b> (merging would reintroduce the old commits). Deleting the file in a new commit leaves the key in history.</p>",
+      "reason": "Rotate first, rewrite with filter-repo, force-push, purge caches via Support, then collaborators rebase.",
+      "learn": {
+        "title": "Removing sensitive data from a repository",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#about-removing-sensitive-data-from-a-repository"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Think about what makes a leaked credential harmless (it's not the history rewrite). Then remember that a rewrite happens locally first, must replace the remote, leaves copies in GitHub's caches, and can be undone by anyone who merges an old clone back in.</p>",
+        "links": [
+          {
+            "title": "Removing sensitive data from a repository",
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#about-removing-sensitive-data-from-a-repository"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>The exhibit shows part of a YAML pipeline. A run is triggered by a commit to <code>main</code>. The <b>Build</b> stage succeeds and the <b>Test</b> stage fails.</p><p>Which stages run?</p>",
+      "options": [
+        "Build, Test and Notify only",
+        "Build, Test, Notify and Audit",
+        "Build, Test, Deploy and Notify",
+        "Build and Test only"
+      ],
+      "correct": 1,
+      "optionReasons": [
+        "Audit has <code>dependsOn: []</code>, so it starts at the beginning of the run and also runs.",
+        "Correct: Audit runs in parallel from the start, Notify runs because Test failed, and Deploy is skipped.",
+        "Deploy's condition includes succeeded(), which is false because Test failed.",
+        "Notify's failed() condition is true and Audit has no dependencies, so both run."
+      ],
+      "explanation": "<p><code>dependsOn: []</code> removes the implicit dependency on the previous stage, so <b>Audit</b> runs in parallel at the start. <b>Deploy</b> uses <code>and(succeeded(), …)</code>, which is false because Test failed. <b>Notify</b> depends on Test with <code>condition: failed()</code>, so it runs.</p>",
+      "reason": "Audit has no dependencies, Notify runs on Test failure and Deploy requires success.",
+      "learn": {
+        "title": "Specify dependencies",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#specify-dependencies"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>By default a stage depends on the stage before it and runs only if its dependencies succeeded. An empty dependency list changes when a stage starts, and a custom condition replaces the default success check. Evaluate each stage's dependencies and condition separately.</p>",
+        "links": [
+          {
+            "title": "Specify dependencies",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#specify-dependencies"
+          },
+          {
+            "title": "Define conditions",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#define-conditions"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": "azure-pipelines.yml (excerpt)",
+          "type": "code",
+          "content": "stages:\n- stage: Build\n  jobs: [ ... ]\n\n- stage: Test\n  dependsOn: Build\n  jobs: [ ... ]\n\n- stage: Deploy\n  dependsOn: Test\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  jobs: [ ... ]\n\n- stage: Notify\n  dependsOn: Test\n  condition: failed()\n  jobs: [ ... ]\n\n- stage: Audit\n  dependsOn: []\n  jobs: [ ... ]\n"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "section": "main",
+      "domain": "pipe",
+      "type": "dropdown",
+      "stem": "<p>You deploy a microservice to an AKS namespace registered as a resource in an Azure Pipelines environment. You need to send traffic to the new version in increments of 10% and then 25%, check application health after traffic moves at each increment, and roll back if anything fails.</p><p>How should you complete the deployment job? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">- deployment: DeployOrders\n  environment: prod.orders\n  strategy:\n    {{0}}:\n      increments: [10, 25]\n      deploy:\n        steps: [ ... KubernetesManifest@1 ... ]\n      {{1}}:\n        pool: server\n        steps: [ ... health check ... ]\n      on:\n        {{2}}:\n          steps: [ ... reject and roll back ... ]</pre>",
+      "dropdowns": [
+        {
+          "label": "Strategy",
+          "options": [
+            "canary",
+            "rolling",
+            "runOnce",
+            "blueGreen"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Health-check hook",
+          "options": [
+            "postRouteTraffic",
+            "preDeploy",
+            "routeTraffic",
+            "deploy"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Rollback hook",
+          "options": [
+            "failure",
+            "success",
+            "always",
+            "rollback"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>The <b>canary</b> strategy iterates the deploy, routeTraffic and postRouteTraffic hooks for each value in <code>increments</code>. <b>postRouteTraffic</b> runs after traffic is routed and typically monitors health. <b>on: failure</b> runs rollback or clean-up steps. Rolling is supported only for VM resources, runOnce has no increments, and there's no blueGreen keyword.</p>",
+      "reason": "Canary with increments; postRouteTraffic for health checks; on: failure for rollback.",
+      "learn": {
+        "title": "Canary deployment strategy",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#canary-deployment-strategy"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Deployment jobs have lifecycle hooks that run before deploying, during deployment, while routing traffic, after routing traffic, and on success or failure. Only one built-in strategy takes a list of traffic percentages and repeats the hooks for each step.</p>",
+        "links": [
+          {
+            "title": "Deployment strategies",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#deployment-strategies"
+          },
+          {
+            "title": "Canary deployment strategy",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#canary-deployment-strategy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b3",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>An Azure Pipelines environment contains 20 virtual machine resources that host an IIS website. You need a YAML deployment job that updates no more than four VMs at a time, so the remaining VMs keep serving requests.</p><p>Which deployment strategy should you use?</p>",
+      "options": [
+        "<code>rolling</code> with <code>maxParallel: 4</code>",
+        "<code>runOnce</code> with <code>maxParallel: 4</code>",
+        "<code>canary</code> with <code>increments: [4]</code>",
+        "A classic deployment group job with a parallelism setting"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: rolling deploys to a batch of VM targets per iteration, sized by maxParallel.",
+        "runOnce runs each hook once and doesn't batch targets.",
+        "Canary increments are traffic percentages, mainly for Kubernetes, not VM batches.",
+        "Deployment groups are a classic feature; the requirement is a YAML deployment job."
+      ],
+      "explanation": "<p>The <b>rolling</b> strategy is supported for VM resources and replaces the old version on a fixed set of VMs in each iteration. <code>maxParallel</code> sets how many targets (a number or a percentage) are updated at once, keeping the rest available.</p>",
+      "reason": "Rolling with maxParallel updates VM targets in batches while others keep serving.",
+      "learn": {
+        "title": "Rolling deployment strategy",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#rolling-deployment-strategy"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>One deployment strategy is designed for virtual machine targets and replaces instances batch by batch. Look for the setting that limits how many targets are updated in parallel.</p>",
+        "links": [
+          {
+            "title": "Rolling deployment strategy",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#rolling-deployment-strategy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b4",
+      "section": "main",
+      "domain": "pipe",
+      "type": "match",
+      "stem": "<p>You're configuring checks on an Azure Pipelines environment named <b>production</b>.</p><p>Which check should you use for each requirement? To answer, drag the appropriate checks to the correct requirements. Each check may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Approvals",
+        "Branch control",
+        "Business hours",
+        "Exclusive lock",
+        "Required template",
+        "Query Azure Monitor alerts"
+      ],
+      "targets": [
+        {
+          "text": "Only runs from <code>refs/heads/main</code> can deploy.",
+          "correct": 1
+        },
+        {
+          "text": "Deployments can start only between 08:00 and 18:00 on weekdays.",
+          "correct": 2
+        },
+        {
+          "text": "When several runs are waiting, only the latest one deploys.",
+          "correct": 3
+        },
+        {
+          "text": "The pipeline must extend from the central security template.",
+          "correct": 4
+        },
+        {
+          "text": "Deployment must wait while any alert rule on the production app is fired.",
+          "correct": 5
+        }
+      ],
+      "explanation": "<p><b>Branch control</b> restricts which branches can use the resource; <b>Business hours</b> limits the time window; <b>Exclusive lock</b> lets one run use the resource at a time and, with the default <code>runLatest</code> behaviour, cancels older waiting runs; <b>Required template</b> fails runs that don't extend from a given template; and <b>Query Azure Monitor alerts</b> passes only when no alert rules are activated. Approvals aren't needed for these requirements.</p>",
+      "reason": "Each requirement maps to one built-in environment check.",
+      "learn": {
+        "title": "Define approvals and checks",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#approvals"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Checks are configured on the resource, not in YAML, and each check tests one condition: who or which branch, when, how many runs at once, what the pipeline is built from, or the health signals in Azure Monitor. Match the key constraint in each requirement to that list.</p>",
+        "links": [
+          {
+            "title": "Branch control",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#branch-control"
+          },
+          {
+            "title": "Exclusive lock",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#exclusive-lock"
+          },
+          {
+            "title": "Required template",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#required-template"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b6",
+      "section": "main",
+      "domain": "pipe",
+      "type": "multi",
+      "stem": "<p>Your organization requires that every YAML pipeline that deploys to the <b>production</b> environment runs a malware-scanning stage from a central repository. Pipeline authors must not be able to skip or remove the stage.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Create an extends template in the central repository that injects the scanning stage with <code>isSkippable: false</code>.",
+        "Add a Required template check to the production environment that references the template.",
+        "Publish the scanning steps as an includes template that each pipeline references with <code>- template:</code>.",
+        "Add the scanning stage with <code>condition: always()</code> to each pipeline.",
+        "Store a variable named <code>RunMalwareScan</code> with the value <code>true</code> in a variable group."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: an extends template defines the pipeline structure, and isSkippable: false stops the stage being deselected at run time.",
+        "Correct: the Required template check fails any run that doesn't extend from the approved template.",
+        "Include templates are inserted by the author, who can simply remove the reference.",
+        "Authors can still edit or delete a stage in their own YAML.",
+        "A variable doesn't force the stage to exist or run."
+      ],
+      "explanation": "<p>An <b>extends template</b> controls what a pipeline may contain, and <code>isSkippable: false</code> prevents users from skipping that stage. A <b>Required template</b> check on the environment makes the run fail if the pipeline doesn't extend from the approved template. Because checks live on the resource and not in YAML, authors can't remove the enforcement.</p>",
+      "reason": "The extends template injects a non-skippable stage, and the Required template check enforces its use.",
+      "learn": {
+        "title": "Extend from a template",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates#extend-from-a-template"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>There are two template styles: one simply inserts content where the author chooses, the other defines the structure a pipeline must follow. Enforcement also needs something pipeline authors can't edit; think about where checks are stored and which stage property stops users deselecting a stage at queue time.</p>",
+        "links": [
+          {
+            "title": "Extend from a template",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates#extend-from-a-template"
+          },
+          {
+            "title": "Required template",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#required-template"
+          },
+          {
+            "title": "Mark a stage as unskippable",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#mark-a-stage-as-unskippable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7",
+      "section": "main",
+      "domain": "pipe",
+      "type": "dropdown",
+      "stem": "<p>Your pipeline must extend from <code>secure-build.yml</code>, which is stored in the Azure Repos repository <code>PipelineTemplates</code> in the <code>Platform</code> project of the same organization. The pipeline must always use the template version tagged <code>v2.1</code>.</p><p>How should you complete the YAML? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">resources:\n  repositories:\n  - repository: templates\n    type: {{0}}\n    name: Platform/PipelineTemplates\n    ref: {{1}}\n\nextends:\n  template: secure-build.yml{{2}}</pre>",
+      "dropdowns": [
+        {
+          "label": "Repository type",
+          "options": [
+            "git",
+            "github",
+            "azurerepos",
+            "tfsgit"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Ref",
+          "options": [
+            "refs/tags/v2.1",
+            "v2.1",
+            "tags/v2.1",
+            "refs/heads/v2.1"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Template reference",
+          "options": [
+            "@templates",
+            "@self",
+            ":templates",
+            "#templates"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>For Azure Repos, the repository resource uses <code>type: git</code> and <code>name: &lt;project&gt;/&lt;repo&gt;</code>. Pin a version with a full ref such as <code>refs/tags/v2.1</code> (without a ref, <code>refs/heads/main</code> is used). Reference a template in another repository with <code>@</code> and the alias from <code>resources</code>; <code>@self</code> refers to the pipeline's own repository.</p>",
+      "reason": "type: git, ref: refs/tags/v2.1 and template@alias reference a pinned template in another repo.",
+      "learn": {
+        "title": "Use YAML templates – Reference template paths",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates#reference-template-paths"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Templates in other repositories are declared as repository resources. Azure Repos and GitHub use different <code>type</code> values, refs must be fully qualified branch or tag names, and a template is linked to a resource through the alias you gave it.</p>",
+        "links": [
+          {
+            "title": "Use YAML templates – Reference template paths",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates#reference-template-paths"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b8",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You have two YAML pipelines in Azure Pipelines: <b>web-ci</b> builds and publishes artifacts, and <b>web-cd</b> deploys them. You need web-cd to start automatically whenever a web-ci run completes for the <code>main</code> branch.</p><p>What should you add to web-cd?</p>",
+      "options": [
+        "A <code>resources.pipelines</code> entry with <code>source: web-ci</code> and a trigger that includes the main branch",
+        "A CI trigger: <code>trigger: [ main ]</code>",
+        "A scheduled trigger that runs every 15 minutes",
+        "A <code>pr</code> trigger for the main branch"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: a pipeline resource trigger starts this pipeline when the source pipeline completes, filtered by branch.",
+        "A CI trigger fires on commits to the repository, not when another pipeline finishes.",
+        "A schedule runs on a timer and could deploy stale or missing builds.",
+        "A PR trigger runs for pull requests, not for completed pipeline runs."
+      ],
+      "explanation": "<p>Declare the upstream pipeline as a <b>pipeline resource</b> (<code>resources: pipelines: - pipeline: alias, source: web-ci</code>) and add <code>trigger: branches: include: [ main ]</code>. Combine with <code>trigger: none</code> if you don't want commits to start web-cd too.</p>",
+      "reason": "A pipeline resource trigger runs web-cd when web-ci completes on main.",
+      "learn": {
+        "title": "Configure pipeline resource triggers",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/pipeline-triggers#configure-pipeline-resource-triggers"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure Pipelines can start a pipeline from repository events, schedules, pull requests or the completion of another pipeline. The last option is configured by declaring the other pipeline as a resource and adding branch filters to it.</p>",
+        "links": [
+          {
+            "title": "Configure pipeline resource triggers",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/pipeline-triggers#configure-pipeline-resource-triggers"
+          },
+          {
+            "title": "Branch filters",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/pipeline-triggers#branch-filters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b9",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>A YAML pipeline builds an app in an Azure Repos repository and publishes Cobertura code coverage results. You need each pull request into main to show coverage for the <b>changed lines</b> and to be blocked when that coverage is below 80%.</p><p>What should you do?</p>",
+      "options": [
+        "Add an <code>azurepipelines-coverage.yml</code> file with an 80% target, and add a branch policy that requires the coverage status",
+        "Set a <code>failIfCoverageEmpty</code> input on the publish task",
+        "Add a build validation policy and set its expiration to immediately",
+        "Switch the coverage format to .coverage files"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the settings file sets the diff-coverage target and the branch policy makes the status blocking.",
+        "That input only fails when no coverage is found; it doesn't compare against a target.",
+        "Build validation reruns the build but doesn't measure coverage of changed lines.",
+        "Changing format doesn't add a threshold, and Cobertura already supports the enhanced view."
+      ],
+      "explanation": "<p>Diff coverage for pull requests works with Azure Repos. A file named <code>azurepipelines-coverage.yml</code> sets the target (the default is 70%). The coverage status is advisory until you add a <b>branch policy</b> that requires it.</p>",
+      "reason": "The coverage settings file sets 80% and a branch policy makes the status check mandatory.",
+      "learn": {
+        "title": "Configure diff coverage",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/review-code-coverage-results#configure-diff-coverage"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure Pipelines can post a coverage status for only the lines a pull request changes. Find how the target percentage is configured (there's a default you must change) and how an advisory status becomes something that blocks completion.</p>",
+        "links": [
+          {
+            "title": "Configure diff coverage",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/review-code-coverage-results#configure-diff-coverage"
+          },
+          {
+            "title": "Enforce branch protection with a code coverage policy",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/review-code-coverage-results#enforce-branch-protection-with-a-code-coverage-policy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10",
+      "section": "main",
+      "domain": "pipe",
+      "type": "yesno",
+      "stem": "<p>You add the <code>Cache@2</code> task to an Azure Pipelines YAML pipeline to reuse npm packages between runs.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "The Cache task requires both a <code>key</code> and a <code>path</code> input.",
+          "correct": true
+        },
+        {
+          "text": "A pipeline run for a pull request can save cache entries that later runs on the target branch will restore.",
+          "correct": false
+        },
+        {
+          "text": "A cache that isn't used for seven days expires.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>The Cache task has two required inputs, <code>key</code> and <code>path</code>. For isolation, pull request runs can <b>read</b> the target branch's cache but can't write to it. Caches are immutable, can't be cleared manually and expire after seven days without activity.</p>",
+      "reason": "key and path are required, PR runs can't write the target branch cache, and idle caches expire after 7 days.",
+      "learn": {
+        "title": "Configure the Cache task",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching#configure-the-cache-task"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Pipeline caching is designed for safety: a cache is identified by a key computed from files such as lock files, and caches are isolated by branch so untrusted runs can't poison the cache that trusted runs use. Also check how long unused caches live.</p>",
+        "links": [
+          {
+            "title": "Configure the Cache task",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching#configure-the-cache-task"
+          },
+          {
+            "title": "Cache isolation and security",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching#cache-isolation-and-security"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>Your code is in GitHub and is built by Azure Pipelines. You need pipeline results to appear as GitHub Checks with per-job detail, and repository collaborators must be able to start an optional pipeline by commenting <code>/azp run</code> on a pull request and get a reply.</p><p>How should Azure Pipelines connect to GitHub?</p>",
+      "options": [
+        "Install the Azure Pipelines GitHub App",
+        "Use an OAuth connection",
+        "Use a GitHub personal access token",
+        "Use an incoming webhook service connection"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the GitHub App posts Checks per run and job and supports comment trigger replies.",
+        "OAuth runs as your personal identity and posts only commit statuses, not Checks.",
+        "A PAT also uses a personal identity and doesn't support Checks.",
+        "An incoming webhook triggers pipelines from generic events; it doesn't report GitHub Checks."
+      ],
+      "explanation": "<p>The <b>Azure Pipelines GitHub App</b> runs as the Azure Pipelines identity and is the recommended connection. It integrates with GitHub Checks (results per run and per job), and its replies to <code>/AzurePipelines run</code> (<code>/azp run</code>) comments are only shown with the app. OAuth and PAT connections post a single status per run.</p>",
+      "reason": "Only the GitHub App integration provides Checks per job and comment-trigger replies.",
+      "learn": {
+        "title": "Access to GitHub repositories",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github#access-to-github-repositories"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure Pipelines can authenticate to GitHub in three ways that differ in which identity is used and how results are reported back. Compare how each one shows status in GitHub and which supports the richer Checks experience.</p>",
+        "links": [
+          {
+            "title": "Access to GitHub repositories",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github#access-to-github-repositories"
+          },
+          {
+            "title": "Status updates",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github#status-updates"
+          },
+          {
+            "title": "Comment triggers",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github#comment-triggers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b12",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You need build agents for Azure Pipelines that meet these requirements:</p><ul><li>Reach package servers that are only reachable from your company network.</li><li>Scale automatically, without you managing VM scale sets or agent software in your subscription.</li><li>Optionally keep agent state between jobs to speed up builds with warm caches.</li></ul><p>What should you use?</p>",
+      "options": [
+        "Managed DevOps Pools",
+        "Microsoft-hosted agents",
+        "Self-hosted agents on Azure VMs that you manage",
+        "Azure Virtual Machine Scale Set agent pools"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Managed DevOps Pools are Microsoft-managed, can connect to your network and can keep agent state.",
+        "Microsoft-hosted agents can't reach private company networks and are always fresh.",
+        "Self-hosted VMs work but you must manage, patch and scale them yourself.",
+        "Scale set agent pools run in your subscription, so you manage the scale set; Managed DevOps Pools is their evolution."
+      ],
+      "explanation": "<p><b>Managed DevOps Pools</b> are an evolution of VM Scale Set agent pools. The VMs run in a Microsoft-managed subscription, the pool can connect to your company network, and agents can optionally keep state for up to 7 days to benefit from warm caches. Microsoft-hosted agents can't reach private resources; self-hosted and scale set agents add management overhead.</p>",
+      "reason": "Managed DevOps Pools combine private network access, managed scaling and optional agent state.",
+      "learn": {
+        "title": "Overview of Managed DevOps Pools – Benefits",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/managed-devops-pools/overview#benefits"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Weigh the agent options on two axes: who runs and patches the infrastructure, and whether agents can reach private networks. One newer service was created specifically to combine the convenience of hosted agents with the network access and customization of self-hosted agents.</p>",
+        "links": [
+          {
+            "title": "Overview of Managed DevOps Pools",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/managed-devops-pools/overview#usage-scenarios"
+          },
+          {
+            "title": "Benefits",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/managed-devops-pools/overview#benefits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b14",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>The exhibit shows the strategy of a GitHub Actions job.</p><p>How many jobs does the matrix create, and how many run at the same time?</p>",
+      "options": [
+        "5 jobs, with at most 2 running at the same time",
+        "6 jobs, with at most 2 running at the same time",
+        "5 jobs, all running at the same time",
+        "4 jobs, with at most 2 running at the same time"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: 2 × 3 = 6 combinations minus 1 excluded = 5, and max-parallel limits concurrency to 2.",
+        "The exclude entry removes one combination.",
+        "max-parallel limits the number of concurrent jobs to 2.",
+        "Only one combination (windows-latest with Node 18) is excluded."
+      ],
+      "explanation": "<p>The matrix multiplies 2 operating systems by 3 Node.js versions (6 combinations). <code>exclude</code> removes windows-latest with Node 18, leaving <b>5</b>. <code>max-parallel: 2</code> caps concurrent jobs at 2. <code>fail-fast</code> cancels in-progress and queued jobs if one fails, but doesn't change the count.</p>",
+      "reason": "6 combinations minus one exclusion = 5 jobs; max-parallel caps concurrency at 2.",
+      "learn": {
+        "title": "Excluding matrix configurations",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#excluding-matrix-configurations"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A matrix creates one job for every combination of its variables. Entries under <code>exclude</code> remove combinations, while a separate setting limits how many of the resulting jobs may run at once.</p>",
+        "links": [
+          {
+            "title": "Excluding matrix configurations",
+            "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#excluding-matrix-configurations"
+          },
+          {
+            "title": "Defining the maximum number of concurrent jobs",
+            "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#defining-the-maximum-number-of-concurrent-jobs"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": ".github/workflows/ci.yml (excerpt)",
+          "type": "code",
+          "content": "jobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      fail-fast: true\n      max-parallel: 2\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node: [18, 20, 22]\n        exclude:\n          - os: windows-latest\n            node: 18\n"
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "section": "main",
+      "domain": "pipe",
+      "type": "dropdown",
+      "stem": "<p>Your organization <b>contoso</b> stores a shared deployment workflow in the repository <code>contoso/platform</code>. Application repositories in the same organization must call it, pass all of their secrets to it, and use an immutable version of the workflow.</p><p>How should you complete the YAML? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\"># contoso/platform: .github/workflows/deploy.yml\non:\n  {{0}}:\n    inputs:\n      environment:\n        type: string\n        required: true\n\n# Application repository: .github/workflows/release.yml\njobs:\n  deploy:\n    uses: contoso/platform/{{1}}@{{2}}\n    with:\n      environment: production\n    secrets: {{3}}</pre>",
+      "dropdowns": [
+        {
+          "label": "Trigger",
+          "options": [
+            "workflow_call",
+            "workflow_dispatch",
+            "repository_dispatch",
+            "workflow_run"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Path",
+          "options": [
+            ".github/workflows/deploy.yml",
+            "workflows/deploy.yml",
+            ".github/workflows/shared/deploy.yml",
+            ".github/actions/deploy/action.yml"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Version",
+          "options": [
+            "&lt;full commit SHA&gt;",
+            "main",
+            "latest",
+            "v1 (branch)"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Secrets",
+          "options": [
+            "inherit",
+            "all",
+            "passthrough",
+            "${{ secrets }}"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>A reusable workflow is triggered by <code>on: workflow_call</code> and must be in <code>.github/workflows</code> (subdirectories aren't supported). Callers reference it at job level with <code>{owner}/{repo}/.github/workflows/{file}@{ref}</code>; a commit SHA is the safest, immutable ref. <code>secrets: inherit</code> passes all the caller's secrets within the same organization or enterprise.</p>",
+      "reason": "workflow_call, a .github/workflows path, a commit SHA and secrets: inherit.",
+      "learn": {
+        "title": "Calling a reusable workflow",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#calling-a-reusable-workflow"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Reusable workflows have their own trigger event, a strict location rule, and a <code>@ref</code> suffix that can be a branch, tag or commit; only one of those can't move. Secrets can be mapped one by one or passed implicitly with a single keyword.</p>",
+        "links": [
+          {
+            "title": "Creating a reusable workflow",
+            "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#creating-a-reusable-workflow"
+          },
+          {
+            "title": "Calling a reusable workflow",
+            "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#calling-a-reusable-workflow"
+          },
+          {
+            "title": "Passing inputs and secrets to a reusable workflow",
+            "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#passing-inputs-and-secrets-to-a-reusable-workflow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b16",
+      "section": "main",
+      "domain": "pipe",
+      "type": "yesno",
+      "stem": "<p>The exhibit shows the concurrency setting of a GitHub Actions deployment workflow.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "If two commits are pushed to main in quick succession, the run in progress for the first commit is cancelled.",
+          "correct": true
+        },
+        {
+          "text": "A run for main and a run for <code>release/1.0</code> can run at the same time.",
+          "correct": true
+        },
+        {
+          "text": "Without <code>cancel-in-progress: true</code>, a new run in the group would cancel the run that's already in progress.",
+          "correct": false
+        }
+      ],
+      "explanation": "<p>Only one run per concurrency group is active at a time. The group includes <code>github.ref</code>, so different branches use different groups and run in parallel. By default a new run cancels only a <b>pending</b> run in the group; <code>cancel-in-progress: true</code> also cancels the one that's running.</p>",
+      "reason": "Groups are per ref; cancel-in-progress cancels the running job, while the default only replaces pending runs.",
+      "learn": {
+        "title": "Control the concurrency of workflows and jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>A concurrency group is just a string: runs whose expressions produce the same string share the group. Compare the default behaviour for a run that's waiting with the behaviour for one that's already executing.</p>",
+        "links": [
+          {
+            "title": "Control the concurrency of workflows and jobs",
+            "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "title": ".github/workflows/deploy.yml (excerpt)",
+          "type": "code",
+          "content": "concurrency:\n  group: deploy-${{ github.ref }}\n  cancel-in-progress: true\n"
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "section": "main",
+      "domain": "pipe",
+      "type": "multi",
+      "stem": "<p>You deploy a web app to Azure App Service on Linux, Premium v3 plan. You need to minimize downtime and cold starts when a new version goes live, and be able to return to the previous version quickly.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "Deploy to a staging slot and swap it with production.",
+        "Set <code>WEBSITE_SWAP_WARMUP_PING_PATH</code> to the app's health endpoint.",
+        "Enable auto swap on the staging slot.",
+        "Move the app to the Free tier to use additional slots.",
+        "Use the rolling strategy in a YAML deployment job targeting the web app."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: a swap warms the new version in the staging slot and can be swapped back to roll back.",
+        "Correct: custom warm-up makes the swap wait until the health endpoint responds.",
+        "Auto swap isn't supported for web apps on Linux.",
+        "Deployment slots require the Standard, Premium or Isolated tier.",
+        "The rolling strategy supports only virtual machine resources."
+      ],
+      "explanation": "<p>Deploying to a <b>staging slot</b> and <b>swapping</b> avoids downtime, and swapping back is a fast rollback. <b>Custom warm-up</b> (<code>WEBSITE_SWAP_WARMUP_PING_PATH</code>) ensures instances are ready before traffic moves. Auto swap isn't supported on Linux, slots need Standard tier or higher, and the rolling strategy is only for VMs.</p>",
+      "reason": "Slot swap gives zero-downtime releases and rollback; custom warm-up avoids cold starts.",
+      "learn": {
+        "title": "Swap deployment slots",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#swap-deployment-slots"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>App Service slots let you warm a new version before it receives production traffic and reverse the change by swapping again. Check which slot features are available on Linux, which tiers support slots, and how to tell App Service when an instance is really ready.</p>",
+        "links": [
+          {
+            "title": "Swap deployment slots",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#swap-deployment-slots"
+          },
+          {
+            "title": "Specify custom warm-up",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#specify-custom-warm-up"
+          },
+          {
+            "title": "Configure auto swap",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#configure-auto-swap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b20",
+      "section": "main",
+      "domain": "pipe",
+      "type": "match",
+      "stem": "<p>You're designing release strategies for several products.</p><p>Which strategy should you use for each scenario? To answer, drag the appropriate strategies to the correct scenarios. Each strategy may be used once, more than once, or not at all.</p>",
+      "values": [
+        "Blue-green",
+        "Canary",
+        "Ring-based",
+        "Feature flags",
+        "A/B testing",
+        "Recreate"
+      ],
+      "targets": [
+        {
+          "text": "Two identical production environments; all traffic switches at once and you switch back to roll back.",
+          "correct": 0
+        },
+        {
+          "text": "The new version receives 10% of traffic, then more as confidence grows.",
+          "correct": 1
+        },
+        {
+          "text": "Internal users get the release first, then early adopters, then all customers.",
+          "correct": 2
+        },
+        {
+          "text": "Code is deployed dark and a capability is turned on at run time without redeploying.",
+          "correct": 3
+        },
+        {
+          "text": "Two variants are shown to different users to see which gives more sign-ups.",
+          "correct": 4
+        }
+      ],
+      "explanation": "<p><b>Blue-green</b> switches traffic between two identical environments (for example, App Service slot swaps). <b>Canary</b> routes a growing percentage of traffic to the new version. <b>Ring-based</b> deployment exposes the release to successive groups of users. <b>Feature flags</b> separate deployment from release. <b>A/B testing</b> compares variants against a business metric. Recreate isn't needed.</p>",
+      "reason": "Each scenario's defining feature maps to one progressive-exposure strategy.",
+      "learn": {
+        "title": "Deployment strategies (deployment jobs)",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#deployment-strategies"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Ask what each scenario varies: whole environments, a percentage of traffic, groups of users in sequence, a run-time switch in the code, or a comparison of two variants to measure an outcome.</p>",
+        "links": [
+          {
+            "title": "Canary deployment strategy",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs#canary-deployment-strategy"
+          },
+          {
+            "title": "Swap deployment slots",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#swap-deployment-slots"
+          },
+          {
+            "title": "Feature management overview",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b21",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>A pull request pipeline deploys a Bicep file to a resource group. Before approval, reviewers want to see which resources the deployment would create, modify or delete, without making any changes.</p><p>Which command should the pipeline run?</p>",
+      "options": [
+        "<code>az deployment group what-if</code>",
+        "<code>az deployment group validate</code>",
+        "<code>az bicep build</code>",
+        "<code>az deployment group create --mode Complete</code>"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: what-if previews the changes, such as Create, Modify and Delete, without deploying.",
+        "validate checks that the template is valid but doesn't list resource changes.",
+        "bicep build only compiles Bicep to an ARM JSON template.",
+        "create deploys the changes, and Complete mode can delete resources."
+      ],
+      "explanation": "<p>The <b>what-if</b> operation compares the template with the current state and reports change types such as Create, Delete, Modify, NoChange and Ignore, without deploying anything. You can also use <code>--confirm-with-what-if</code> on <code>create</code> for interactive runs.</p>",
+      "reason": "what-if previews resource changes without deploying.",
+      "learn": {
+        "title": "Running the what-if operation",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if#running-the-what-if-operation"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure Resource Manager has an operation designed to preview a deployment's effect on existing resources and list a change type for each one. Validation and compilation alone don't compare the template with what's already deployed.</p>",
+        "links": [
+          {
+            "title": "Running the what-if operation",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if#running-the-what-if-operation"
+          },
+          {
+            "title": "Understand what-if results",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if#understand-what-if-results"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b22",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You currently use Azure Automation State Configuration to keep IIS settings consistent on Azure VMs and on on-premises servers connected through Azure Arc. The service is being retired. Configuration drift must be corrected automatically, and compliance must be reported through Azure Policy.</p><p>What should you use?</p>",
+      "options": [
+        "Azure Machine Configuration with the <i>Apply and Autocorrect</i> mode",
+        "Azure Machine Configuration with the <i>Audit</i> mode",
+        "The Custom Script Extension, run by a nightly pipeline",
+        "An Azure Pipelines deployment job with the rolling strategy"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Machine Configuration is assigned through Azure Policy and Apply and Autocorrect fixes drift.",
+        "Audit only reports drift; it doesn't correct it.",
+        "A scheduled script doesn't give continuous, policy-based compliance reporting.",
+        "A deployment job pushes changes at release time; it doesn't monitor or correct drift."
+      ],
+      "explanation": "<p><b>Azure Machine Configuration</b> audits and configures operating system settings as code for Azure and Arc-enabled machines, and is assigned through <b>Azure Policy</b>. Its enforcement modes are Audit, Apply and Monitor, and <b>Apply and Autocorrect</b>; only the last one fixes drift whenever it occurs. It's the replacement for Automation State Configuration.</p>",
+      "reason": "Machine Configuration with Apply and Autocorrect enforces settings and reports compliance through Azure Policy.",
+      "learn": {
+        "title": "What is Azure Machine Configuration? – Enforcement modes",
+        "url": "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/01-overview-concepts#enforcement-modes-for-custom-policies"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>The successor to Automation State Configuration works through Azure Policy and supports both Azure and Arc-enabled servers. It offers several enforcement modes: compare what each mode does when the machine drifts away from the desired state.</p>",
+        "links": [
+          {
+            "title": "What is Azure Machine Configuration?",
+            "url": "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/01-overview-concepts#enforcement-modes-for-custom-policies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b24",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>Tests in your Azure Pipelines release sometimes fail and then pass when rerun without code changes. Tests run with the Visual Studio Test task. You need Azure DevOps to identify these tests automatically and exclude them from the test pass percentage.</p><p>What should you do?</p>",
+      "options": [
+        "Enable flaky test management with system detection in the project's Test management settings, and don't include flaky tests in the test pass percentage",
+        "Set <code>continueOnError: true</code> on the test task",
+        "Add a retry count of 3 to the job",
+        "Move the tests to a separate stage that uses <code>condition: always()</code>"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: system detection marks tests that pass on rerun as flaky, and they can be left out of the pass percentage.",
+        "continueOnError hides all failures and doesn't identify flaky tests.",
+        "Retrying the job masks failures and doesn't report which tests are flaky.",
+        "A separate stage doesn't detect flakiness or change the pass percentage."
+      ],
+      "explanation": "<p><b>Flaky test management</b> is enabled in Project settings &gt; Test management. With <b>system detection</b>, a test that fails and then passes on rerun is marked as flaky (this works with the VSTest task). If you choose not to include flaky tests in the summary, they're removed from the pass percentage.</p>",
+      "reason": "Flaky test management detects tests that pass on rerun and can exclude them from the pass rate.",
+      "learn": {
+        "title": "Enable flaky test management",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management#enable-flaky-test-management"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure DevOps has a built-in feature that classifies unreliable tests, either automatically from rerun behaviour or through an API. It also controls how those tests count towards the test summary. Hiding errors isn't the same as identifying them.</p>",
+        "links": [
+          {
+            "title": "Enable flaky test management",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management#enable-flaky-test-management"
+          },
+          {
+            "title": "Flaky test management and reporting",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management#flaky-test-management-and-reporting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b28",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>Your team publishes NuGet packages to an Azure Artifacts feed. Other teams must be able to consume only package versions that have passed your QA tests, while your team continues to publish new versions to the same feed.</p><p>What should you do?</p>",
+      "options": [
+        "Promote validated versions to the @release view and have other teams use that view",
+        "Create a second feed and copy each validated package to it manually",
+        "Append <code>-rc</code> to the version of untested packages",
+        "Set permissions on individual package versions"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: views let you share a quality-filtered subset of a feed.",
+        "A second feed works but adds manual effort; views are designed for this.",
+        "Version suffixes signal quality but don't prevent consumers from using untested versions.",
+        "Azure Artifacts doesn't support per-version permissions."
+      ],
+      "explanation": "<p>Every feed has the <b>@local</b>, <b>@prerelease</b> and <b>@release</b> views. Packages are always published to the base feed (@local); when a version passes validation you <b>promote</b> it to a view such as @release, and consumers point to <code>feed@release</code> to see only those versions.</p>",
+      "reason": "Feed views share a quality-filtered subset; promote validated versions to @release.",
+      "learn": {
+        "title": "Release packages with feed views",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/views#release-packages-with-feed-views"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure Artifacts lets you expose different subsets of one feed to different consumers, and recommends using them – rather than version numbers – to communicate quality. Find out where packages land when published and how they move into those subsets.</p>",
+        "links": [
+          {
+            "title": "What are feed views? – Default view",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/views#default-view"
+          },
+          {
+            "title": "Release packages with feed views",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/views#release-packages-with-feed-views"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b30",
+      "section": "main",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>A GitHub Actions workflow deploys to an environment named <b>production</b>. Two of the five members of the release team must not be able to approve their own deployments, and the job must wait 30 minutes after approval before starting.</p><p>What should you configure on the production environment?</p>",
+      "options": [
+        "Required reviewers with <i>Prevent self-review</i> enabled, and a wait timer of 30 minutes",
+        "A branch protection rule on main that requires two approvals",
+        "A ruleset that requires the <code>deploy</code> status check",
+        "A concurrency group with <code>cancel-in-progress: false</code>"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: environment protection rules provide reviewers, prevent self-review and add a wait timer.",
+        "Branch protection governs merges into branches, not deployments to environments.",
+        "A status check rule controls merging, not when a deployment job may start.",
+        "Concurrency limits parallel runs; it doesn't add approvals or delays."
+      ],
+      "explanation": "<p>GitHub environments support deployment protection rules: <b>required reviewers</b> (up to six users or teams, only one of whom needs to approve), a <b>Prevent self-review</b> option, a <b>wait timer</b> in minutes, and deployment branch and tag restrictions. Environment secrets become available only after the rules pass.</p>",
+      "reason": "Environment protection rules provide required reviewers, Prevent self-review and a wait timer.",
+      "learn": {
+        "title": "Managing environments for deployment – Creating an environment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments#creating-an-environment"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>In GitHub, rules that gate a <i>deployment job</i> are configured on the environment the job targets, not on branches. Look at the environment's protection options for who must approve, whether the person who triggered the run can approve, and delays.</p>",
+        "links": [
+          {
+            "title": "Managing environments for deployment",
+            "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments#creating-an-environment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>Three App Service apps and one Azure Functions app must read secrets from the same Azure Key Vault. You want to grant Key Vault access once, before the apps are created, and the identity must remain if one of the apps is deleted.</p><p>Which type of identity should you use?</p>",
+      "options": [
+        "A user-assigned managed identity",
+        "A system-assigned managed identity for each app",
+        "A service principal with a client secret stored in app settings",
+        "A personal access token"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: a user-assigned identity has its own lifecycle and can be shared by several resources.",
+        "System-assigned identities are tied to one resource and are deleted with it.",
+        "A client secret must be stored and rotated, which managed identities avoid.",
+        "PATs are for Azure DevOps or GitHub, not for Key Vault access."
+      ],
+      "explanation": "<p>A <b>user-assigned managed identity</b> is created as a standalone Azure resource with an independent lifecycle, so you can grant it access before the apps exist, share it across apps and keep it when an app is deleted. A <b>system-assigned</b> identity is created with, and deleted with, a single resource.</p>",
+      "reason": "User-assigned identities are standalone, shareable and outlive the apps that use them.",
+      "learn": {
+        "title": "Differences between system-assigned and user-assigned managed identities",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview#differences-between-system-assigned-and-user-assigned-managed-identities"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Managed identities come in two types that differ in lifecycle and sharing. Check which type exists independently of the resources that use it and can be associated with more than one resource.</p>",
+        "links": [
+          {
+            "title": "Managed identity types",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview#managed-identity-types"
+          },
+          {
+            "title": "Differences between system-assigned and user-assigned managed identities",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview#differences-between-system-assigned-and-user-assigned-managed-identities"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "section": "main",
+      "domain": "sec",
+      "type": "dropdown",
+      "stem": "<p>A GitHub Actions workflow must deploy to Azure without storing a client secret in GitHub. You've created a Microsoft Entra app registration for the deployment.</p><p>How should you complete the configuration? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">permissions:\n  {{0}}: write\n  contents: read\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n    - uses: azure/login@v2\n      with:\n        client-id: ${{ secrets.AZURE_CLIENT_ID }}\n        {{1}}: ${{ secrets.AZURE_TENANT_ID }}\n        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}\n\n# In Microsoft Entra ID, add a {{2}} to the app registration\n# that trusts this repository's production environment.</pre>",
+      "dropdowns": [
+        {
+          "label": "Permission",
+          "options": [
+            "id-token",
+            "actions",
+            "deployments",
+            "secrets"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Login input",
+          "options": [
+            "tenant-id",
+            "client-secret",
+            "creds",
+            "audience"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Entra ID configuration",
+          "options": [
+            "federated credential",
+            "client secret",
+            "certificate",
+            "API permission"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p>OpenID Connect requires <code>permissions: id-token: write</code> so the job can request a token (it grants no write access to resources). <code>azure/login</code> then uses <code>client-id</code>, <code>tenant-id</code> and <code>subscription-id</code>, with no secret. In Entra ID, a <b>federated credential</b> on the app registration trusts tokens issued for the repository and environment.</p>",
+      "reason": "id-token: write, tenant-id in azure/login, and a federated credential on the app registration.",
+      "learn": {
+        "title": "Configuring OpenID Connect in Azure – Adding permissions settings",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure#adding-permissions-settings"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>With OIDC, the workflow asks GitHub for a short-lived identity token and exchanges it for an Azure token. The workflow needs permission to request that token, the login step needs to know which directory and app to use, and Entra ID must be told to trust tokens from this repository.</p>",
+        "links": [
+          {
+            "title": "Adding the federated credentials to Azure",
+            "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure#adding-the-federated-credentials-to-azure"
+          },
+          {
+            "title": "Adding permissions settings",
+            "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure#adding-permissions-settings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>Workflow A creates a release tag and pushes it to the repository by using <code>GITHUB_TOKEN</code>. Workflow B is triggered by <code>on: push: tags: ['v*']</code>, but it doesn't run when workflow A pushes a tag. It does run when a developer pushes a tag.</p><p>You need workflow B to run automatically after workflow A pushes the tag. What should you do?</p>",
+      "options": [
+        "In workflow A, push the tag by using a GitHub App installation token instead of <code>GITHUB_TOKEN</code>.",
+        "Grant <code>contents: write</code> to <code>GITHUB_TOKEN</code> in workflow A.",
+        "Change workflow B to trigger on <code>push: branches: [main]</code>.",
+        "Add <code>permissions: actions: write</code> to workflow B."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: events created with a GitHub App installation token can trigger workflows.",
+        "Workflow A can already push; the issue is that GITHUB_TOKEN events don't start new runs.",
+        "A tag push doesn't produce a branch push event, so B would still not run.",
+        "Permissions in workflow B don't affect whether events from GITHUB_TOKEN trigger it."
+      ],
+      "explanation": "<p>To prevent recursive runs, events caused by <code>GITHUB_TOKEN</code> don't create new workflow runs (except <code>workflow_dispatch</code> and <code>repository_dispatch</code>). Pushing with a <b>GitHub App installation token</b> (or a personal access token) produces an event that does trigger workflow B.</p>",
+      "reason": "Events created with GITHUB_TOKEN don't trigger new workflow runs; use a GitHub App token.",
+      "learn": {
+        "title": "GITHUB_TOKEN (concepts)",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>GitHub deliberately limits what happens when a workflow's automatic token creates new events, to stop workflows from triggering each other in loops. Think about which kind of credential produces events that GitHub treats like those from a separate actor.</p>",
+        "links": [
+          {
+            "title": "GITHUB_TOKEN (concepts)",
+            "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+          },
+          {
+            "title": "Granting additional permissions",
+            "url": "https://docs.github.com/en/actions/tutorials/authenticate-with-github_token#granting-additional-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "section": "main",
+      "domain": "sec",
+      "type": "yesno",
+      "stem": "<p>You enable GitHub Advanced Security for Azure DevOps on an Azure Repos repository, including push protection, and add CodeQL to the build pipeline.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "Push protection blocks secrets that were committed before it was enabled.",
+          "correct": false
+        },
+        {
+          "text": "CodeQL analysis in Azure Pipelines uses the <code>AdvancedSecurity-Codeql-Init</code> and <code>AdvancedSecurity-Codeql-Analyze</code> tasks.",
+          "correct": true
+        },
+        {
+          "text": "Dependency scanning alerts are part of GitHub Code Security for Azure DevOps.",
+          "correct": true
+        }
+      ],
+      "explanation": "<p>Push protection evaluates only <b>new pushes</b> after it's enabled; secrets already in the history are found by repository-level secret scanning alerts instead. CodeQL is added to a pipeline with the AdvancedSecurity CodeQL init and analyze tasks. The offering is split into <b>Secret Protection</b> (push protection and secret alerts) and <b>Code Security</b> (dependency alerts, CodeQL and third-party findings).</p>",
+      "reason": "Push protection only checks new pushes; CodeQL uses the AdvancedSecurity tasks; dependency alerts belong to Code Security.",
+      "learn": {
+        "title": "Set up secret scanning",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>GitHub Advanced Security for Azure DevOps is sold as two products: one focused on secrets and one on code and dependencies. Also consider when push protection inspects content: at push time, or across the whole existing history.</p>",
+        "links": [
+          {
+            "title": "Set up secret scanning",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-secret-scanning"
+          },
+          {
+            "title": "Set up code scanning",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-code-scanning"
+          },
+          {
+            "title": "Set up dependency scanning",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features#set-up-dependency-scanning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c6",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>Your security team wants one place to see security findings – code, secrets, dependencies and infrastructure as code – across your Azure DevOps organizations, GitHub organizations and GitLab groups, and to relate them to the cloud resources they deploy.</p><p>What should you use?</p>",
+      "options": [
+        "Microsoft Defender for Cloud DevOps security",
+        "GitHub Advanced Security for Azure DevOps",
+        "An Azure Monitor workbook",
+        "Azure Boards dashboards"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Defender for Cloud connects all three DevOps platforms and gives a code-to-cloud view.",
+        "GHAzDO scans Azure Repos only, not GitHub or GitLab.",
+        "A workbook visualizes data but doesn't connect to and assess DevOps platforms.",
+        "Boards dashboards track work items, not security posture."
+      ],
+      "explanation": "<p><b>Defender for Cloud DevOps security</b> connects Azure DevOps, GitHub and GitLab environments to a central console, shows findings for code, secrets, dependencies and IaC, and links them to cloud resources (code to cloud). GitHub Advanced Security results can surface in it.</p>",
+      "reason": "Defender for Cloud DevOps security centralizes findings across Azure DevOps, GitHub and GitLab.",
+      "learn": {
+        "title": "Manage your DevOps environments in Defender for Cloud",
+        "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction#manage-your-devops-environments-in-defender-for-cloud"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>The requirement spans three different DevOps platforms and connects code to deployed cloud resources. Look for the cloud security posture service that onboards DevOps environments through connectors.</p>",
+        "links": [
+          {
+            "title": "Overview of Microsoft Defender for Cloud DevOps security",
+            "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction#manage-your-devops-environments-in-defender-for-cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c7",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>Forty business analysts need to create and edit work items, create queries and approve release pipelines in a private Azure DevOps project. They don't need code access, and you want to avoid license costs.</p><p>Which access level should you assign?</p>",
+      "options": [
+        "Stakeholder",
+        "Basic",
+        "Basic + Test Plans",
+        "Visual Studio Subscriber"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Stakeholder access is free and covers work items, queries and release approvals.",
+        "Basic includes code access and is a paid license beyond the free users.",
+        "Basic + Test Plans adds test management and costs more.",
+        "Visual Studio subscriptions are paid and include far more than needed."
+      ],
+      "explanation": "<p><b>Stakeholder</b> access is free for an unlimited number of users. In a private project, stakeholders can create and modify work items, create queries, and view and approve release pipelines, but can't access Azure Repos.</p>",
+      "reason": "Stakeholder access is free and covers work items, queries and release approvals.",
+      "learn": {
+        "title": "Stakeholder access quick reference – Azure Boards",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/security/stakeholder-access#azure-boards"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Azure DevOps has a free access level intended for people who track work and take part in approvals but don't write code. Check what it allows in Boards and Pipelines in a private project.</p>",
+        "links": [
+          {
+            "title": "Stakeholder access quick reference",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/security/stakeholder-access#azure-boards"
+          },
+          {
+            "title": "Public versus private feature access",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/security/stakeholder-access#public-versus-private-feature-access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8",
+      "section": "main",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>An iOS build in Azure Pipelines needs an Apple signing certificate (.p12 file). The file must not be stored in the repository, must be encrypted at rest, and only authorized pipelines may use it. You want to use only built-in Azure DevOps features.</p><p>What should you do?</p>",
+      "options": [
+        "Upload the file as a secure file, authorize the pipeline to use it, and download it with the <code>DownloadSecureFile@1</code> task",
+        "Commit the file encrypted with a password stored in a secret variable",
+        "Store the file as a base64 string in a non-secret pipeline variable",
+        "Attach the file to the project wiki and restrict the page permissions"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: secure files are encrypted, kept outside the repo and require pipeline authorization.",
+        "The file would still be in the repository, which isn't allowed.",
+        "A non-secret variable exposes the content in plain text.",
+        "Wiki attachments aren't designed for pipeline secrets and are stored in a Git repo."
+      ],
+      "explanation": "<p><b>Secure files</b> (Pipelines &gt; Library) store files such as signing certificates and provisioning profiles encrypted on the server, up to 10 MB each. YAML pipelines must be authorized to use them, and the <code>DownloadSecureFile@1</code> task downloads the file to the agent and exposes its path in an output variable.</p>",
+      "reason": "Secure files are encrypted, outside the repo, need pipeline authorization and are downloaded by a task.",
+      "learn": {
+        "title": "Use a secure file in a pipeline",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files#use-a-secure-file-in-a-pipeline"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Azure Pipelines' Library holds variable groups and a second kind of protected asset meant for whole files such as certificates. Look at how a pipeline is authorized to use it and which task makes it available to a job.</p>",
+        "links": [
+          {
+            "title": "Use a secure file in a pipeline",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files#use-a-secure-file-in-a-pipeline"
+          },
+          {
+            "title": "Authorize a YAML pipeline to use a secure file",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files#authorize-a-yaml-pipeline-to-use-a-secure-file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9",
+      "section": "main",
+      "domain": "sec",
+      "type": "multi",
+      "stem": "<p>For a GitHub repository, you need to:</p><ul><li>Block pull requests that add dependencies with known vulnerabilities.</li><li>Be notified about vulnerable dependencies that are already on the default branch.</li></ul><p>Which two features should you use? Each correct answer presents part of the solution.</p>",
+      "options": [
+        "The dependency review action, configured as a required status check",
+        "Dependabot alerts",
+        "Secret scanning push protection",
+        "CodeQL default setup",
+        "Dependabot version updates"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "completeSolution": false,
+      "optionReasons": [
+        "Correct: dependency review fails pull requests that introduce vulnerable packages and can block merges.",
+        "Correct: Dependabot alerts report vulnerable dependencies already in the default branch.",
+        "Push protection blocks secrets, not vulnerable dependencies.",
+        "CodeQL finds vulnerabilities in your own code, not in third-party packages.",
+        "Version updates keep packages current; they aren't driven by vulnerabilities."
+      ],
+      "explanation": "<p>The <b>dependency review action</b> compares dependency changes in a pull request and fails when a vulnerable package is added; as a required check it blocks the merge. <b>Dependabot alerts</b> use the dependency graph and the GitHub Advisory Database to alert on vulnerable dependencies on the default branch.</p>",
+      "reason": "Dependency review blocks new vulnerable dependencies; Dependabot alerts cover existing ones.",
+      "learn": {
+        "title": "Dependency review – About the dependency review action",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review#about-the-dependency-review-action"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Separate the two moments in the requirement: <i>before</i> a dependency change merges, and <i>after</i> it's already on the default branch. GitHub has one supply-chain feature for each moment; tools that look at your own code or secrets solve different problems.</p>",
+        "links": [
+          {
+            "title": "Dependency review",
+            "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review#about-the-dependency-review-action"
+          },
+          {
+            "title": "Dependabot alerts",
+            "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts#when-dependabot-sends-alerts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i1",
+      "section": "main",
+      "domain": "instr",
+      "type": "dropdown",
+      "stem": "<p>VMs send performance counters to a Log Analytics workspace. You need a KQL query that calculates the average CPU usage per computer for each hour of the last day and returns the 10 computer-hours with the highest average.</p><p>How should you complete the query? To answer, select the appropriate options in the answer area.</p>",
+      "template": "<pre class=\"code\">Perf\n| where TimeGenerated &gt; ago(1d)\n| where ObjectName == \"Processor\" and CounterName == \"% Processor Time\"\n| {{0}} avg(CounterValue) by Computer, {{1}}(TimeGenerated, 1h)\n| {{2}} 10 by avg_CounterValue</pre>",
+      "dropdowns": [
+        {
+          "label": "Aggregation operator",
+          "options": [
+            "summarize",
+            "extend",
+            "project",
+            "where"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Time grouping function",
+          "options": [
+            "bin",
+            "ago",
+            "now",
+            "todatetime"
+          ],
+          "correct": 0
+        },
+        {
+          "label": "Final operator",
+          "options": [
+            "top",
+            "take",
+            "distinct",
+            "count"
+          ],
+          "correct": 0
+        }
+      ],
+      "explanation": "<p><code>summarize avg(CounterValue) by Computer, bin(TimeGenerated, 1h)</code> groups rows by computer and hourly time buckets. <code>top 10 by avg_CounterValue</code> sorts the results (descending by default) and returns the first 10; <code>take</code> returns arbitrary rows without sorting.</p>",
+      "reason": "summarize … by bin(TimeGenerated, 1h), then top 10 by the average.",
+      "learn": {
+        "title": "Aggregate and group results",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries#aggregate-and-group-results"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>KQL aggregations group rows with one operator, and time-based grouping needs a function that rounds timestamps into fixed-size buckets. To get the highest values you need an operator that sorts as well as limits, unlike one that returns any rows.</p>",
+        "links": [
+          {
+            "title": "Aggregate and group results",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries#aggregate-and-group-results"
+          },
+          {
+            "title": "Sort results",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries#sort-results"
+          },
+          {
+            "title": "Limit results",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries#limit-results"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "section": "main",
+      "domain": "instr",
+      "type": "single",
+      "stem": "<p>Your solution consists of a web front end, three APIs and a SQL database, all instrumented with Application Insights. You need a visual overview that shows how the components call each other and where failures and slow calls occur.</p><p>Which Application Insights experience should you use?</p>",
+      "options": [
+        "Application map",
+        "Availability",
+        "Live metrics",
+        "Usage funnels"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Application map visualizes components, dependencies, failures and latency.",
+        "Availability tests check whether an endpoint responds; they don't map components.",
+        "Live metrics shows near-real-time telemetry, not the architecture.",
+        "Funnels analyze user journeys, not service dependencies."
+      ],
+      "explanation": "<p><b>Application map</b> gives a visual overview of your application's architecture and how its components interact, built from distributed telemetry, and highlights failures and performance problems on each connection.</p>",
+      "reason": "Application map shows components, their dependencies, failures and latency.",
+      "learn": {
+        "title": "Application Insights experiences",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview#application-insights-experiences"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Application Insights correlates requests and dependency calls across services. One of its experiences turns that correlation into a picture of the whole system, with health information on each component and link.</p>",
+        "links": [
+          {
+            "title": "Application Insights experiences",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview#application-insights-experiences"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "section": "main",
+      "domain": "instr",
+      "type": "single",
+      "stem": "<p>During a production deployment, you want to watch request rate, failed requests and server CPU for your Application Insights-instrumented app with about one second of latency, so you can stop the rollout quickly if errors spike.</p><p>Which experience should you use?</p>",
+      "options": [
+        "Live metrics",
+        "Log Analytics queries",
+        "Application map",
+        "Availability"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: Live metrics streams key telemetry in near real time.",
+        "Log queries depend on ingestion, which adds delay.",
+        "Application map shows architecture and aggregated health, not a live stream.",
+        "Availability tests probe endpoints periodically from outside."
+      ],
+      "explanation": "<p><b>Live metrics</b> streams selected metrics such as request rate, failures and CPU in near real time, without waiting for ingestion into Log Analytics. It's well suited to watching a deployment as it happens.</p>",
+      "reason": "Live metrics shows near-real-time telemetry during a deployment.",
+      "learn": {
+        "title": "Application Insights experiences",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview#application-insights-experiences"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Most Application Insights views rely on telemetry that's already been ingested and stored. One experience is designed for immediate feedback, for example while a release is rolling out.</p>",
+        "links": [
+          {
+            "title": "Application Insights experiences",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview#application-insights-experiences"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "section": "main",
+      "domain": "instr",
+      "type": "single",
+      "stem": "<p>You manage GitHub Actions for an organization. You need to find which workflows have the highest failure rate and the longest queue times over the last 30 days, and export the data to CSV.</p><p>What should you use?</p>",
+      "options": [
+        "GitHub Actions performance metrics in the organization's Insights",
+        "Workflow run logs",
+        "Project insights historical charts",
+        "Dependabot alerts"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: performance metrics report run time, queue time and failure rate and can be exported.",
+        "Logs show details of individual runs, not aggregated rates.",
+        "Project insights chart issues and pull requests, not workflows.",
+        "Dependabot alerts concern vulnerable dependencies."
+      ],
+      "explanation": "<p>GitHub Actions metrics, under the organization's or repository's <b>Insights</b>, include usage metrics (minutes) and <b>performance metrics</b> such as run time, queue time and failure rate, for custom periods of up to 100 days, and can be exported to CSV.</p>",
+      "reason": "Actions performance metrics show failure rate and queue time and export to CSV.",
+      "learn": {
+        "title": "Viewing GitHub Actions metrics",
+        "url": "https://docs.github.com/en/actions/how-tos/administer/view-metrics"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>GitHub has aggregated reporting for Actions in two flavours: one about consumption and one about how workflows and jobs behave. Look under the organization's Insights rather than at individual runs.</p>",
+        "links": [
+          {
+            "title": "Viewing GitHub Actions metrics",
+            "url": "https://docs.github.com/en/actions/how-tos/administer/view-metrics"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k1",
+      "section": "case-fabrikam",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You need to meet the deployment requirement for the <code>BookingDb</code> setting on booking-web.</p><p>What should you do?</p>",
+      "options": [
+        "Mark <code>BookingDb</code> as a deployment slot setting in both slots.",
+        "Use swap with preview for every swap.",
+        "Enable auto swap on the staging slot.",
+        "Store the connection string in the pipeline as a secret variable."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: slot settings stay with the slot, so the test database string never moves to production.",
+        "Swap with preview pauses the swap, but the setting would still move.",
+        "Auto swap isn't supported on Linux and doesn't keep settings with slots.",
+        "A pipeline variable doesn't stop App Service from swapping app settings."
+      ],
+      "explanation": "<p>App settings swap with the content by default. Selecting <b>Deployment slot setting</b> makes a setting \"sticky\", so it stays with its slot during swaps; production keeps the production database string.</p>",
+      "reason": "Deployment slot settings stay with the slot during a swap.",
+      "learn": {
+        "title": "Make an app setting unswappable",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#make-an-app-setting-unswappable"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>When slots swap, some configuration moves with the app and some stays with the slot. Look for the option that marks an individual app setting so it isn't swapped.</p>",
+        "links": [
+          {
+            "title": "Make an app setting unswappable",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#make-an-app-setting-unswappable"
+          },
+          {
+            "title": "Understand what happens during a swap",
+            "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots#understand-what-happens-during-a-swap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k2",
+      "section": "case-fabrikam",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You need to meet the release requirement for the new checkout experience.</p><p>What should you use?</p>",
+      "options": [
+        "A feature flag in Azure App Configuration with a targeting filter, evaluated by the Feature Management library",
+        "A separate deployment slot for beta testers",
+        "A canary deployment job with increments [10, 100]",
+        "A release branch built only for beta testers"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: the targeting filter enables the feature for named users or groups and can be widened without redeploying.",
+        "A slot would need its own URL or routing and a separate deployment.",
+        "Canary routes a percentage of traffic, not a named group, and it's a redeployment.",
+        "A separate branch needs a separate build and deployment."
+      ],
+      "explanation": "<p>Feature flags separate deployment from release. In Azure App Configuration, a flag with a <b>targeting filter</b> enables the feature for specific users or groups; the app reads it through the Feature Management library. You can then widen the audience by changing the flag, with no redeployment.</p>",
+      "reason": "A feature flag with a targeting filter releases to a named group without redeploying.",
+      "learn": {
+        "title": "Feature management overview – Feature development status",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview#feature-development-status"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>The requirement is about <i>who</i> sees a capability and changing that without a new deployment. Azure App Configuration stores flags, and the Feature Management libraries include built-in filters for audiences and time windows.</p>",
+        "links": [
+          {
+            "title": "Feature management overview",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview#feature-management-libraries"
+          },
+          {
+            "title": "Feature development status",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-overview#feature-development-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k3",
+      "section": "case-fabrikam",
+      "domain": "pipe",
+      "type": "sequence",
+      "stem": "<p>You need to meet the pipeline requirement for Booking-CI.</p><p>Which four actions should you perform in sequence?</p>",
+      "actions": [
+        "Create a new pipeline from the existing YAML file and run it to verify the build.",
+        "Export Booking-CI to YAML from the pipeline definition page.",
+        "Redefine the variables that were defined in the classic pipeline UI.",
+        "Commit the exported YAML to the repository as <code>azure-pipelines.yml</code>.",
+        "Export Booking-CD to YAML from the release pipeline page."
+      ],
+      "correct": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explanation": "<p>Classic build pipelines can be exported to YAML from the definition (⋮ &gt; Export to YAML). Commit the file to the repository, redefine variables that were defined in the classic UI (they aren't carried over), then create a pipeline from the existing YAML file and run it. Classic <b>release</b> pipelines can't be exported to YAML.</p>",
+      "reason": "Export, commit, redefine UI variables, then create the YAML pipeline; release pipelines can't be exported.",
+      "learn": {
+        "title": "Export a Classic pipeline to YAML",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/from-classic-pipelines#export-a-classic-pipeline-to-yaml"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Only one kind of classic pipeline has an export-to-YAML feature, and the export doesn't include everything defined in the classic editor. A YAML pipeline can only be created from a file that already exists in the repository.</p>",
+        "links": [
+          {
+            "title": "Export a Classic pipeline to YAML",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/from-classic-pipelines#export-a-classic-pipeline-to-yaml"
+          },
+          {
+            "title": "Update your YAML pipeline",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/from-classic-pipelines#update-your-yaml-pipeline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k4",
+      "section": "case-fabrikam",
+      "domain": "pipe",
+      "type": "yesno",
+      "stem": "<p>You're reviewing booking-feed to meet the package requirement.</p><p>For each of the following statements, select Yes if the statement is true. Otherwise, select No.</p>",
+      "statements": [
+        {
+          "text": "npm packages that builds have already restored through the npmjs.com upstream remain available from booking-feed if npmjs.com is unreachable.",
+          "correct": true
+        },
+        {
+          "text": "When a package is requested, upstream sources are searched before packages published directly to booking-feed.",
+          "correct": false
+        },
+        {
+          "text": "A user who has only the Feed Reader role can cause new packages from npmjs.com to be saved in booking-feed.",
+          "correct": false
+        }
+      ],
+      "explanation": "<p>Packages restored through an upstream are <b>saved</b> in the feed and stay available even if the upstream is unavailable or removed. The search order is: packages published directly to the feed, then saved packages, then upstream sources in their configured order. Saving new packages from upstream needs the <b>Feed and Upstream Reader (Collaborator)</b> role or higher.</p>",
+      "reason": "Saved upstream packages persist; directly published packages are searched first; saving requires Collaborator.",
+      "learn": {
+        "title": "Save packages from upstream sources",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/upstream-sources#save-packages-from-upstream-sources"
+      },
+      "difficulty": "hard",
+      "hint": {
+        "text": "<p>Upstream sources act as a cache in front of public registries. Think about what happens to a package version the first time it's restored, in which order the feed looks for a package, and which feed role is allowed to pull new versions in from outside.</p>",
+        "links": [
+          {
+            "title": "Search order",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/upstream-sources#search-order"
+          },
+          {
+            "title": "Save packages from upstream sources",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/upstream-sources#save-packages-from-upstream-sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k5",
+      "section": "case-fabrikam",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p>You need to meet the audit requirement after the move to YAML pipelines.</p><p>What should you do?</p>",
+      "options": [
+        "Add a retention lease to each production run by using the Lease API from the deployment stage",
+        "Define a retention policy in each production pipeline's YAML file",
+        "Increase the project retention setting so that all runs are kept for two years",
+        "Publish the artifacts with the Publish Build Artifacts task"
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: leases keep specific runs regardless of the project retention rules.",
+        "Azure Pipelines no longer supports per-pipeline retention policies.",
+        "This keeps every run, not only production runs.",
+        "Build artifacts are deleted together with the run they belong to."
+      ],
+      "explanation": "<p>Retention is configured at project level, and per-pipeline retention policies are no longer supported. To keep specific runs longer, add a <b>retention lease</b> to them through the Lease API (for example, from the production deployment stage). Other runs continue to follow the project settings.</p>",
+      "reason": "Retention leases keep selected runs beyond the project retention settings.",
+      "learn": {
+        "title": "Pipeline runs retention policies",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/retention#pipeline-runs-retention-policies"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Project-level retention applies to every run. To keep only some runs longer, you need a mechanism that pins individual runs; it can be applied by the pipeline itself through an API.</p>",
+        "links": [
+          {
+            "title": "Pipeline runs retention policies",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/retention#pipeline-runs-retention-policies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k6",
+      "section": "case-fabrikam",
+      "domain": "sec",
+      "type": "single",
+      "stem": "<p>You need to meet the security requirement for the connection to Azure with the least effort. Existing pipelines must keep working without changes to their YAML.</p><p>What should you do?</p>",
+      "options": [
+        "Convert the existing service connection to use workload identity federation.",
+        "Store the client secret in Azure Key Vault and link it through a variable group.",
+        "Switch the service principal to certificate authentication.",
+        "Create a personal access token for the pipelines to use."
+      ],
+      "correct": 0,
+      "optionReasons": [
+        "Correct: conversion keeps the same connection name and removes the secret.",
+        "The secret still exists and must be rotated; it's just stored elsewhere.",
+        "A certificate is still a credential that must be stored and renewed.",
+        "A PAT authenticates to Azure DevOps, not to Azure Resource Manager."
+      ],
+      "explanation": "<p>Azure Resource Manager service connections can be <b>converted to workload identity federation</b>, which replaces the secret with a federated credential – no secrets to store or rotate. Pipelines continue to reference the same service connection. A converted connection can be reverted within seven days if needed.</p>",
+      "reason": "Converting to workload identity federation removes the secret and keeps the same connection.",
+      "learn": {
+        "title": "Convert an existing service connection to use workload identity federation",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure#convert-an-existing-service-connection-to-use-workload-identity-federation"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>The recommended way to connect Azure Pipelines to Azure eliminates secrets by trusting tokens issued for the pipeline. Existing secret-based connections don't have to be recreated to use it.</p>",
+        "links": [
+          {
+            "title": "Convert an existing service connection to use workload identity federation",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure#convert-an-existing-service-connection-to-use-workload-identity-federation"
+          },
+          {
+            "title": "Create an app registration with workload identity federation",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure#create-an-app-registration-with-workload-identity-federation-automatic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1",
+      "section": "series-approvals",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> You add an Approvals check to the <b>production</b> environment and set the Release Managers group as the approver.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 0,
+      "shuffleOptions": false,
+      "explanation": "<p>Approvals and other checks are configured on the <b>resource</b> (the environment), not in the YAML file, so users who edit the pipeline can't remove them. When a group is the approver, one member's approval lets the run continue. This meets the goal.</p>",
+      "reason": "Environment checks live outside the YAML, so pipeline authors can't remove them.",
+      "learn": {
+        "title": "Define approvals and checks – Approvals",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#approvals"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Consider where this control is stored and who can change it. A requirement that pipeline authors can't remove must live somewhere other than the file they edit.</p>",
+        "links": [
+          {
+            "title": "Define approvals and checks – Approvals",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#approvals"
+          },
+          {
+            "title": "Use manual approval checks",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/environments#use-manual-approval-checks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2",
+      "section": "series-approvals",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> You add an agentless job with a manual validation task to the <code>Deploy_Prod</code> stage before the deployment job, and notify the Release Managers group.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p>The manual validation task is defined in the YAML file, so any pipeline author can edit or delete it. Checks such as approvals are stored on the environment and can't be changed from YAML. This doesn't meet the goal.</p>",
+      "reason": "A task in the YAML file can be removed by anyone who can edit the pipeline.",
+      "learn": {
+        "title": "Define approvals and checks",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#approvals"
+      },
+      "difficulty": "medium",
+      "hint": {
+        "text": "<p>Ask whether the control in this solution lives in the same file that the Contributors group can edit.</p>",
+        "links": [
+          {
+            "title": "Define approvals and checks",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals#approvals"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "section": "series-approvals",
+      "domain": "pipe",
+      "type": "single",
+      "stem": "<p><b>Solution:</b> You add <code>trigger: manual</code> to the <code>Deploy_Prod</code> stage.</p><p>Does this meet the goal?</p>",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "shuffleOptions": false,
+      "explanation": "<p><code>trigger: manual</code> only stops the stage from starting automatically; anyone who can run the pipeline can start it, without approval from Release Managers. It's also in the YAML file, so authors could remove it. This doesn't meet the goal.</p>",
+      "reason": "A manual stage trigger doesn't require approval and can be removed from YAML.",
+      "learn": {
+        "title": "Add a manual trigger",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#add-a-manual-trigger"
+      },
+      "difficulty": "easy",
+      "hint": {
+        "text": "<p>Distinguish between <i>who starts</i> a stage and <i>who approves</i> it, and remember where this setting is stored.</p>",
+        "links": [
+          {
+            "title": "Add a manual trigger",
+            "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages#add-a-manual-trigger"
+          }
+        ]
+      }
+    }
+  ]
+}

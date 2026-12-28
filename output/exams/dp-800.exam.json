@@ -1,0 +1,2303 @@
+{
+ "$schema": "../mock-exam.schema.json",
+ "schemaVersion": "1.2",
+ "exam": {
+  "code": "DP-800",
+  "title": "Developing AI-Enabled Database Solutions",
+  "certification": "Microsoft Certified: SQL AI Developer Associate",
+  "provider": "Microsoft",
+  "level": "Intermediate",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "durationMinutes": 120,
+  "skillsMeasuredAsOf": "2026-03-12",
+  "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800",
+  "language": "en",
+  "version": "1.0.0",
+  "author": "Generated with Copilot Cowork",
+  "description": "Practice exam for DP-800: Developing AI-Enabled Database Solutions (Microsoft Certified: SQL AI Developer Associate). 50 questions in three sections: a standard section, a Tailwind Traders case study and a repeated-scenario series. Covers T-SQL design, security, performance, CI/CD, Data API builder, vectors, embeddings, hybrid search and RAG on SQL Server 2025, Azure SQL and SQL database in Microsoft Fabric. Every question has a learning hint with links to Microsoft Learn.",
+  "disclaimer": "Unofficial practice exam. The questions are original and written against the published DP-800 skills outline (skills measured as of 12 March 2026) and the current Microsoft Learn documentation. They are not actual exam content. Several features covered (vector indexes, VECTOR_SEARCH, float16 vectors, fuzzy string functions, change event streaming) are GA in Azure SQL but in preview in SQL Server 2025; check the linked documentation for the latest status.",
+  "settings": {
+   "allowPause": true,
+   "allowRestart": true,
+   "allowStop": true,
+   "allowGiveUp": true,
+   "allowLearnSearch": true,
+   "learnSearchUrl": "https://learn.microsoft.com/en-us/search/?terms=",
+   "allowHints": true,
+   "defaultConfidence": "sure"
+  },
+  "selection": {
+   "mode": "all"
+  }
+ },
+ "domains": [
+  {
+   "id": "design",
+   "name": "Design and develop database solutions",
+   "weight": "35-40%",
+   "studyLinks": [
+    {
+     "title": "Design and develop database solutions (learning path)",
+     "url": "https://learn.microsoft.com/en-us/training/paths/design-develop-database-solutions/"
+    },
+    {
+     "title": "Temporal tables",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview?view=sql-server-ver17"
+    },
+    {
+     "title": "Regular expressions overview",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview?view=sql-server-ver17"
+    }
+   ]
+  },
+  {
+   "id": "secure",
+   "name": "Secure, optimize, and deploy database solutions",
+   "weight": "35-40%",
+   "studyLinks": [
+    {
+     "title": "Secure, optimize, and deploy database solutions (learning path)",
+     "url": "https://learn.microsoft.com/en-us/training/paths/secure-optimize-deploy-database-solutions/"
+    },
+    {
+     "title": "Row-level security",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17"
+    },
+    {
+     "title": "Data API builder runtime configuration",
+     "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/runtime"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Implement AI capabilities in database solutions",
+   "weight": "25-30%",
+   "studyLinks": [
+    {
+     "title": "Implement AI capabilities in database solutions (learning path)",
+     "url": "https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/"
+    },
+    {
+     "title": "Vector search and vector indexes in the SQL Database Engine",
+     "url": "https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors?view=sql-server-ver17"
+    },
+    {
+     "title": "sp_invoke_external_rest_endpoint",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "main",
+   "title": "Section 1",
+   "type": "standard"
+  },
+  {
+   "id": "case-tailwind",
+   "title": "Case study: Tailwind Traders",
+   "type": "caseStudy",
+   "caseStudy": {
+    "title": "Tailwind Traders",
+    "tabs": [
+     {
+      "title": "Overview",
+      "content": "<h3>Overview</h3><p>Tailwind Traders is an online retailer of outdoor equipment with 80,000 products. The company is building <b>Trail Guide</b>, a shopping assistant in its website and mobile app that answers questions about products by using data in Azure SQL Database and models in Microsoft Foundry.</p>"
+     },
+     {
+      "title": "Existing environment",
+      "content": "<h3>Existing environment</h3><ul>\n<li>The Azure SQL logical server <b>sql-tailwind</b> hosts the database <b>sqldb-catalog</b>. The server has a system-assigned managed identity.</li>\n<li>The <b>dbo.Product</b> table contains ProductId, Sku (for example <code>TT-4410-B</code>), Name, Description, Category, Price, StockQty and Embedding <code>VECTOR(1536)</code>. Description has a full-text index.</li>\n<li>The Microsoft Foundry resource <b>ai-tailwind</b> hosts an embedding deployment and a chat deployment. In sqldb-catalog, an external model named <b>CatalogEmbeddings</b> points to the embedding deployment.</li>\n<li>The website API connects as members of the database role <b>app_catalog</b>, which has SELECT on dbo.Product.</li>\n<li>Data API builder runs in Azure Container Apps and exposes dbo.Product as the <b>Product</b> entity over REST and GraphQL.</li>\n<li>A partner, Fabrikam, hosts a content moderation REST API at <code>https://moderation.fabrikam-ai.com</code>.</li></ul>"
+     },
+     {
+      "title": "Requirements",
+      "content": "<h3>Search requirements</h3><ul><li>Trail Guide must support keyword searches on product descriptions, natural-language searches by meaning, and requests that combine a SKU with a description, returned as one ranked list.</li></ul>\n<h3>Security requirements</h3><ul><li>Members of app_catalog must be able to generate query embeddings by using CatalogEmbeddings. Follow the principle of least privilege.</li><li>Every user prompt must be sent to the Fabrikam moderation API from T-SQL before it is sent to the chat deployment.</li></ul>\n<h3>Application requirements</h3><ul><li>The mobile app must page through products 25 at a time by using the Data API builder REST endpoint.</li></ul>\n<h3>Pricing requirements</h3><ul><li>Analysts must be able to query the price of any product at any point in time during the last 12 months.</li><li>Price history older than 12 months must be removed automatically, with minimal administrative effort.</li></ul>"
+     },
+     {
+      "title": "Problem statements",
+      "content": "<h3>Problem statements</h3><ul><li>A developer can call the chat deployment from sqldb-catalog by using sp_invoke_external_rest_endpoint. However, calling <code>https://moderation.fabrikam-ai.com/v1/check</code> fails with an error stating that the URL isn't allowed.</li></ul>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series-embeddings",
+   "title": "Repeated-scenario questions",
+   "type": "repeatedScenario",
+   "scenario": {
+    "content": "<p>You have an Azure SQL database that contains a table named <code>dbo.Product</code> with a <code>Description</code> column and an <code>Embedding VECTOR(1536)</code> column. About 2,000 descriptions are updated each day by an order-management application.</p><p>You need to ensure that the embedding of each product is recalculated within five minutes after its description changes. Product updates must not wait for, or fail because of, calls to the embedding model.</p>"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You have an Azure SQL database that contains a system-versioned temporal table named <code>dbo.Product</code>. A support engineer needs to see the price of every product exactly as it was at 09:00 UTC on 1 March 2026.</p><p>Which clause should you add to the <code>FROM dbo.Product</code> clause?</p>",
+   "options": [
+    "FOR SYSTEM_TIME AS OF '2026-03-01T09:00:00'",
+    "FOR SYSTEM_TIME ALL",
+    "FOR SYSTEM_TIME CONTAINED IN ('2026-03-01', '2026-03-02')",
+    "FOR SYSTEM_TIME FROM '2026-03-01' TO '2026-03-01T09:00:00'"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: AS OF returns the single row version that was valid at that instant.",
+    "ALL returns every version from the current and history tables, not a point-in-time view.",
+    "CONTAINED IN returns versions that opened and closed inside the window, not the state at one moment.",
+    "FROM…TO returns all versions that were active at any time in the range, which can include several versions per product."
+   ],
+   "explanation": "<p>A temporal query with <b>AS OF</b> returns rows where <code>ValidFrom &lt;= date_time AND ValidTo &gt; date_time</code>, which is exactly one version per row for a single point in time. ALL, FROM…TO, BETWEEN and CONTAINED IN are range-based and can return several versions of the same row. Period columns are recorded in UTC.</p>",
+   "reason": "FOR SYSTEM_TIME AS OF returns the version of each row that was valid at one point in time.",
+   "learn": {
+    "title": "Temporal tables – How do I query temporal data?",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview?view=sql-server-ver17#how-do-i-query-temporal-data"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Temporal tables offer several <code>FOR SYSTEM_TIME</code> sub-clauses. Some return every version that overlapped a time <i>range</i>; one returns the version of each row that was valid at a single <i>instant</i>. Think about which one answers \"what did the table look like at that moment?\".</p>",
+    "links": [
+     {
+      "title": "Temporal tables – How do I query temporal data?",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview?view=sql-server-ver17#how-do-i-query-temporal-data"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q2",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You are designing a table in Azure SQL Database to store payment authorization events. Rows are only ever inserted; they are never updated or deleted.</p><p>Auditors require cryptographic proof that no row has been altered or removed since it was written. The solution must minimize storage overhead.</p><p>What should you create?</p>",
+   "options": [
+    "A system-versioned temporal table",
+    "An append-only ledger table",
+    "An updatable ledger table",
+    "A table with Always Encrypted columns using randomized encryption"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Temporal tables keep history but give no cryptographic tamper evidence; a privileged user can change history.",
+    "Correct: append-only ledger tables provide tamper evidence and allow only inserts, with no history table.",
+    "Updatable ledger tables also give tamper evidence, but they maintain a history table that isn't needed for insert-only data.",
+    "Always Encrypted protects confidentiality, not integrity; it can't prove rows weren't deleted."
+   ],
+   "explanation": "<p>Ledger tables store hashes of every transaction in a blockchain-like structure, and <code>sys.sp_verify_database_ledger</code> can prove that data wasn't tampered with. An <b>append-only</b> ledger table blocks UPDATE and DELETE and has no history table, so it fits insert-only data with the least overhead. Updatable ledger tables add a history table and four <code>GENERATED ALWAYS</code> columns. Note that an existing regular table can't be converted to a ledger table.</p>",
+   "reason": "Append-only ledger tables give cryptographic tamper evidence for insert-only data without a history table.",
+   "learn": {
+    "title": "Ledger overview",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Only one family of SQL tables produces cryptographic evidence that can be verified later with a system procedure. That family comes in two flavours: one supports updates and deletes by keeping a history table; the other allows only inserts. Match the flavour to the workload described.</p>",
+    "links": [
+     {
+      "title": "Ledger overview – How it works",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview?view=sql-server-ver17#how-it-works"
+     },
+     {
+      "title": "Ledger limitations",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-limits?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q3",
+   "section": "main",
+   "domain": "design",
+   "type": "yesno",
+   "stem": "<p>You plan to store customer preferences in a column of the native <code>json</code> data type in Azure SQL Database and to index it with <code>CREATE JSON INDEX</code>.</p><p>For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "The table must have a clustered primary key before you can create a JSON index on the column.",
+     "correct": true
+    },
+    {
+     "text": "You can create two JSON indexes on the same json column, one for $.email and one for $.address.",
+     "correct": false
+    },
+    {
+     "text": "A json column can store a bare scalar value such as 42 or true.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p><code>CREATE JSON INDEX</code> requires the table to have a <b>clustered primary key</b>, and only <b>one JSON index</b> is allowed per json column. To index several paths, list them in one index with <code>FOR ('$.email', '$.address')</code>, as long as the paths don't overlap. The json type accepts only a JSON object or array; scalars, booleans and NULL literals aren't valid documents.</p>",
+   "reason": "A JSON index needs a clustered primary key, allows one index per column, and the json type stores only objects or arrays.",
+   "learn": {
+    "title": "CREATE JSON INDEX",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-json-index-transact-sql?view=sql-server-ver17#limitations"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>A JSON index is built on top of the table's clustered key, and its <code>FOR</code> clause can list several paths in a single index. Separately, the json data type has rules about which top-level values count as a valid document. Check the requirements and limitations sections before answering.</p>",
+    "links": [
+     {
+      "title": "CREATE JSON INDEX – Limitations",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-json-index-transact-sql?view=sql-server-ver17#limitations"
+     },
+     {
+      "title": "JSON data type – Valid data",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/json-data-type?view=sql-server-ver17#valid-data"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q4",
+   "section": "main",
+   "domain": "design",
+   "type": "dropdown",
+   "stem": "<p>You have the tables shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>You need a query that returns one row per order with:</p><ul><li>a JSON array of the order lines, in line-number order, where each element is an object with the SKU and quantity;</li><li>only orders whose <code>Tags</code> JSON array contains the value <code>gift</code>;</li><li>the scalar delivery city from the <code>Shipping</code> JSON document.</li></ul><p>How should you complete the query? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">SELECT o.OrderId,\n       {{0}}(JSON_OBJECT('sku': l.Sku, 'qty': l.Qty) ORDER BY l.LineNum) AS Lines,\n       {{1}}(o.Shipping, '$.city') AS City\nFROM dbo.Orders AS o\nJOIN dbo.OrderLines AS l ON l.OrderId = o.OrderId\nWHERE {{2}}(o.Tags, N'gift', '$') = 1\nGROUP BY o.OrderId, o.Shipping;</pre>",
+   "dropdowns": [
+    {
+     "label": "Aggregate lines",
+     "options": [
+      "JSON_ARRAYAGG",
+      "STRING_AGG",
+      "JSON_OBJECTAGG",
+      "OPENJSON"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "City",
+     "options": [
+      "JSON_MODIFY",
+      "ISJSON",
+      "JSON_QUERY",
+      "JSON_VALUE"
+     ],
+     "correct": 3
+    },
+    {
+     "label": "Tag filter",
+     "options": [
+      "REGEXP_LIKE",
+      "JSON_ARRAY",
+      "JSON_CONTAINS",
+      "JSON_PATH_EXISTS"
+     ],
+     "correct": 2
+    }
+   ],
+   "explanation": "<p><b>JSON_ARRAYAGG</b> is an aggregate that builds a JSON array from a group and supports an <code>ORDER BY</code> inside the call; JSON_OBJECTAGG builds a single object from key:value pairs instead. <b>JSON_VALUE</b> extracts a scalar (JSON_QUERY returns an object or array). <b>JSON_CONTAINS</b> returns 1 when the search value is found at the path, so it filters orders tagged <code>gift</code>; JSON_PATH_EXISTS only checks that a path exists.</p>",
+   "reason": "JSON_ARRAYAGG builds the ordered array, JSON_VALUE extracts a scalar, and JSON_CONTAINS tests for a value in an array.",
+   "learn": {
+    "title": "JSON_ARRAYAGG",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/json-arrayagg-transact-sql?view=sql-server-ver17"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Separate the three jobs: an <i>aggregate</i> that turns many rows into one JSON array, a function that pulls a <i>scalar</i> (not an object) out of a document, and a function that tests whether a document <i>contains</i> a given value. Each JSON function in SQL is specialised for exactly one of these jobs.</p>",
+    "links": [
+     {
+      "title": "JSON_ARRAYAGG",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/json-arrayagg-transact-sql?view=sql-server-ver17"
+     },
+     {
+      "title": "JSON_CONTAINS",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/json-contains-transact-sql?view=sql-server-ver17"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Tables",
+     "type": "code",
+     "content": "CREATE TABLE dbo.Orders (\n  OrderId  int  NOT NULL PRIMARY KEY,\n  Tags     json NULL,   -- e.g. [\"gift\",\"express\"]\n  Shipping nvarchar(400) NULL CHECK (ISJSON(Shipping) = 1)  -- e.g. {\"city\":\"Lyon\",\"zip\":\"69001\"}\n);\nCREATE TABLE dbo.OrderLines (\n  OrderId int NOT NULL,\n  LineNum  int NOT NULL,\n  Sku     varchar(20) NOT NULL,\n  Qty     int NOT NULL,\n  PRIMARY KEY (OrderId, LineNum)\n);"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You have a SQL Server 2025 database that was restored from SQL Server 2019 and kept its original compatibility level of 150. A query that uses <code>REGEXP_REPLACE</code> runs successfully, but a query that uses <code>REGEXP_LIKE</code> in its WHERE clause fails because the function isn't recognized.</p><p>You need to run the REGEXP_LIKE query. What should you do?</p>",
+   "options": [
+    "Enable the PREVIEW_FEATURES database scoped configuration.",
+    "Change the column collation to a _BIN2 collation.",
+    "Set the database compatibility level to 170.",
+    "Run sp_configure 'external scripts enabled', 1."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Regular expression functions aren't gated by the preview features setting.",
+    "Regular expression functions don't honor collation rules; collation isn't the cause.",
+    "Correct: REGEXP_LIKE requires compatibility level 170 or higher.",
+    "External scripts are for Machine Learning Services and are unrelated to T-SQL regex functions."
+   ],
+   "explanation": "<p>Most regular expression functions are available at every compatibility level, but <b>REGEXP_LIKE requires compatibility level 170</b> because it returns a Boolean predicate. Below 170 the engine can't find the function. The functions are based on the RE2 library and ignore collation.</p>",
+   "reason": "REGEXP_LIKE is only available at database compatibility level 170 or higher.",
+   "learn": {
+    "title": "REGEXP_LIKE",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-like-transact-sql?view=sql-server-ver17#remarks"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Notice that one regex function works and another doesn't, in the same database. Some newer T-SQL language elements are tied to a database setting that controls which version's behaviour the database uses, rather than to the engine version installed.</p>",
+    "links": [
+     {
+      "title": "REGEXP_LIKE – Remarks",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-like-transact-sql?view=sql-server-ver17#remarks"
+     },
+     {
+      "title": "Regular expressions overview – Requirements",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview?view=sql-server-ver17#requirements"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q6",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>A CRM table contains customer surnames entered by call-centre staff. You need to find duplicate customers whose surnames differ by <b>at most two</b> single-character insertions, deletions, substitutions or adjacent transpositions (for example, <i>Jonhson</i> and <i>Johnson</i>).</p><p>Which predicate should you use?</p>",
+   "options": [
+    "REGEXP_LIKE(a.Surname, b.Surname)",
+    "JARO_WINKLER_SIMILARITY(a.Surname, b.Surname) &gt;= 2",
+    "DIFFERENCE(a.Surname, b.Surname) &gt;= 2",
+    "EDIT_DISTANCE(a.Surname, b.Surname) &lt;= 2"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "REGEXP_LIKE treats the second argument as a pattern; it doesn't measure similarity.",
+    "JARO_WINKLER_SIMILARITY returns a 0–100 score, not a count of edits, so a threshold of 2 is meaningless.",
+    "DIFFERENCE compares SOUNDEX codes (0–4) and measures phonetic similarity, not edits.",
+    "Correct: EDIT_DISTANCE returns the number of edits (Damerau-Levenshtein) needed to turn one string into the other."
+   ],
+   "explanation": "<p><b>EDIT_DISTANCE</b> returns an int: the number of single-character operations (including transpositions of adjacent characters) between two strings, so <code>&lt;= 2</code> expresses \"at most two edits\" directly. EDIT_DISTANCE_SIMILARITY and JARO_WINKLER_SIMILARITY return 0–100 scores, and JARO_WINKLER_DISTANCE returns a float that favours matching prefixes.</p>",
+   "reason": "EDIT_DISTANCE counts the character edits between two strings, so <= 2 means at most two edits.",
+   "learn": {
+    "title": "EDIT_DISTANCE",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/edit-distance-transact-sql?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The requirement is phrased as a <i>number of character operations</i>. The fuzzy-matching functions in SQL return different kinds of values: some return a count, others a percentage-style score or a fractional distance. Pick the function whose return value can be compared with \"2\" in a meaningful way.</p>",
+    "links": [
+     {
+      "title": "EDIT_DISTANCE – Return value",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/edit-distance-transact-sql?view=sql-server-ver17#return-value"
+     },
+     {
+      "title": "JARO_WINKLER_SIMILARITY – Return value",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/jaro-winkler-similarity-transact-sql?view=sql-server-ver17#return-value"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q7",
+   "section": "main",
+   "domain": "design",
+   "type": "match",
+   "stem": "<p>You are writing data-cleansing queries in Azure SQL Database. Match each task to the function that you should use.</p><p>Each function may be used once, more than once, or not at all.</p>",
+   "values": [
+    "EDIT_DISTANCE_SIMILARITY",
+    "REGEXP_REPLACE",
+    "REGEXP_COUNT",
+    "JARO_WINKLER_SIMILARITY",
+    "REGEXP_SUBSTR",
+    "REGEXP_SPLIT_TO_TABLE"
+   ],
+   "targets": [
+    {
+     "text": "Mask every digit in a free-text comment with the character #",
+     "correct": 1
+    },
+    {
+     "text": "Return one row for each value in a string delimited by commas, semicolons or pipes",
+     "correct": 5
+    },
+    {
+     "text": "Return a 0–100 score based on the number of character edits between two product names",
+     "correct": 0
+    },
+    {
+     "text": "Score two company names so that names that match from the beginning rank higher",
+     "correct": 3
+    },
+    {
+     "text": "Report how many e-mail addresses appear in each support ticket",
+     "correct": 2
+    }
+   ],
+   "explanation": "<p>REGEXP_REPLACE substitutes every match of a pattern such as <code>[0-9]</code>. REGEXP_SPLIT_TO_TABLE is table-valued and splits on a regex delimiter such as <code>[,;|]</code>. EDIT_DISTANCE_SIMILARITY converts the edit distance to a 0–100 value. The Jaro-Winkler functions give extra weight to matching prefixes. REGEXP_COUNT counts matches. REGEXP_SUBSTR returns one matching substring and isn't needed.</p>",
+   "reason": "REPLACE substitutes, SPLIT_TO_TABLE returns rows, EDIT_DISTANCE_SIMILARITY scores edits, Jaro-Winkler favours prefixes, COUNT counts matches.",
+   "learn": {
+    "title": "Regular expressions overview",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The function names describe their output: some return a modified string, some a number, and one returns a <i>table</i>. Among the fuzzy-matching functions, one is derived from the count of character edits, while the other algorithm deliberately rewards strings that share the same opening characters.</p>",
+    "links": [
+     {
+      "title": "Regular expressions overview",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview?view=sql-server-ver17"
+     },
+     {
+      "title": "EDIT_DISTANCE_SIMILARITY",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/edit-distance-similarity-transact-sql?view=sql-server-ver17"
+     },
+     {
+      "title": "JARO_WINKLER_SIMILARITY",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/jaro-winkler-similarity-transact-sql?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q8",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You model an organization chart in SQL Server 2025 by using SQL Graph. <code>dbo.Employee</code> is a node table and <code>dbo.ReportsTo</code> is an edge table.</p><p>You need to return, for one employee, the full management chain up to the CEO, regardless of how many levels it contains. The solution must use graph query syntax.</p><p>What should you use in the MATCH clause?</p>",
+   "options": [
+    "SHORTEST_PATH with an arbitrary-length pattern, such as (e1(-(r)-&gt;e2)+), and FOR PATH on the tables in the pattern",
+    "An edge constraint CONNECTION (Employee TO Employee) on dbo.ReportsTo",
+    "A join between dbo.Employee.$node_id and dbo.ReportsTo.$edge_id",
+    "A fixed pattern e1-(r)-&gt;e2 repeated once for each level in the current org chart"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: SHORTEST_PATH with the + quantifier traverses any number of hops inside MATCH.",
+    "Edge constraints validate which node types can be connected; they don't query paths.",
+    "$edge_id identifies the edge itself; traversal uses $from_id and $to_id, and a single join covers only one hop.",
+    "A fixed pattern breaks as soon as the hierarchy gains or loses a level."
+   ],
+   "explanation": "<p>For paths of unknown length, SQL Graph provides <b>SHORTEST_PATH</b>, used only inside MATCH, with the <code>+</code> or <code>{1,n}</code> quantifier. The node and edge tables in the arbitrary-length pattern are marked <code>FOR PATH</code>, and attributes along the path are projected with graph path aggregates such as <code>STRING_AGG(...) WITHIN GROUP (GRAPH PATH)</code>.</p>",
+   "reason": "SHORTEST_PATH with an arbitrary-length pattern traverses an unknown number of hops in a graph query.",
+   "learn": {
+    "title": "SHORTEST_PATH – Arbitrary length pattern",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path?view=sql-server-ver17#arbitrary-length-pattern"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>A single MATCH pattern such as <code>a-(e)-&gt;b</code> describes exactly one hop. When the number of hops isn't known in advance, SQL Graph offers a function that can only be used inside MATCH and accepts a repetition quantifier, similar to regular-expression syntax.</p>",
+    "links": [
+     {
+      "title": "SHORTEST_PATH – Arbitrary length pattern",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path?view=sql-server-ver17#arbitrary-length-pattern"
+     },
+     {
+      "title": "SQL Graph architecture – Edge table",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-architecture?view=sql-server-ver17#edge-table"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q9",
+   "section": "main",
+   "domain": "design",
+   "type": "sequence",
+   "stem": "<p>You have an Azure SQL database. You need to create a new table named <code>dbo.Telemetry</code> that is partitioned by month on the <code>EventDate</code> column, with a nonclustered index that supports partition switching.</p><p>Which four actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Create a SEQUENCE object to generate the partition numbers.",
+    "Create a partition function that defines the monthly boundary values for EventDate.",
+    "Create dbo.Telemetry with its clustered index on the partition scheme, using EventDate as the partitioning column.",
+    "Create a partition scheme that maps all partitions of the function to the PRIMARY filegroup.",
+    "Create one new filegroup per month and map each partition to its own filegroup.",
+    "Create the nonclustered index on the same partition scheme so that it is aligned with the table."
+   ],
+   "correct": [
+    1,
+    3,
+    2,
+    5
+   ],
+   "explanation": "<p>A partition function defines boundaries; a partition scheme maps the function's partitions to filegroups; the table (or its clustered index) is created on the scheme with the partitioning column; and indexes built on the same scheme are <b>aligned</b>, which partition switching requires. In Azure SQL Database you can't add filegroups, so every partition must map to PRIMARY. Sequences have nothing to do with partition numbers.</p>",
+   "reason": "Function, then scheme, then the table on the scheme, then an aligned index.",
+   "learn": {
+    "title": "Partitioned tables and indexes – Components and concepts",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes?view=sql-server-ver17#components-and-concepts"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Each partitioning object depends on the one before it: boundaries must exist before they can be mapped to storage, and storage mapping must exist before a table can be placed on it. In Azure SQL Database, consider what storage options you actually control. Alignment means using an equivalent partitioning for the index.</p>",
+    "links": [
+     {
+      "title": "Partitioned tables and indexes – Components and concepts",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes?view=sql-server-ver17#components-and-concepts"
+     },
+     {
+      "title": "Partitioned tables and indexes – Limitations",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes?view=sql-server-ver17#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q10",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You have two tables, <code>dbo.OnlineOrders</code> and <code>dbo.StoreOrders</code>. Order numbers must be unique across both tables, and the application must obtain the next order number <b>before</b> it inserts the row so that it can print it on a receipt.</p><p>What should you use?</p>",
+   "options": [
+    "A ROWVERSION column on each table",
+    "A SEQUENCE object with NEXT VALUE FOR",
+    "An IDENTITY column on each table",
+    "NEWSEQUENTIALID() as a DEFAULT on each table"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "ROWVERSION is a change stamp that changes on every update; it isn't an order number.",
+    "Correct: a sequence isn't tied to a table, can be shared, and NEXT VALUE FOR can be called without an insert.",
+    "IDENTITY values are per table and are only generated during the insert.",
+    "NEWSEQUENTIALID generates GUIDs and can only be used as a column DEFAULT, so it can't be obtained before the insert."
+   ],
+   "explanation": "<p>A <b>SEQUENCE</b> is a schema-bound object independent of any table. Several tables can draw from it, and <code>NEXT VALUE FOR</code> can be called on its own to reserve the value first. Values are consumed even if the transaction rolls back, so gaps are possible.</p>",
+   "reason": "A sequence can be shared by tables and queried with NEXT VALUE FOR before any insert.",
+   "learn": {
+    "title": "CREATE SEQUENCE",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql?view=sql-server-ver17#remarks"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Two requirements stand out: the number must be shared across tables, and it must be available before the row exists. Compare a number generator that lives inside a single table's column definition with one that is a stand-alone database object.</p>",
+    "links": [
+     {
+      "title": "CREATE SEQUENCE – Remarks",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql?view=sql-server-ver17#remarks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You write a stored procedure that runs with <code>SET XACT_ABORT ON</code> and modifies three tables in one explicit transaction inside a TRY…CATCH block.</p><p>In the CATCH block, you need to determine whether the open transaction can still be committed or must be rolled back.</p><p>What should you evaluate?</p>",
+   "options": [
+    "@@ERROR",
+    "@@TRANCOUNT",
+    "XACT_STATE()",
+    "ERROR_STATE()"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "@@ERROR returns the last error number and is reset by every statement; it says nothing about the transaction.",
+    "@@TRANCOUNT tells you a transaction is open but can't tell whether it is uncommittable.",
+    "Correct: XACT_STATE returns 1 (committable), 0 (no transaction) or -1 (uncommittable, roll back only).",
+    "ERROR_STATE returns the state number of the error, not the state of the transaction."
+   ],
+   "explanation": "<p>When an error occurs with XACT_ABORT ON, the transaction usually becomes <b>uncommittable</b>. <code>XACT_STATE()</code> returns -1 in that case, meaning the only allowed action is a full ROLLBACK; 1 means the transaction can still be committed. <code>@@TRANCOUNT</code> is greater than 0 in both cases, so it can't distinguish them.</p>",
+   "reason": "XACT_STATE distinguishes a committable transaction (1) from an uncommittable one (-1).",
+   "learn": {
+    "title": "XACT_STATE",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/xact-state-transact-sql?view=sql-server-ver17"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>An open transaction can be in one of two conditions after an error: it may still be committable, or it may be doomed so that only a rollback is allowed. A transaction count can't tell those apart. Look for the function designed to report the <i>condition</i> of the current transaction.</p>",
+    "links": [
+     {
+      "title": "XACT_STATE",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/xact-state-transact-sql?view=sql-server-ver17"
+     },
+     {
+      "title": "TRY...CATCH",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "section": "main",
+   "domain": "design",
+   "type": "yesno",
+   "stem": "<p>You are standardizing error handling in stored procedures. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "When you call THROW with parameters, the error number must be 50000 or greater.",
+     "correct": true
+    },
+    {
+     "text": "A THROW statement with parameters always raises the error with severity 16.",
+     "correct": true
+    },
+    {
+     "text": "RAISERROR honors the SET XACT_ABORT setting in the same way as THROW.",
+     "correct": false
+    }
+   ],
+   "explanation": "<p>THROW requires an <code>error_number</code> of at least 50000 and doesn't need sys.messages. Errors raised with THROW parameters always have severity 16; a bare <code>THROW;</code> in a CATCH block re-raises the original error with its original severity. THROW honors XACT_ABORT, but RAISERROR doesn't, which is one of the documented differences between them.</p>",
+   "reason": "THROW needs numbers >= 50000, uses severity 16, and unlike RAISERROR honors XACT_ABORT.",
+   "learn": {
+    "title": "THROW – Differences between RAISERROR and THROW",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql?view=sql-server-ver17#differences-between-raiserror-and-throw"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>THROW was introduced as a simpler, stricter alternative to RAISERROR. The documentation lists the differences side by side: the range of allowed custom error numbers, how severity is chosen, and how each statement interacts with the session's automatic-rollback setting.</p>",
+    "links": [
+     {
+      "title": "THROW – Differences between RAISERROR and THROW",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql?view=sql-server-ver17#differences-between-raiserror-and-throw"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q13",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>A nightly ETL process in SQL Server 2025 loads 40 million rows into a staging table, transforms them, and then copies them to permanent tables. The staging data can be reloaded from source files if the server restarts.</p><p>You need to minimize transaction log I/O and maximize load speed for the staging table.</p><p>How should you create the staging table?</p>",
+   "options": [
+    "As a disk-based table with a clustered columnstore index",
+    "As a memory-optimized table with DURABILITY = SCHEMA_AND_DATA",
+    "As a global temporary table in tempdb",
+    "As a memory-optimized table with DURABILITY = SCHEMA_ONLY"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Columnstore compresses data but is still fully logged on disk.",
+    "SCHEMA_AND_DATA (the default) persists and logs the data, which is unnecessary here.",
+    "A global temporary table is dropped when the creating session ends, and tempdb I/O still occurs.",
+    "Correct: SCHEMA_ONLY tables live in memory and aren't logged; only the schema survives a restart."
+   ],
+   "explanation": "<p>Memory-optimized tables with <b>DURABILITY = SCHEMA_ONLY</b> avoid logging and disk I/O; after a restart the table exists but is empty. That is ideal for staging data that can be reloaded. The default, SCHEMA_AND_DATA, makes the data durable and logged.</p>",
+   "reason": "SCHEMA_ONLY memory-optimized tables avoid logging because their data doesn't need to survive a restart.",
+   "learn": {
+    "title": "Defining durability for memory-optimized objects",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/defining-durability-for-memory-optimized-objects?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The key phrase is that the data can be reloaded after a restart. In-Memory OLTP lets you choose whether a table's <i>data</i> must survive a restart or only its <i>definition</i>; choosing the weaker guarantee removes logging entirely.</p>",
+    "links": [
+     {
+      "title": "Defining durability for memory-optimized objects",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/defining-durability-for-memory-optimized-objects?view=sql-server-ver17"
+     },
+     {
+      "title": "Introduction to memory-optimized tables",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/introduction-to-memory-optimized-tables?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q14",
+   "section": "main",
+   "domain": "design",
+   "type": "multi",
+   "stem": "<p>The <code>dbo.Payments</code> table has the columns <code>PaymentId</code> (unique, increasing), <code>CustomerId</code> and <code>Amount</code>.</p><p>You need a query that returns each payment with a running total of <code>Amount</code> per customer in <code>PaymentId</code> order.</p><p>Which two queries meet the requirement? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "SELECT PaymentId, CustomerId, Amount + LAG(Amount, 1, 0) OVER (PARTITION BY CustomerId ORDER BY PaymentId) AS RunningTotal FROM dbo.Payments;",
+    "SELECT CustomerId, SUM(Amount) AS RunningTotal FROM dbo.Payments GROUP BY CustomerId;",
+    "SELECT PaymentId, CustomerId, SUM(Amount) OVER (PARTITION BY CustomerId ORDER BY PaymentId ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningTotal FROM dbo.Payments;",
+    "SELECT PaymentId, CustomerId, ROW_NUMBER() OVER (PARTITION BY CustomerId ORDER BY PaymentId) * Amount AS RunningTotal FROM dbo.Payments;",
+    "SELECT p1.PaymentId, p1.CustomerId, (SELECT SUM(p2.Amount) FROM dbo.Payments AS p2 WHERE p2.CustomerId = p1.CustomerId AND p2.PaymentId &lt;= p1.PaymentId) AS RunningTotal FROM dbo.Payments AS p1;"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "completeSolution": true,
+   "optionReasons": [
+    "LAG adds only the previous payment, not all earlier payments.",
+    "GROUP BY returns one total per customer, not a value per payment.",
+    "Correct: a windowed SUM with a ROWS frame from the start of the partition is the standard running total.",
+    "Multiplying the row number by the current amount isn't a cumulative sum.",
+    "Correct: the correlated subquery sums every earlier payment of the same customer for each row."
+   ],
+   "explanation": "<p>A running total is the sum of all rows from the start of the partition up to the current row. A <b>window aggregate</b> with <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> computes it in one pass. A <b>correlated subquery</b> produces the same result (less efficiently) by re-aggregating earlier rows for every outer row. GROUP BY collapses rows, and LAG looks back only one row.</p>",
+   "reason": "Both a windowed SUM with an unbounded-preceding frame and a correlated subquery compute a per-customer running total.",
+   "learn": {
+    "title": "Design and develop database solutions (learning path)",
+    "url": "https://learn.microsoft.com/en-us/training/paths/design-develop-database-solutions/"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>A running total must keep one output row per payment while adding up <i>all</i> earlier payments of the same customer. Ask which constructs preserve individual rows, which look at the whole preceding range, and which only look at a single neighbouring row.</p>",
+    "links": [
+     {
+      "title": "Design and develop database solutions (learning path)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/design-develop-database-solutions/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q15",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>Your repository contains a SQL database project and a .NET API. You want GitHub Copilot to follow your T-SQL conventions (schema-qualified names, no <code>SELECT *</code>, SET NOCOUNT ON in procedures) <b>automatically</b>, but only when developers work on <code>.sql</code> files.</p><p>What should you create?</p>",
+   "options": [
+    "A file in .github/instructions with an applyTo front matter value of \"**/*.sql\"",
+    "A .github/copilot-instructions.md file that contains the conventions",
+    "A prompt file in .github/prompts that contains the conventions",
+    "A SQL Server code analysis rule set in the .sqlproj file"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: path-specific instruction files apply automatically to files that match their applyTo glob.",
+    "Repository-wide instructions apply to every request, including requests about the .NET code.",
+    "Prompt files are applied only when a developer explicitly runs them.",
+    "Code analysis rules flag issues at build time; they don't guide Copilot's suggestions."
+   ],
+   "explanation": "<p>Path-specific custom instructions live in <code>.github/instructions/NAME.instructions.md</code> and use an <code>applyTo</code> glob in their front matter, so Copilot adds them automatically only for matching files. Repository-wide instructions in <code>.github/copilot-instructions.md</code> apply to all requests; when both match, both are used.</p>",
+   "reason": "A path-specific instructions file with applyTo \"**/*.sql\" applies automatically only to SQL files.",
+   "learn": {
+    "title": "Adding repository custom instructions – Path-specific instructions",
+    "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide#creating-path-specific-custom-instructions"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Copilot supports instruction files that apply to every request in a repository and instruction files scoped to file paths through a glob in their front matter. Reusable prompt files, by contrast, wait until someone invokes them. Match the scope and the trigger to the requirement.</p>",
+    "links": [
+     {
+      "title": "Adding repository custom instructions – Path-specific instructions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide#creating-path-specific-custom-instructions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "section": "main",
+   "domain": "design",
+   "type": "multi",
+   "stem": "<p>Developers use GitHub Copilot in Visual Studio Code. They want Copilot Chat to generate T-SQL queries that use the real table and column names of their Azure SQL development database.</p><p>Which two actions should they perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Install the MSSQL extension and connect it to the development database.",
+    "Export the database to a .bacpac file and attach it to the chat.",
+    "Ask questions by using the @mssql chat participant.",
+    "Rely on inline (ghost text) completions, which read the connected database schema.",
+    "Enable Copilot in Microsoft Fabric for the tenant."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: the MSSQL extension provides the database connection that Copilot uses for schema context.",
+    "A .bacpac contains data and schema in a package; it isn't a context source for Copilot Chat.",
+    "Correct: the @mssql participant is schema-aware and grounds answers in the connected database.",
+    "Inline completions don't see the database schema; only the chat participant does.",
+    "Copilot in Fabric is for Fabric SQL databases in the Fabric portal, not VS Code."
+   ],
+   "explanation": "<p>The <b>MSSQL extension</b> integrates GitHub Copilot with a live connection. In chat, the <b>@mssql</b> participant is schema-aware and supports Ask, Edit, Agent and Plan modes, plus commands such as <code>/connect</code> and <code>/changeDatabase</code>. Inline ghost-text completions don't use the database schema.</p>",
+   "reason": "Connect with the MSSQL extension and use the schema-aware @mssql chat participant.",
+   "learn": {
+    "title": "GitHub Copilot for the MSSQL extension",
+    "url": "https://learn.microsoft.com/en-us/sql/tools/visual-studio-code-extensions/github-copilot/overview?view=sql-server-ver17"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Copilot can only reference table and column names it can see. In VS Code, a database-specific extension supplies a live connection, and a dedicated chat participant uses that connection as context. Not every Copilot surface in the editor receives the schema.</p>",
+    "links": [
+     {
+      "title": "GitHub Copilot for the MSSQL extension – Features",
+      "url": "https://learn.microsoft.com/en-us/sql/tools/visual-studio-code-extensions/github-copilot/overview?view=sql-server-ver17#features"
+     },
+     {
+      "title": "GitHub Copilot for the MSSQL extension – Interaction surfaces",
+      "url": "https://learn.microsoft.com/en-us/sql/tools/visual-studio-code-extensions/github-copilot/overview?view=sql-server-ver17#interaction-surfaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "section": "main",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>Your team builds an AI agent that must answer questions about the <code>Products</code> and <code>Orders</code> tables in an Azure SQL database by using the Model Context Protocol (MCP).</p><p>Security requirements:</p><ul><li>The agent must not be able to run arbitrary, model-generated T-SQL.</li><li>The agent must be limited to read access on those two tables only.</li><li>Access must be controlled by roles in configuration, not by database grants to each user.</li></ul><p>What should you use?</p>",
+   "options": [
+    "sp_invoke_external_rest_endpoint called from a stored procedure that returns all tables as JSON",
+    "The SQL MCP Server in Data API builder, with Products and Orders configured as entities that grant only the read action to the agent's role",
+    "The MSSQL extension in agent mode, connected with the database owner account",
+    "An MCP server that accepts a natural-language question, generates T-SQL with an LLM, and runs it with a db_datareader login"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Returning all tables violates the two-table limit, and this isn't an MCP endpoint.",
+    "Correct: SQL MCP Server exposes only configured entities through role-based permissions and deliberately doesn't do NL2SQL.",
+    "Agent mode with the owner account allows arbitrary T-SQL and full privileges.",
+    "Generating and running T-SQL from model output is exactly the NL2SQL risk the requirement rules out, and db_datareader covers every table."
+   ],
+   "explanation": "<p>The <b>SQL MCP Server</b>, part of Data API builder 1.7 and later, exposes database objects as MCP tools (for example <code>read_records</code>) based on the DAB configuration. It is role-aware and intentionally avoids NL2SQL, so the model never runs free-form SQL. Configuring only two entities with the <code>read</code> action limits the agent's surface.</p>",
+   "reason": "SQL MCP Server exposes only configured entities with role-based actions and never runs model-generated SQL.",
+   "learn": {
+    "title": "SQL MCP Server overview",
+    "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The biggest risk with AI agents and databases is letting a model write and execute its own queries. Look for an MCP option where the set of operations is fixed by configuration, objects are exposed one by one, and permissions are expressed as roles and actions.</p>",
+    "links": [
+     {
+      "title": "SQL MCP Server overview",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview"
+     },
+     {
+      "title": "Data API builder entities – Permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/entities#permissions-entity-name-entities"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>The <code>dbo.Customer</code> table has an <code>Email</code> column. Support agents must see addresses in the form <code>aXXX@XXXX.com</code>, while account managers must see full addresses. You must not change the application.</p><p>Which masking function should you apply to the column?</p>",
+   "options": [
+    "default()",
+    "partial(0,\"XXXX\",4)",
+    "email()",
+    "random(1, 100)"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "default() replaces string values with XXXX, hiding the first letter as well.",
+    "partial() with these values shows only the last four characters, not the documented e-mail pattern.",
+    "Correct: email() exposes the first letter and a constant .com suffix, for example aXXX@XXXX.com.",
+    "random() applies only to numeric types."
+   ],
+   "explanation": "<p>Dynamic data masking's <b>email()</b> function shows the first letter of the address and the constant suffix <code>.com</code>, producing <code>aXXX@XXXX.com</code>. Account managers can be granted <code>UNMASK</code> (optionally at column level) to see the real values. No application change is needed because masking is applied in query results.</p>",
+   "reason": "The email() mask exposes the first letter and a constant .com suffix.",
+   "learn": {
+    "title": "Dynamic data masking – Define a dynamic data mask",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17#define-a-dynamic-data-mask"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Dynamic data masking provides a handful of built-in mask functions: one generic, one for numbers in a range, one where you choose how many leading and trailing characters to reveal, and one designed specifically for a common kind of contact data. Compare the sample output in the question with the documented output of each.</p>",
+    "links": [
+     {
+      "title": "Dynamic data masking – Define a dynamic data mask",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17#define-a-dynamic-data-mask"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q19",
+   "section": "main",
+   "domain": "secure",
+   "type": "yesno",
+   "stem": "<p>You use dynamic data masking on the <code>Salary</code> and <code>NationalId</code> columns of an Azure SQL database. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "You can grant the UNMASK permission on the NationalId column only, without unmasking Salary.",
+     "correct": true
+    },
+    {
+     "text": "A user who only has SELECT permission can't infer actual salaries by running queries such as WHERE Salary &gt; 100000.",
+     "correct": false
+    },
+    {
+     "text": "A user without UNMASK who selects LEFT(NationalId, 3) receives a masked value, not the first three real characters.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Granular <b>UNMASK</b> can be granted at database, schema, table or column level. Masking only changes what is returned; predicates still run on real data, so users can infer values with brute-force or inference techniques. Masking is not a security boundary against such users. Expressions over a masked column are returned masked with the default function.</p>",
+   "reason": "UNMASK can be column-scoped, masking doesn't stop inference through predicates, and expressions on masked columns stay masked.",
+   "learn": {
+    "title": "Dynamic data masking – Security note",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17#security-note-bypassing-masking-using-inference-or-brute-force-techniques"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Dynamic data masking rewrites <i>query results</i>, not the stored data or the way filters are evaluated. Think about what that means for a WHERE clause, and what happens to a value derived from a masked column. Also check how finely the unmask permission can be scoped in current versions.</p>",
+    "links": [
+     {
+      "title": "Dynamic data masking – Security note",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17#security-note-bypassing-masking-using-inference-or-brute-force-techniques"
+     },
+     {
+      "title": "Dynamic data masking – Granular permissions",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking?view=sql-server-ver17#granular-permissions-introduced-in-sql-server-2022"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q20",
+   "section": "main",
+   "domain": "secure",
+   "type": "dropdown",
+   "stem": "<p>A multitenant application connects to Azure SQL Database with one shared identity. After it opens a connection, it runs <code>EXEC sp_set_session_context N'TenantId', @tenant, @read_only = 1;</code></p><p>You need to implement row-level security on <code>dbo.Orders</code> so that:</p><ul><li>queries return only the current tenant's rows;</li><li>the application can't insert rows for another tenant.</li></ul><p>How should you complete the T-SQL? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">CREATE FUNCTION sec.fn_tenant(@TenantId int)\nRETURNS TABLE\nWITH {{0}}\nAS RETURN\n  SELECT 1 AS ok\n  WHERE @TenantId = CAST({{1}}(N'TenantId') AS int);\nGO\nCREATE SECURITY POLICY sec.TenantPolicy\n  ADD {{2}} PREDICATE sec.fn_tenant(TenantId) ON dbo.Orders,\n  ADD BLOCK PREDICATE sec.fn_tenant(TenantId) ON dbo.Orders {{3}}\nWITH (STATE = ON);</pre>",
+   "dropdowns": [
+    {
+     "label": "Function option",
+     "options": [
+      "SCHEMABINDING",
+      "ENCRYPTION",
+      "RECOMPILE",
+      "NATIVE_COMPILATION"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Tenant source",
+     "options": [
+      "SUSER_SNAME",
+      "USER_NAME",
+      "SESSION_CONTEXT",
+      "CONTEXT_INFO"
+     ],
+     "correct": 2
+    },
+    {
+     "label": "Read predicate",
+     "options": [
+      "FILTER",
+      "BLOCK",
+      "MASK"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Block operation",
+     "options": [
+      "AFTER INSERT",
+      "BEFORE UPDATE",
+      "BEFORE DELETE",
+      "AFTER UPDATE"
+     ],
+     "correct": 0
+    }
+   ],
+   "explanation": "<p>RLS predicates are inline table-valued functions created <b>WITH SCHEMABINDING</b>. Because all tenants share one identity, the tenant comes from <b>SESSION_CONTEXT</b>, set by <code>sp_set_session_context</code> (read_only prevents later changes). A <b>FILTER</b> predicate silently removes other tenants' rows from SELECT, UPDATE and DELETE, but doesn't stop inserts; a <b>BLOCK predicate AFTER INSERT</b> rejects new rows that would violate the predicate.</p>",
+   "reason": "A schema-bound predicate reads SESSION_CONTEXT; FILTER hides rows and BLOCK AFTER INSERT stops cross-tenant inserts.",
+   "learn": {
+    "title": "Row-level security – Description",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17#description"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Row-level security has two predicate kinds: one silently hides rows from reads, the other raises an error for writes that would violate the rule. A filter alone still lets an application write rows it then can't see. With one shared login, the tenant can't come from the user name; it comes from a key-value store attached to the connection.</p>",
+    "links": [
+     {
+      "title": "Row-level security – Description",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17#description"
+     },
+     {
+      "title": "Row-level security – Permissions",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17#permissions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q21",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You store national identity numbers in Azure SQL Database. The application must look up a customer by exact national identity number. Database administrators must never be able to see plaintext values, and the encryption keys must be stored outside the database in Azure Key Vault.</p><p>The solution must not require secure enclaves. Which encryption should you use for the column?</p>",
+   "options": [
+    "Always Encrypted with randomized encryption",
+    "Transparent data encryption (TDE) with a customer-managed key",
+    "Dynamic data masking with the default() function",
+    "Always Encrypted with deterministic encryption"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Without enclaves, randomized encryption doesn't support any comparisons, so lookups fail.",
+    "TDE protects data at rest; the engine decrypts it, so DBAs can read plaintext.",
+    "Masking isn't encryption and doesn't stop privileged users from seeing data.",
+    "Correct: deterministic encryption keeps data encrypted from the DBA and still supports equality lookups."
+   ],
+   "explanation": "<p>Always Encrypted encrypts data in the client driver; column master keys live outside the database (for example in Azure Key Vault), so the engine and DBAs never see plaintext. <b>Deterministic</b> encryption always produces the same ciphertext for a value and supports equality operations (<code>=</code>, IN, GROUP BY, DISTINCT). Randomized encryption is more secure but supports no computations unless you use secure enclaves.</p>",
+   "reason": "Deterministic Always Encrypted keeps plaintext from DBAs while still supporting equality lookups.",
+   "learn": {
+    "title": "Always Encrypted",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Only one family of SQL encryption keeps plaintext away from the database engine itself. Within it, the two encryption types trade security for query capability: one produces identical ciphertext for identical values, which makes exact matches possible; the other doesn't.</p>",
+    "links": [
+     {
+      "title": "Always Encrypted",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17"
+     },
+     {
+      "title": "Always Encrypted – Limitations",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q22",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>The <code>Patient.LastName</code> column is protected with Always Encrypted. A new requirement says that clinicians must search with <code>LIKE 'Mac%'</code> patterns and sort results by last name. The values must remain protected from database administrators.</p><p>What should you do?</p>",
+   "options": [
+    "Use Always Encrypted with secure enclaves and re-encrypt the column with randomized encryption by using an enclave-enabled key.",
+    "Add a computed column that stores LOWER(LastName) in plaintext and index it.",
+    "Re-encrypt the column with deterministic encryption.",
+    "Replace Always Encrypted with transparent data encryption."
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: enclaves support pattern matching, range comparisons and sorting on randomized encrypted columns.",
+    "A plaintext copy exposes the very data you need to protect.",
+    "Deterministic encryption supports equality only, not LIKE or sorting.",
+    "TDE lets the engine and DBAs see plaintext, which breaks the protection requirement."
+   ],
+   "explanation": "<p>Without enclaves, Always Encrypted supports at most equality comparisons on deterministic columns. <b>Always Encrypted with secure enclaves</b> lets the engine evaluate pattern matching, comparison operators and sorting inside a protected memory region, and Microsoft recommends using it with <b>randomized</b> encryption for these rich computations. Column encryption keys must be enclave-enabled.</p>",
+   "reason": "Secure enclaves with randomized encryption allow LIKE and sorting while keeping data encrypted.",
+   "learn": {
+    "title": "Always Encrypted – Configure Always Encrypted",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17#configure-always-encrypted"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Plain Always Encrypted can't evaluate anything more than equality. A variant of the feature lets the database engine compute on encrypted values inside a trusted, isolated region of memory, which unlocks operations such as pattern matching and range comparisons. Consider which encryption type is recommended with that variant.</p>",
+    "links": [
+     {
+      "title": "Always Encrypted",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17"
+     },
+     {
+      "title": "Always Encrypted – Configure Always Encrypted",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine?view=sql-server-ver17#configure-always-encrypted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q23",
+   "section": "main",
+   "domain": "secure",
+   "type": "sequence",
+   "stem": "<p>You have an Azure App Service web app named <code>app-orders</code> that currently connects to Azure SQL Database with a SQL login and password. You need to switch to passwordless authentication with read-only access to data.</p><p>Which five actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Store the SQL login password in Azure Key Vault and reference it from the app settings.",
+    "Connect to the database as a Microsoft Entra user who has the ALTER ANY USER permission.",
+    "Run CREATE USER [app-orders] FROM EXTERNAL PROVIDER;",
+    "Enable the system-assigned managed identity on app-orders.",
+    "Run ALTER ROLE db_datareader ADD MEMBER [app-orders];",
+    "Run CREATE LOGIN [app-orders] WITH PASSWORD = '...' in the master database.",
+    "Change the app connection string to use Authentication=Active Directory Managed Identity and remove the password."
+   ],
+   "correct": [
+    3,
+    1,
+    2,
+    4,
+    6
+   ],
+   "explanation": "<p>The app first needs an identity in Microsoft Entra ID. An Entra principal with ALTER ANY USER then creates a contained database user mapped to that identity with <code>FROM EXTERNAL PROVIDER</code> (using the app name), grants it the least privilege needed, and finally the connection string is switched to managed identity authentication. Storing a password in Key Vault still uses a password, and SQL logins aren't passwordless.</p>",
+   "reason": "Create the identity, map it to a contained user with FROM EXTERNAL PROVIDER, grant a role, then switch the connection string.",
+   "learn": {
+    "title": "Configure Microsoft Entra authentication – Create principals",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure?view=azuresql#create-microsoft-entra-principals-in-sql"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Passwordless access has three parts: an identity for the app, a database principal that maps to that identity, and a connection string that asks the driver to obtain a token. Only a Microsoft Entra principal can create users for other Entra identities. Anything that still involves a secret isn't passwordless.</p>",
+    "links": [
+     {
+      "title": "Configure Microsoft Entra authentication – Create principals",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure?view=azuresql#create-microsoft-entra-principals-in-sql"
+     },
+     {
+      "title": "Data API builder data source – connection string",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/data-source"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q24",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You enable auditing for an Azure SQL logical server. The security team wants to query audit events with Kusto Query Language (KQL) and build alerts in Azure Monitor.</p><p>Which audit destination should you configure?</p>",
+   "options": [
+    "An Azure Storage account",
+    "A Log Analytics workspace",
+    "Azure Event Hubs",
+    "The SQL Server error log"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Storage keeps .xel files for retention and SSMS viewing, not KQL queries.",
+    "Correct: Log Analytics stores audit records for KQL queries and Azure Monitor alerts.",
+    "Event Hubs streams events to other systems such as a SIEM; it isn't queryable itself.",
+    "Azure SQL Database auditing doesn't write to an error log."
+   ],
+   "explanation": "<p>Azure SQL auditing can write to a storage account, a <b>Log Analytics workspace</b> or Event Hubs. Log Analytics is the destination to choose when you want KQL queries, workbooks and Azure Monitor alerts. Storage is best for low-cost long-term retention, and Event Hubs for streaming to third-party tools.</p>",
+   "reason": "Log Analytics is the audit destination that supports KQL queries and Azure Monitor alerts.",
+   "learn": {
+    "title": "Auditing for Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview?view=azuresql"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Azure SQL auditing supports three destinations with different purposes: cheap retention of files, streaming to other systems, and an analytics store that speaks the query language used throughout Azure Monitor.</p>",
+    "links": [
+     {
+      "title": "Auditing for Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/auditing-overview?view=azuresql"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q25",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You have an on-premises SQL Server 2025 database that uses the default READ COMMITTED isolation level. Long-running reporting SELECT statements are frequently blocked by OLTP updates.</p><p>You need reports to read committed data without being blocked by writers. The solution must not require changes to application code and must not return uncommitted data.</p><p>What should you do?</p>",
+   "options": [
+    "Add the NOLOCK hint to every reporting query.",
+    "Change the default isolation level of the reporting connections to SERIALIZABLE.",
+    "Set READ_COMMITTED_SNAPSHOT ON for the database.",
+    "Set ALLOW_SNAPSHOT_ISOLATION ON for the database."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "NOLOCK requires code changes and can return uncommitted (dirty) data.",
+    "SERIALIZABLE takes range locks and increases blocking.",
+    "Correct: RCSI makes READ COMMITTED use row versions, so readers aren't blocked and see committed data, with no code change.",
+    "This only allows sessions to opt in with SET TRANSACTION ISOLATION LEVEL SNAPSHOT, which is a code change."
+   ],
+   "explanation": "<p>With <b>READ_COMMITTED_SNAPSHOT</b> ON, statements at the default READ COMMITTED level read the last committed row versions instead of taking shared locks, so writers don't block readers. It is already the default in Azure SQL Database and SQL database in Fabric. Snapshot isolation needs each session to request it explicitly.</p>",
+   "reason": "RCSI makes the default isolation level use row versioning, so readers aren't blocked and no code changes are needed.",
+   "learn": {
+    "title": "SET TRANSACTION ISOLATION LEVEL – Remarks",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql?view=sql-server-ver17#remarks"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Row versioning lets readers see the last committed version of a row instead of waiting for a writer's lock. One database option changes the behaviour of the <i>default</i> isolation level for every session; a different option only permits sessions that explicitly ask for a new isolation level.</p>",
+    "links": [
+     {
+      "title": "SET TRANSACTION ISOLATION LEVEL – Arguments",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql?view=sql-server-ver17#arguments"
+     },
+     {
+      "title": "Optimized locking – Lock after qualification",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/optimized-locking?view=azuresqldb-current#lock-after-qualification-laq"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q26",
+   "section": "main",
+   "domain": "secure",
+   "type": "multi",
+   "stem": "<p>Users of an Azure SQL database report intermittent error 1205. You need to capture deadlock graphs for analysis.</p><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Start the event session by running ALTER EVENT SESSION … ON DATABASE STATE = START.",
+    "Enable trace flag 1222 by running DBCC TRACEON(1222, -1).",
+    "Create a database-scoped Extended Events session that captures the sqlserver.database_xml_deadlock_report event and writes to an event_file or ring_buffer target.",
+    "Query sys.dm_exec_requests for rows where blocking_session_id is not 0.",
+    "Enable Query Store with OPERATION_MODE = READ_WRITE."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: an event session collects nothing until it is started.",
+    "Global trace flags can't be set in Azure SQL Database.",
+    "Correct: in Azure SQL Database, deadlock graphs are captured with the database_xml_deadlock_report event in a database-scoped session.",
+    "This DMV shows current blocking; deadlocks are resolved instantly and won't be visible there.",
+    "Query Store captures plans and runtime statistics, not deadlock graphs."
+   ],
+   "explanation": "<p>In Azure SQL Database, create a <b>database-scoped Extended Events session</b> for <code>sqlserver.database_xml_deadlock_report</code> with a ring buffer (capped at 4 MB) or event file target, and <b>start</b> it. The deadlock victim receives error 1205. DMVs show live blocking only, and trace flags aren't available.</p>",
+   "reason": "Create a database-scoped XEvent session for database_xml_deadlock_report and start it.",
+   "learn": {
+    "title": "Analyze and prevent deadlocks in Azure SQL Database",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/analyze-prevent-deadlocks?view=azuresql#collect-deadlock-graphs-in-azure-sql-database-with-extended-events"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Deadlocks are resolved by the engine within seconds, so you need a mechanism that records them as they happen rather than one that shows current state. In Azure SQL Database, server-wide diagnostics such as trace flags aren't available, but a lightweight event framework can be scoped to a single database.</p>",
+    "links": [
+     {
+      "title": "Analyze and prevent deadlocks – Collect deadlock graphs",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/analyze-prevent-deadlocks?view=azuresql#collect-deadlock-graphs-in-azure-sql-database-with-extended-events"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q27",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>A third-party application that you can't modify sends a parameterized query to Azure SQL Database. Query Store shows that the query sometimes requests a very large memory grant and causes RESOURCE_SEMAPHORE waits.</p><p>You need to limit the memory grant for this query only, without changing the application code.</p><p>What should you use?</p>",
+   "options": [
+    "sp_query_store_force_plan for the plan with the smallest memory grant",
+    "A plan guide created with sp_create_plan_guide and the OPTIMIZE FOR UNKNOWN hint",
+    "ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 1",
+    "sys.sp_query_store_set_hints with OPTION(MAX_GRANT_PERCENT = 10)"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Forcing a plan fixes the plan shape but doesn't cap the memory grant if row estimates change.",
+    "OPTIMIZE FOR UNKNOWN changes estimates, not the grant cap; Query Store hints are the recommended replacement for plan guides.",
+    "A database-wide MAXDOP change affects every query and doesn't directly cap memory grants.",
+    "Correct: Query Store hints apply a query hint to one query by query_id without code changes, and they persist across restarts."
+   ],
+   "explanation": "<p><b>Query Store hints</b> (<code>sys.sp_query_store_set_hints @query_id, @query_hints</code>) attach hints such as <code>MAX_GRANT_PERCENT</code> to a specific query without touching the code. They survive restarts and failovers and override plan guides and hard-coded hints. Remove them with <code>sys.sp_query_store_clear_hints</code>.</p>",
+   "reason": "Query Store hints attach a hint like MAX_GRANT_PERCENT to one query without changing code.",
+   "learn": {
+    "title": "Query Store hints",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-store-hints?view=sql-server-ver17#query-store-hints-system-stored-procedures"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>When you can't change the code, you need to inject a query hint from the server side, targeted at a single query identified in Query Store. Query Store has a feature designed for exactly this, and it has replaced older techniques for the same purpose. Look for a hint that caps memory rather than one that changes plans or parallelism.</p>",
+    "links": [
+     {
+      "title": "Query Store hints – System stored procedures",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-store-hints?view=sql-server-ver17#query-store-hints-system-stored-procedures"
+     },
+     {
+      "title": "Monitor performance by using Query Store",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q28",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>Users report that an order-entry screen hangs. You run a query against <code>sys.dm_exec_requests</code> and get the output shown in the exhibit. (Click <b>Exhibit</b>.)</p><p>Which session is the head blocker?</p>",
+   "options": [
+    "54",
+    "88",
+    "61",
+    "72"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: session 54 blocks others and isn't blocked itself (blocking_session_id 0), so it is the head of the chain.",
+    "Session 88 is waiting on 72 and blocks nobody.",
+    "Session 61 is blocked by 54, so it isn't the head blocker.",
+    "Session 72 is blocked by 61; it's in the middle of the chain."
+   ],
+   "explanation": "<p>In <code>sys.dm_exec_requests</code>, <code>blocking_session_id</code> = 0 means the session isn't blocked. Session 54 isn't blocked but is the blocker of 61, which blocks 72, which blocks 88, so 54 is the <b>head blocker</b>. Its status (sleeping with an open transaction) is a classic sign of an application that didn't commit; <code>SET XACT_ABORT ON</code> and proper error handling help prevent such orphaned transactions.</p>",
+   "reason": "The head blocker blocks others while its own blocking_session_id is 0.",
+   "learn": {
+    "title": "Understand and resolve blocking – Gather information from DMVs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/understand-resolve-blocking?view=azuresql#gather-information-from-dmvs"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Follow the chain: each row names the session it waits on. The start of the chain is a session that others wait on but that waits on nobody itself. A session that is idle while still holding an open transaction is a common culprit.</p>",
+    "links": [
+     {
+      "title": "Understand and resolve blocking – Gather information from DMVs",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/understand-resolve-blocking?view=azuresql#gather-information-from-dmvs"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "sys.dm_exec_requests output",
+     "type": "code",
+     "content": "session_id  blocking_session_id  status     wait_type  wait_time_ms  command\n----------  -------------------  ---------  ---------  ------------  -------\n54          0                    sleeping   NULL       0             AWAITING COMMAND\n61          54                   suspended  LCK_M_U    184220        UPDATE\n72          61                   suspended  LCK_M_S    176910        SELECT\n88          72                   suspended  LCK_M_S    95003         SELECT\n\n-- Session 54 appears through sys.dm_exec_sessions with open_transaction_count = 1"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "section": "main",
+   "domain": "secure",
+   "type": "dropdown",
+   "stem": "<p>You maintain an SDK-style SQL database project (<code>Inventory.sqlproj</code>) in GitHub. A workflow must build the project, show reviewers what will change in production, deploy the changes, and separately check whether anyone changed the production schema outside the pipeline since the last registered deployment.</p><p>How should you complete the commands? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\"># 1. Build the project into a .dacpac\n{{0}}\n\n# 2. XML report of the changes a deployment would make\nSqlPackage /Action:{{1}} /SourceFile:bin/Debug/Inventory.dacpac /TargetConnectionString:\"$PROD\" /OutputPath:changes.xml\n\n# 3. Deploy the changes\nSqlPackage /Action:{{2}} /SourceFile:bin/Debug/Inventory.dacpac /TargetConnectionString:\"$PROD\"\n\n# 4. Report changes made to the database since it was registered\nSqlPackage /Action:{{3}} /TargetConnectionString:\"$PROD\" /OutputPath:drift.xml</pre>",
+   "dropdowns": [
+    {
+     "label": "Build",
+     "options": [
+      "msbuild /t:Publish",
+      "dotnet publish Inventory.sqlproj",
+      "SqlPackage /Action:Extract",
+      "dotnet build Inventory.sqlproj"
+     ],
+     "correct": 3
+    },
+    {
+     "label": "Preview changes",
+     "options": [
+      "DriftReport",
+      "Script",
+      "Export",
+      "DeployReport"
+     ],
+     "correct": 3
+    },
+    {
+     "label": "Deploy",
+     "options": [
+      "Extract",
+      "Import",
+      "Publish",
+      "DeployReport"
+     ],
+     "correct": 2
+    },
+    {
+     "label": "Drift",
+     "options": [
+      "Extract",
+      "Script",
+      "DeployReport",
+      "DriftReport"
+     ],
+     "correct": 3
+    }
+   ],
+   "explanation": "<p>SDK-style projects use <b>Microsoft.Build.Sql</b> and are built with <b>dotnet build</b>, producing a .dacpac in bin/Debug by default. <b>DeployReport</b> produces an XML report of the changes a publish would make; <b>Publish</b> incrementally updates the target; <b>DriftReport</b> produces an XML report of changes made since the database was registered. Script would produce a T-SQL script rather than an XML report, and Extract/Export/Import create or consume packages from an existing database.</p>",
+   "reason": "dotnet build creates the dacpac; DeployReport previews, Publish deploys and DriftReport detects drift.",
+   "learn": {
+    "title": "SqlPackage – Deployments",
+    "url": "https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage?view=sql-server-ver17#deployments"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>SDK-style SQL projects build like any other .NET SDK project. SqlPackage actions are named after what they produce: one previews a deployment as XML, one generates a T-SQL script, one applies the changes, and one reports changes made to the target outside your deployments.</p>",
+    "links": [
+     {
+      "title": "SqlPackage – Deployments",
+      "url": "https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage?view=sql-server-ver17#deployments"
+     },
+     {
+      "title": "SQL database projects – Original vs SDK-style",
+      "url": "https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/sql-database-projects?view=sql-server-ver17#original-projects-vs-sdk-style-projects"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q30",
+   "section": "main",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>Your SQL database project must deploy the contents of the <code>dbo.Country</code> lookup table (about 250 rows) with every deployment. Rows must be inserted, updated or deleted to match source control, and the deployment must be repeatable without errors.</p><p>What should you add to the project?</p>",
+   "options": [
+    "A DEFAULT constraint on every column of dbo.Country",
+    "A post-deployment script that runs a MERGE statement against dbo.Country from a VALUES list",
+    "A BACPAC export of the production table referenced by the project",
+    "A pre-deployment script that runs INSERT statements for all rows"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "DEFAULT constraints supply values for missing columns; they don't populate rows.",
+    "Correct: post-deployment runs after the schema exists, and MERGE makes the data match idempotently.",
+    "A BACPAC is an export package from a database; it isn't reference data in source control.",
+    "Pre-deployment runs before the table may exist, and plain INSERTs fail with duplicate keys on re-runs."
+   ],
+   "explanation": "<p>Reference (static) data belongs in source control as a <b>post-deployment script</b>, which SqlPackage runs after the schema changes. Writing it as an idempotent <b>MERGE</b> (or equivalent upsert/delete logic) lets every deployment converge the table to the source-controlled values without duplicate-key errors.</p>",
+   "reason": "An idempotent MERGE in a post-deployment script keeps reference data in sync on every deployment.",
+   "learn": {
+    "title": "SQL database projects",
+    "url": "https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/sql-database-projects?view=sql-server-ver17"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>A SQL project's declarative model describes schema, not rows. Projects provide script hooks that run before or after the schema deployment, and the script for reference data must work whether the target is empty, partly populated or already correct.</p>",
+    "links": [
+     {
+      "title": "SQL database projects",
+      "url": "https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/sql-database-projects?view=sql-server-ver17"
+     },
+     {
+      "title": "Secure, optimize, and deploy database solutions (learning path)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/secure-optimize-deploy-database-solutions/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q31",
+   "section": "main",
+   "domain": "secure",
+   "type": "multi",
+   "stem": "<p>A GitHub repository contains a SQL database project. A workflow deploys to production on pushes to <code>main</code>. You need to ensure that:</p><ul><li>a member of the DBA team approves every production deployment before it runs;</li><li>changes to files in <code>/Security</code> are reviewed by the security team before they merge.</li></ul><p>Which two actions should you perform? Each correct answer presents part of the solution.</p>",
+   "options": [
+    "Add a CODEOWNERS entry for /Security/ owned by the security team, and require code owner review in the branch protection rule for main.",
+    "Run SqlPackage Publish from the DBA team's workstations instead of the workflow.",
+    "Grant every developer db_owner in production so that deployments never fail.",
+    "Store the production connection password as a default value of a SQLCMD variable in the .sqlproj file.",
+    "Create a production environment with the DBA team as required reviewers and reference it in the deployment job."
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "completeSolution": false,
+   "optionReasons": [
+    "Correct: code owner review makes the security team's approval mandatory for those paths.",
+    "Manual deployments remove the automated, auditable pipeline.",
+    "This breaks least privilege and doesn't add any approval.",
+    "Secrets must never be committed to the project; use repository or environment secrets, or better, a managed identity.",
+    "Correct: environment protection rules pause the job until a required reviewer approves."
+   ],
+   "explanation": "<p>Deployment approvals are implemented with <b>environments</b> that have required reviewers; the job waits until approved. Path-based review requirements use a <b>CODEOWNERS</b> file plus a branch protection rule (or ruleset) that requires code owner review. Secrets belong in GitHub secrets or, preferably, are replaced by passwordless authentication.</p>",
+   "reason": "Environment required reviewers gate deployments, and CODEOWNERS with required review gates the Security folder.",
+   "learn": {
+    "title": "Implement CI/CD by using SQL database projects (learning path)",
+    "url": "https://learn.microsoft.com/en-us/training/paths/secure-optimize-deploy-database-solutions/"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>There are two different gates: one before a <i>deployment job</i> runs and one before a <i>pull request</i> merges. GitHub has a feature for each: protection rules on deployment targets, and ownership of paths combined with branch protection.</p>",
+    "links": [
+     {
+      "title": "Secure, optimize, and deploy database solutions (learning path)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/secure-optimize-deploy-database-solutions/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q32",
+   "section": "main",
+   "domain": "secure",
+   "type": "dropdown",
+   "stem": "<p>You are configuring Data API builder (DAB) to expose the <code>dbo.Product</code> table as REST and GraphQL endpoints. Requirements:</p><ul><li>The connection string must not be stored in the configuration file.</li><li>Responses must be cached for 30 seconds.</li><li>Anonymous users can only read products.</li></ul><p>How should you complete the configuration? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">{\n  \"data-source\": {\n    \"database-type\": \"mssql\",\n    \"connection-string\": \"{{0}}\"\n  },\n  \"runtime\": {\n    \"cache\": { \"enabled\": {{1}}, \"ttl-seconds\": 30 }\n  },\n  \"entities\": {\n    \"Product\": {\n      \"source\": { \"object\": \"dbo.Product\", \"type\": \"{{2}}\" },\n      \"permissions\": [\n        { \"role\": \"anonymous\", \"actions\": [ \"{{3}}\" ] }\n      ],\n      \"cache\": { \"enabled\": true }\n    }\n  }\n}</pre>",
+   "dropdowns": [
+    {
+     "label": "Connection string",
+     "options": [
+      "$(SQL_CONNECTION_STRING)",
+      "Server=tcp:sql1.database.windows.net;Password=...",
+      "@env('SQL_CONNECTION_STRING')",
+      "@secret('SQL_CONNECTION_STRING')"
+     ],
+     "correct": 2
+    },
+    {
+     "label": "Global cache",
+     "options": [
+      "true",
+      "false"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Source type",
+     "options": [
+      "view",
+      "table",
+      "stored-procedure"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Action",
+     "options": [
+      "create",
+      "*",
+      "execute",
+      "read"
+     ],
+     "correct": 3
+    }
+   ],
+   "explanation": "<p>DAB reads values from environment variables with <b>@env('NAME')</b>, keeping secrets out of the file. Caching is off by default (default TTL 5 seconds), so set <code>runtime.cache.enabled</code> to <b>true</b> and the TTL to 30; entities can also opt in. <code>dbo.Product</code> is a <b>table</b>. Anonymous users get only the <b>read</b> action; <code>*</code> would grant create, update and delete too, and execute applies to stored procedures.</p>",
+   "reason": "Use @env() for the secret, enable the runtime cache, declare a table source, and grant only read.",
+   "learn": {
+    "title": "Data API builder runtime configuration – Cache",
+    "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/runtime#cache-runtime"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>DAB configuration files support a function that substitutes an environment variable at startup. Caching has a global switch that is off by default plus per-entity settings. For permissions, a wildcard expands to every action valid for the source type, which is more than read.</p>",
+    "links": [
+     {
+      "title": "Data API builder runtime – Cache",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/runtime#cache-runtime"
+     },
+     {
+      "title": "Data API builder entities – Permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/entities#permissions-entity-name-entities"
+     },
+     {
+      "title": "Data API builder data source",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/data-source"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q33",
+   "section": "main",
+   "domain": "secure",
+   "type": "match",
+   "stem": "<p>You are designing change-handling for an Azure SQL database. Match each requirement to the feature that you should use.</p><p>Each feature may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Change event streaming (CES)",
+    "Change data capture (CDC)",
+    "Temporal tables",
+    "Azure Functions with the Azure SQL trigger binding",
+    "Change tracking"
+   ],
+   "targets": [
+    {
+     "text": "Push every insert, update and delete as a CloudEvent to Azure Event Hubs in near real time, without polling",
+     "correct": 0
+    },
+    {
+     "text": "Keep the before and after column values of every change in change tables for ETL",
+     "correct": 1
+    },
+    {
+     "text": "Let an application find which rows changed since its last sync, without storing the old values",
+     "correct": 4
+    },
+    {
+     "text": "Run C# code automatically whenever rows in dbo.Orders change",
+     "correct": 3
+    }
+   ],
+   "explanation": "<p><b>CES</b> streams row changes from the database to Azure Event Hubs (or Fabric Eventstream) as CloudEvents. <b>CDC</b> reads the transaction log into change tables with column values for each change. <b>Change tracking</b> records only that a row changed (net changes, no history values). The <b>Azure SQL trigger binding</b> for Azure Functions runs code on changes and itself relies on change tracking being enabled on the database and table. Temporal tables keep row history for point-in-time queries but don't notify consumers.</p>",
+   "reason": "CES pushes events, CDC keeps column history, change tracking flags changed rows, and the Functions SQL trigger runs code.",
+   "learn": {
+    "title": "Change event streaming overview",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/change-event-streaming/overview?view=sql-server-ver17"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Separate <i>push</i> from <i>pull</i> and <i>values</i> from <i>flags</i>: one feature sends events to a messaging service, one stores full before/after values, one only records which rows changed, and one is an application-side trigger that runs your code (and depends on one of the others).</p>",
+    "links": [
+     {
+      "title": "Change event streaming overview",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/change-event-streaming/overview?view=sql-server-ver17"
+     },
+     {
+      "title": "Azure SQL trigger for Functions – Set up change tracking",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger#set-up-change-tracking-required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q34",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>A table in Azure SQL Database stores embeddings for 20,000 internal policy documents. Legal reviewers require that a similarity search always returns the true nearest documents, with no approximation.</p><p>Which approach should you use?</p>",
+   "options": [
+    "VECTOR_NORMALIZE on the Embedding column, then ORDER BY Embedding",
+    "A full-text index on the document text with CONTAINSTABLE",
+    "SELECT TOP (10) … ORDER BY VECTOR_DISTANCE('cosine', @q, Embedding)",
+    "CREATE VECTOR INDEX on the Embedding column, then SELECT TOP (10) WITH APPROXIMATE … FROM VECTOR_SEARCH(…)"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "Vectors can't be sorted or compared with ORDER BY; you need a distance function.",
+    "Full-text search matches keywords; it doesn't compute vector similarity.",
+    "Correct: VECTOR_DISTANCE is always exact (kNN), and 20,000 vectors is well within the recommended size for exact search.",
+    "WITH APPROXIMATE uses the DiskANN index, which returns approximate nearest neighbors."
+   ],
+   "explanation": "<p><b>VECTOR_DISTANCE</b> computes the exact distance for every candidate row and never uses a vector index, so results are exact nearest neighbors (ENN/kNN). Microsoft recommends exact search when there are fewer than about 50,000 vectors to compare. Vector indexes and <code>WITH APPROXIMATE</code> trade some recall for speed (ANN).</p>",
+   "reason": "VECTOR_DISTANCE performs exact kNN search, recommended for fewer than about 50,000 vectors.",
+   "learn": {
+    "title": "Vector search – Exact search",
+    "url": "https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors?view=sql-server-ver17#exact-search-and-vector-distance-exact-nearest-neighbors"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Vector search in SQL comes in two flavours: one compares the query vector with every stored vector, the other navigates a graph index and accepts slightly lower recall for much better speed. The documentation gives a rule-of-thumb row count below which the exhaustive approach is recommended.</p>",
+    "links": [
+     {
+      "title": "Vector search – Exact search",
+      "url": "https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors?view=sql-server-ver17#exact-search-and-vector-distance-exact-nearest-neighbors"
+     },
+     {
+      "title": "VECTOR_DISTANCE",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-distance-transact-sql?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q35",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>You recreate a vector index on <code>dbo.Articles(Embedding)</code> in Azure SQL Database. The index now uses the latest vector index version. An existing query, shown in the exhibit, now fails. (Click <b>Exhibit</b>.)</p><p>You need the query to return the 10 most similar articles by using the vector index. What should you do?</p>",
+   "options": [
+    "Drop the index and recreate it with TYPE = 'DiskANN' and MAXDOP = 1.",
+    "Replace VECTOR_SEARCH with VECTOR_DISTANCE and add WITH APPROXIMATE to the SELECT.",
+    "Change TOP_N = 10 to TOP_N = 100 and keep SELECT TOP (10).",
+    "Remove TOP_N from VECTOR_SEARCH, change the SELECT to SELECT TOP (10) WITH APPROXIMATE, and keep ORDER BY r.distance."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "Newly created indexes already use DiskANN and the latest format, so recreating doesn't change the syntax requirement.",
+    "WITH APPROXIMATE requires VECTOR_SEARCH; VECTOR_DISTANCE never uses an index.",
+    "Any TOP_N value raises the same error on a latest-version index.",
+    "Correct: latest-version indexes require SELECT TOP (N) WITH APPROXIMATE and don't accept TOP_N."
+   ],
+   "explanation": "<p>The <b>TOP_N</b> parameter is deprecated and works only with earlier-version vector indexes. With the latest version, approximate search is requested with <b>SELECT TOP (N) WITH APPROXIMATE</b>, and the ORDER BY must reference only the distance column in ascending order. The latest version also applies WHERE predicates during the search (iterative filtering) and supports full DML.</p>",
+   "reason": "Latest-version vector indexes require SELECT TOP (N) WITH APPROXIMATE instead of the TOP_N parameter.",
+   "learn": {
+    "title": "VECTOR_SEARCH – Error using legacy syntax",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17#error-using-legacy-syntax"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Read the error message carefully: it names a specific parameter that the new index version no longer accepts. The newer syntax moves the \"how many neighbours\" decision out of the function call and into the SELECT clause, with an extra keyword that explicitly asks for approximate results.</p>",
+    "links": [
+     {
+      "title": "VECTOR_SEARCH – Syntax",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17#syntax"
+     },
+     {
+      "title": "VECTOR_SEARCH – Expected behaviors",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17#expected-behaviors"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Query and error",
+     "type": "code",
+     "content": "DECLARE @qv VECTOR(1536) = AI_GENERATE_EMBEDDINGS(N'zero trust networking' USE MODEL EmbedModel);\n\nSELECT TOP (10) t.Id, t.Title, r.distance\nFROM VECTOR_SEARCH(\n        TABLE      = dbo.Articles AS t,\n        COLUMN     = Embedding,\n        SIMILAR_TO = @qv,\n        METRIC     = 'cosine',\n        TOP_N      = 10\n     ) AS r\nORDER BY r.distance;\n\n-- Msg 42274, Level 16, State 1\n-- Vector search with version 3 index does not support explicit TOP_N parameter."
+    }
+   ]
+  },
+  {
+   "id": "q36",
+   "section": "main",
+   "domain": "ai",
+   "type": "yesno",
+   "stem": "<p>You are designing vector search on Azure SQL Database by using the latest vector index version. For each of the following statements, select <b>Yes</b> if the statement is true. Otherwise, select <b>No</b>.</p>",
+   "statements": [
+    {
+     "text": "CREATE VECTOR INDEX fails if the table contains fewer than 100 rows with non-NULL vector values.",
+     "correct": true
+    },
+    {
+     "text": "A query that uses SELECT TOP (10) WITH APPROXIMATE can sort the VECTOR_SEARCH results by distance DESC to return the least similar rows.",
+     "correct": false
+    },
+    {
+     "text": "The vector index is used only if the METRIC in VECTOR_SEARCH matches the metric that the index was created with.",
+     "correct": true
+    }
+   ],
+   "explanation": "<p>Vector indexes require at least <b>100 rows</b> with non-NULL vectors (error 42266 otherwise). With <code>WITH APPROXIMATE</code>, ORDER BY must be on the distance column in <b>ascending</b> order only. An ANN index is used only when an index exists on the same column <b>with the same metric</b>; otherwise a warning is raised and an exact kNN search runs.</p>",
+   "reason": "Indexes need 100 non-NULL vectors, approximate search orders ascending only, and the metric must match the index.",
+   "learn": {
+    "title": "CREATE VECTOR INDEX – Minimum data requirements",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql?view=sql-server-ver17#minimum-data-requirements"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Approximate indexes are built from a graph over existing data, so there is a minimum amount of data needed to build one. The approximate search is designed to find the <i>closest</i> neighbours, which constrains sort direction. Finally, distance values depend on the metric: an index built for one metric can't answer queries for another.</p>",
+    "links": [
+     {
+      "title": "CREATE VECTOR INDEX – Minimum data requirements",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql?view=sql-server-ver17#minimum-data-requirements"
+     },
+     {
+      "title": "VECTOR_SEARCH – Arguments",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17#arguments"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q37",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>You use an embedding model that returns 3,072-dimension vectors. You must store the full embeddings without reducing dimensions in an Azure SQL Database column of the native vector data type.</p><p>How should you define the column?</p>",
+   "options": [
+    "Embedding VECTOR(3072, float16)",
+    "Embedding VARBINARY(MAX)",
+    "Embedding VECTOR(1536) NOT NULL",
+    "Embedding VECTOR(3072)"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: half-precision float16 vectors support up to 3,996 dimensions.",
+    "VARBINARY isn't the vector data type and can't be used with vector functions.",
+    "1,536 dimensions would require truncating or reducing the embeddings.",
+    "The default base type is float32, which supports at most 1,998 dimensions."
+   ],
+   "explanation": "<p>The vector type's maximum dimensions depend on the base type: <b>float32</b> (the default) supports up to <b>1,998</b> dimensions and <b>float16</b> up to <b>3,996</b>. To keep all 3,072 dimensions in a vector column, specify <code>VECTOR(3072, float16)</code>, which also halves storage per element. float16 is GA in Azure SQL Database and preview in SQL Server 2025. Alternatively you could ask the model for fewer dimensions, but the requirement rules that out.</p>",
+   "reason": "float16 vectors allow up to 3,996 dimensions, while the default float32 stops at 1,998.",
+   "learn": {
+    "title": "Vector data type",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>The vector data type has a maximum number of dimensions that depends on how many bytes each element uses. Using a smaller element size doubles the number of dimensions you can store. Compare the model's output size with the documented limits for each base type.</p>",
+    "links": [
+     {
+      "title": "Vector data type",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17"
+     },
+     {
+      "title": "Vector data type – Limitations",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17#limitations"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "section": "main",
+   "domain": "ai",
+   "type": "dropdown",
+   "stem": "<p>You have an Azure OpenAI embedding deployment named <code>te3small</code>. You need to register it in an Azure SQL database and generate embeddings for product descriptions.</p><p>How should you complete the T-SQL? To answer, select the appropriate options in the answer area.</p>",
+   "template": "<pre class=\"code\">CREATE EXTERNAL MODEL ProductEmbeddings\nWITH (\n  LOCATION   = 'https://ai-contoso.cognitiveservices.azure.com/openai/deployments/te3small/embeddings?api-version=2024-02-01',\n  API_FORMAT = '{{0}}',\n  MODEL_TYPE = {{1}},\n  MODEL      = 'text-embedding-3-small',\n  CREDENTIAL = {{2}}\n);\n\nUPDATE p\nSET    p.Embedding = AI_GENERATE_EMBEDDINGS(p.Description {{3}} ProductEmbeddings)\nFROM   dbo.Product AS p;</pre>",
+   "dropdowns": [
+    {
+     "label": "API format",
+     "options": [
+      "Ollama",
+      "ONNX Runtime",
+      "OpenAI",
+      "Azure OpenAI"
+     ],
+     "correct": 3
+    },
+    {
+     "label": "Model type",
+     "options": [
+      "EMBEDDINGS",
+      "TEXT",
+      "CHAT_COMPLETIONS",
+      "VECTOR"
+     ],
+     "correct": 0
+    },
+    {
+     "label": "Credential",
+     "options": [
+      "[ProductEmbeddings]",
+      "[https://ai-contoso.cognitiveservices.azure.com/]",
+      "'api-key:YOUR_KEY'",
+      "MANAGED_IDENTITY"
+     ],
+     "correct": 1
+    },
+    {
+     "label": "Model clause",
+     "options": [
+      "USING",
+      "USE MODEL",
+      "WITH MODEL",
+      "MODEL ="
+     ],
+     "correct": 1
+    }
+   ],
+   "explanation": "<p>For an Azure OpenAI deployment URL, <code>API_FORMAT</code> is <b>'Azure OpenAI'</b>. The only accepted <code>MODEL_TYPE</code> is <b>EMBEDDINGS</b>. <code>CREDENTIAL</code> names a database scoped credential, whose name must be a URL that is the same as or more generic than the endpoint, such as <b>[https://ai-contoso.cognitiveservices.azure.com/]</b>. <code>AI_GENERATE_EMBEDDINGS</code> uses the syntax <b>source USE MODEL model_name</b>.</p>",
+   "reason": "Azure OpenAI format, EMBEDDINGS type, a URL-named database scoped credential, and USE MODEL.",
+   "learn": {
+    "title": "CREATE EXTERNAL MODEL",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql?view=sql-server-ver17#arguments"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>An external model records where the endpoint is, which provider's message format it uses, what kind of model it is and which stored credential to use. Credentials for REST calls from SQL are database scoped and are named after the URL they protect. The embedding function references the model with a two-word clause.</p>",
+    "links": [
+     {
+      "title": "CREATE EXTERNAL MODEL – Arguments",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql?view=sql-server-ver17#arguments"
+     },
+     {
+      "title": "AI_GENERATE_EMBEDDINGS – Syntax",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-embeddings-transact-sql?view=sql-server-ver17#syntax"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q39",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>Technical manuals are stored in an <code>nvarchar(max)</code> column. Many manuals are longer than the embedding model's input limit, and important sentences often span chunk boundaries.</p><p>You need to split each manual into 1,000-character chunks before you call AI_GENERATE_EMBEDDINGS. Which expression should you use?</p>",
+   "options": [
+    "CROSS APPLY STRING_SPLIT(m.Body, '.')",
+    "CROSS APPLY AI_GENERATE_CHUNKS(SOURCE = m.Body, CHUNK_TYPE = FIXED, CHUNK_SIZE = 1000, OVERLAP = 10)",
+    "CROSS APPLY AI_GENERATE_CHUNKS(SOURCE = m.Body, CHUNK_TYPE = FIXED, OVERLAP = 10)",
+    "CROSS APPLY AI_GENERATE_CHUNKS(SOURCE = m.Body, CHUNK_TYPE = FIXED, CHUNK_SIZE = 1000, OVERLAP = 75)"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "Splitting on periods gives variable-length fragments that can still exceed the model limit and have no overlap.",
+    "Correct: FIXED chunks of 1,000 characters with a 10% overlap keep context across boundaries.",
+    "CHUNK_SIZE is required when CHUNK_TYPE is FIXED.",
+    "OVERLAP must be a whole number between 0 and 50."
+   ],
+   "explanation": "<p><b>AI_GENERATE_CHUNKS</b> is a table-valued function, typically used with CROSS APPLY. With <code>CHUNK_TYPE = FIXED</code>, <code>CHUNK_SIZE</code> (in characters) is required. <code>OVERLAP</code> is a percentage of the chunk size (0–50, default 0) of preceding text included in each chunk, which preserves context across boundaries. The function requires compatibility level 170.</p>",
+   "reason": "FIXED chunks need CHUNK_SIZE, and OVERLAP (0–50%) carries context across chunk boundaries.",
+   "learn": {
+    "title": "AI_GENERATE_CHUNKS – Arguments",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-chunks-transact-sql?view=sql-server-ver17#arguments"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Chunking splits text so each piece fits a model's input, and an overlap repeats part of the previous piece so that ideas crossing a boundary aren't lost. Check which parameters the SQL chunking function requires for fixed-size chunks and what range it accepts for the overlap percentage.</p>",
+    "links": [
+     {
+      "title": "AI_GENERATE_CHUNKS – Arguments",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-chunks-transact-sql?view=sql-server-ver17#arguments"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q40",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>You implement hybrid search in Azure SQL Database. A full-text query (FREETEXTTABLE) and a vector query each return a ranked list, as shown in the exhibit. (Click <b>Exhibit</b>.) You combine them with Reciprocal Rank Fusion (RRF) by using k = 60.</p><p>What is the RRF score of document <b>D7</b>?</p>",
+   "options": [
+    "(1 + 3) / 60",
+    "1/61 × 1/63",
+    "1/61 + 1/63",
+    "1/(1 + 3)"
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "RRF uses reciprocals of rank plus k, not a ratio of summed ranks to k.",
+    "RRF adds the reciprocal-rank scores; it doesn't multiply them.",
+    "Correct: RRF sums 1/(k + rank) over each list in which the document appears: 1/(60+1) + 1/(60+3).",
+    "RRF doesn't add the ranks together before taking the reciprocal, and it uses the constant k."
+   ],
+   "explanation": "<p>RRF assigns each document <b>1 / (k + rank)</b> in every result list where it appears and then <b>sums</b> the scores. D7 is rank 3 in the full-text list and rank 1 in the vector list, so its score is 1/63 + 1/61. SQL doesn't provide a built-in RRF function; you compute it with RANK() and a FULL OUTER JOIN of the two lists. A small k such as 60 is commonly used.</p>",
+   "reason": "RRF sums 1/(k + rank) across lists: 1/61 for the vector rank and 1/63 for the full-text rank.",
+   "learn": {
+    "title": "Relevance scoring in hybrid search using RRF – How RRF ranking works",
+    "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking#how-rrf-ranking-works"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Reciprocal Rank Fusion ignores the raw scores from each search method and uses only positions. Each list contributes a fraction built from the document's position plus a smoothing constant, and the contributions from all lists are combined with a simple arithmetic operation.</p>",
+    "links": [
+     {
+      "title": "Relevance scoring in hybrid search using RRF – How RRF ranking works",
+      "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking#how-rrf-ranking-works"
+     },
+     {
+      "title": "Design and implement intelligent search with SQL (module)",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/"
+     }
+    ]
+   },
+   "exhibits": [
+    {
+     "title": "Ranked results",
+     "type": "html",
+     "content": "<table><thead><tr><th>Rank</th><th>Full-text (BM25)</th><th>Vector (cosine)</th></tr></thead><tbody><tr><td>1</td><td>D2</td><td>D7</td></tr><tr><td>2</td><td>D9</td><td>D4</td></tr><tr><td>3</td><td>D7</td><td>D2</td></tr><tr><td>4</td><td>D5</td><td>D8</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "q41",
+   "section": "main",
+   "domain": "ai",
+   "type": "sequence",
+   "stem": "<p>You are implementing a retrieval-augmented generation (RAG) stored procedure in Azure SQL Database that answers a user's question about products by using a chat model in Microsoft Foundry.</p><p>Which five actions should the procedure perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.</p>",
+   "actions": [
+    "Create a vector index on the user's question.",
+    "Call the chat completions endpoint by using sp_invoke_external_rest_endpoint.",
+    "Generate embeddings for the model's answer and store them in the product table.",
+    "Convert the retrieved rows to JSON with FOR JSON or JSON_ARRAYAGG and build the request payload with the system prompt, the context and the question.",
+    "Generate an embedding for the user's question by using AI_GENERATE_EMBEDDINGS.",
+    "Extract the answer text from the @response output by using JSON_VALUE.",
+    "Retrieve the most similar product rows by using VECTOR_SEARCH or VECTOR_DISTANCE."
+   ],
+   "correct": [
+    4,
+    6,
+    3,
+    1,
+    5
+   ],
+   "explanation": "<p>A RAG flow <b>retrieves</b> grounding data, <b>augments</b> the prompt with it and then <b>generates</b> an answer. In T-SQL you embed the question, run a similarity search, serialize the results to JSON (language models handle JSON context well), send the payload with <code>sp_invoke_external_rest_endpoint</code>, and parse the JSON response. Indexing a single query vector or embedding the answer aren't part of the flow.</p>",
+   "reason": "Embed the question, retrieve similar rows, build a JSON-grounded prompt, call the model, then parse the response.",
+   "learn": {
+    "title": "Implement AI capabilities in database solutions (learning path)",
+    "url": "https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The acronym describes the order: first <i>retrieve</i> relevant data (which needs the question in the same vector space as the data), then <i>augment</i> the prompt with that data in a format the model can read, then <i>generate</i> by calling the model, and finally read the result from the response document.</p>",
+    "links": [
+     {
+      "title": "Implement AI capabilities in database solutions (learning path)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/"
+     },
+     {
+      "title": "sp_invoke_external_rest_endpoint – Response format",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#response-format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q42",
+   "section": "main",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>A stored procedure calls an Azure OpenAI chat completions deployment:</p><pre class=\"code\">EXEC sp_invoke_external_rest_endpoint\n     @url = @chatUrl, @method = 'POST',\n     @credential = [https://ai-contoso.openai.azure.com],\n     @payload = @payload,\n     @response = @response OUTPUT;</pre><p>You need to return only the text of the model's answer. Which expression should you use?</p>",
+   "options": [
+    "JSON_VALUE(@response, '$.choices[0].message.content')",
+    "JSON_VALUE(@response, '$.response.status.http.code')",
+    "JSON_QUERY(@response, '$.result.data[0].embedding')",
+    "JSON_VALUE(@response, '$.result.choices[0].message.content')"
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "This path ignores the result wrapper that the procedure adds around the endpoint payload.",
+    "This returns the HTTP status code, not the answer.",
+    "data[0].embedding is the shape of an embeddings response, not a chat completion.",
+    "Correct: the endpoint's JSON payload is wrapped in the result property of @response."
+   ],
+   "explanation": "<p><code>sp_invoke_external_rest_endpoint</code> returns a JSON document with two parts: <code>response</code> (HTTP status and headers) and <b>result</b> (the payload returned by the endpoint). A chat completions payload has the answer in <code>choices[0].message.content</code>, so the full path is <code>$.result.choices[0].message.content</code>. The return value of the procedure is 0 for 2xx responses.</p>",
+   "reason": "The endpoint payload sits under $.result, and a chat completion's text is in choices[0].message.content.",
+   "learn": {
+    "title": "sp_invoke_external_rest_endpoint – Response format",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#response-format"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>The procedure doesn't hand back the raw HTTP body: it wraps it in a JSON envelope with one section for HTTP metadata and another for the payload. Combine the envelope's payload property with the usual location of the generated message in a chat completions response.</p>",
+    "links": [
+     {
+      "title": "sp_invoke_external_rest_endpoint – Response format",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#response-format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "section": "case-tailwind",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p>You need to meet the security requirement for generating query embeddings.</p><p>Which statement should you run?</p>",
+   "options": [
+    "GRANT EXECUTE ON EXTERNAL MODEL::CatalogEmbeddings TO app_catalog;",
+    "ALTER ROLE db_owner ADD MEMBER app_catalog;",
+    "GRANT ALTER ANY EXTERNAL MODEL TO app_catalog;",
+    "GRANT EXECUTE ANY EXTERNAL ENDPOINT TO app_catalog;"
+   ],
+   "correct": 0,
+   "optionReasons": [
+    "Correct: EXECUTE on the specific external model is what an AI function needs, and it is scoped to one model.",
+    "db_owner grants full control of the database and breaks least privilege.",
+    "ALTER ANY EXTERNAL MODEL lets the role create and change model definitions, which isn't required.",
+    "This lets the role call any REST endpoint with sp_invoke_external_rest_endpoint, which is far broader than needed."
+   ],
+   "explanation": "<p>To use an external model in an AI function such as <code>AI_GENERATE_EMBEDDINGS</code>, a principal must have <b>EXECUTE</b> on that model: <code>GRANT EXECUTE ON EXTERNAL MODEL::name TO principal</code>. CREATE/ALTER ANY EXTERNAL MODEL are for defining models, and EXECUTE ANY EXTERNAL ENDPOINT governs arbitrary REST calls.</p>",
+   "reason": "EXECUTE on the one external model lets the role generate embeddings with least privilege.",
+   "learn": {
+    "title": "CREATE EXTERNAL MODEL – Permissions",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql?view=sql-server-ver17#permissions"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>External models are securable objects. The documentation distinguishes permissions to <i>define or change</i> a model from the permission needed to <i>use</i> it from an AI function, and there is a separate, much broader permission for calling arbitrary REST endpoints.</p>",
+    "links": [
+     {
+      "title": "CREATE EXTERNAL MODEL – Permissions",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql?view=sql-server-ver17#permissions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "section": "case-tailwind",
+   "domain": "ai",
+   "type": "match",
+   "stem": "<p>You need to meet the search requirements for the Trail Guide assistant.</p><p>Match each search request to the approach that you should use. Each approach may be used once, more than once, or not at all.</p>",
+   "values": [
+    "Hybrid search with Reciprocal Rank Fusion",
+    "EDIT_DISTANCE",
+    "Semantic vector search",
+    "Full-text search with CONTAINSTABLE",
+    "LIKE '%…%' pattern search"
+   ],
+   "targets": [
+    {
+     "text": "Products whose descriptions contain both the words \"waterproof\" and \"breathable\"",
+     "correct": 3
+    },
+    {
+     "text": "\"Something warm to wear for winter camping\"",
+     "correct": 2
+    },
+    {
+     "text": "\"TT-4410-B tent or a similar lightweight two-person shelter\" returned as one ranked list",
+     "correct": 0
+    }
+   ],
+   "explanation": "<p><b>Full-text search</b> is best for keyword and term-based matches and ranks with BM25. <b>Vector search</b> finds conceptually similar products even when no words match. <b>Hybrid search</b> runs both and merges the lists with <b>RRF</b>, which suits queries that combine an exact identifier with a description. LIKE with a leading wildcard can't use indexes and doesn't rank, and EDIT_DISTANCE compares two strings character by character.</p>",
+   "reason": "Keywords use full-text, concepts use vectors, and mixed identifier-plus-meaning queries use hybrid search with RRF.",
+   "learn": {
+    "title": "Design and implement intelligent search with SQL (module)",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Keyword search excels at exact terms and identifiers; vector search excels at meaning when the words differ. When a single request contains both kinds of signal, you can run both searches and merge their rankings with a rank-based fusion technique.</p>",
+    "links": [
+     {
+      "title": "Design and implement intelligent search with SQL (module)",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/"
+     },
+     {
+      "title": "Relevance scoring in hybrid search using RRF",
+      "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "section": "case-tailwind",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You need to meet the paging requirement for the mobile app.</p><p>Which REST requests should the app send to Data API builder?</p>",
+   "options": [
+    "GET /api/Product?page=2&amp;pageSize=25",
+    "GET /api/Product?$first=25, then GET the nextLink URL, which contains the $after continuation value",
+    "GET /api/Product?$top=25&amp;$skip=25",
+    "GET /graphql/Product?$first=25"
+   ],
+   "correct": 1,
+   "optionReasons": [
+    "page and pageSize aren't recognized query parameters.",
+    "Correct: DAB REST paging uses $first for the page size and $after (supplied in nextLink) for the next page.",
+    "$top and $skip aren't DAB REST paging keywords.",
+    "GraphQL requests go to the /graphql endpoint as queries, not REST query strings with $first."
+   ],
+   "explanation": "<p>DAB REST endpoints (default path <code>/api</code>) use <b>$first</b> to limit the number of items returned and return a <code>nextLink</code> with an <b>$after</b> continuation token for the following page. Other keywords include <code>$filter</code>, <code>$orderby</code> and <code>$select</code>. The default page size is 100.</p>",
+   "reason": "DAB REST paging uses $first for the page size and $after from nextLink for the next page.",
+   "learn": {
+    "title": "Data API builder REST – $first",
+    "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/keywords/first-rest"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Data API builder uses keyset (continuation-token) paging rather than offset paging. One query-string keyword sets the page size, and the response gives the client a ready-made link for the next page that carries the continuation value.</p>",
+    "links": [
+     {
+      "title": "Data API builder REST – $first",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/keywords/first-rest"
+     },
+     {
+      "title": "Data API builder runtime – Pagination",
+      "url": "https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/runtime#pagination-runtime"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "section": "case-tailwind",
+   "domain": "secure",
+   "type": "single",
+   "stem": "<p>You need to resolve the problem with the moderation API call.</p><p>What should you do?</p>",
+   "options": [
+    "Run sp_configure 'external rest endpoint enabled', 1 on the logical server.",
+    "Grant EXECUTE ANY EXTERNAL ENDPOINT to the app_catalog role.",
+    "Publish the moderation API through Azure API Management and call the *.azure-api.net URL from sp_invoke_external_rest_endpoint.",
+    "Create a database scoped credential named [https://moderation.fabrikam-ai.com] that uses the managed identity."
+   ],
+   "correct": 2,
+   "optionReasons": [
+    "The option is enabled by default in Azure SQL Database, and it doesn't change the allowed list.",
+    "The error is about the destination URL, not a missing permission; the developer already runs other REST calls.",
+    "Correct: Azure SQL Database only calls allowed Azure domains; API Management (*.azure-api.net) can securely front any other service.",
+    "Credential names must also be in the allowed domain list, so the call would still be rejected."
+   ],
+   "explanation": "<p>In Azure SQL Database and Managed Instance, <code>sp_invoke_external_rest_endpoint</code> can call only endpoints in an <b>allowed list</b> of Azure service domains (for example *.azurewebsites.net, *.openai.azure.com, *.cognitiveservices.azure.com and *.azure-api.net). To reach any other service, expose it through <b>Azure API Management</b>. Outbound firewall rules can restrict the allowed destinations further.</p>",
+   "reason": "Azure SQL only calls allowed Azure domains, so front the partner API with API Management.",
+   "learn": {
+    "title": "sp_invoke_external_rest_endpoint – Allowed endpoints",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#allowed-endpoints"
+   },
+   "difficulty": "hard",
+   "hint": {
+    "text": "<p>Azure SQL Database restricts which destinations the REST procedure can reach, independently of permissions and credentials. Look at the documented list of allowed domains and at the note on how to reach a service that isn't on it.</p>",
+    "links": [
+     {
+      "title": "sp_invoke_external_rest_endpoint – Allowed endpoints",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#allowed-endpoints"
+     },
+     {
+      "title": "sp_invoke_external_rest_endpoint – Credentials",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?view=sql-server-ver17#credentials"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "section": "case-tailwind",
+   "domain": "design",
+   "type": "single",
+   "stem": "<p>You need to meet the pricing requirement.</p><p>How should you change the dbo.Product table?</p>",
+   "options": [
+    "Add an AFTER UPDATE trigger that copies the old price to a dbo.PriceHistory table.",
+    "Enable change data capture on the table with a 12-month retention job.",
+    "Convert it to an updatable ledger table.",
+    "Convert it to a system-versioned temporal table with HISTORY_RETENTION_PERIOD = 12 MONTHS."
+   ],
+   "correct": 3,
+   "optionReasons": [
+    "A custom trigger needs custom query logic and custom cleanup, which adds administrative effort.",
+    "CDC captures changes for ETL; it doesn't support FOR SYSTEM_TIME point-in-time queries.",
+    "Ledger tables add tamper evidence and history, but history can't be removed automatically by a retention policy.",
+    "Correct: temporal tables support point-in-time queries, and a retention policy removes older history automatically."
+   ],
+   "explanation": "<p>A <b>system-versioned temporal table</b> keeps every row version and answers point-in-time queries with <code>FOR SYSTEM_TIME AS OF</code>. Setting <b>HISTORY_RETENTION_PERIOD</b> (DAYS, WEEKS, MONTHS or YEARS) lets the engine delete aged history automatically; without it the retention is INFINITE. Finite retention requires a clustered rowstore or columnstore index on the history table.</p>",
+   "reason": "A temporal table with a 12-month history retention period supports point-in-time queries and automatic cleanup.",
+   "learn": {
+    "title": "Manage historical data in temporal tables – Retention policy",
+    "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/manage-retention?view=sql-server-ver17#use-a-temporal-history-retention-policy"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Two requirements matter: querying the table as it was at any instant, and having old history removed without writing your own cleanup. One table type is built for point-in-time queries and has a declarative retention setting.</p>",
+    "links": [
+     {
+      "title": "Manage historical data in temporal tables – Retention policy",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/manage-retention?view=sql-server-ver17#use-a-temporal-history-retention-policy"
+     },
+     {
+      "title": "Temporal tables – How does temporal work?",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview?view=sql-server-ver17#how-does-temporal-work"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "section": "series-embeddings",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You create an AFTER UPDATE trigger on dbo.Product that calls AI_GENERATE_EMBEDDINGS for the updated rows and writes the result to the Embedding column.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>A trigger runs <b>inside the same transaction</b> as the UPDATE. The call to the embedding endpoint adds network latency to every product update, and if the endpoint is slow or unavailable the trigger fails and the update rolls back. Triggers are a valid embedding-maintenance method only when that coupling is acceptable.</p>",
+   "reason": "The trigger calls the model inside the update transaction, adding latency and failures to updates.",
+   "learn": {
+    "title": "Implement AI capabilities in database solutions (learning path)",
+    "url": "https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Consider where a trigger's code runs relative to the statement that fired it, and what happens to that statement if the trigger raises an error or waits on a remote service.</p>",
+    "links": [
+     {
+      "title": "Implement AI capabilities in database solutions (learning path)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/"
+     },
+     {
+      "title": "TRY...CATCH",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql?view=sql-server-ver17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "section": "series-embeddings",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You enable change tracking on the database and on dbo.Product. You deploy an Azure Functions app that uses the Azure SQL trigger binding on dbo.Product; the function calls the embedding deployment in Microsoft Foundry and updates the Embedding column for the changed rows.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 0,
+   "shuffleOptions": false,
+   "explanation": "<p>The Azure SQL trigger binding polls <b>change tracking</b> (every second by default, in batches of up to 100 rows) and runs the function <b>after</b> the product transactions have committed. Embedding calls therefore don't add latency to or block product updates, and changes are processed within seconds. The function's identity needs permissions such as VIEW CHANGE TRACKING and the ability to create its lease table.</p>",
+   "reason": "The Functions SQL trigger processes committed changes asynchronously through change tracking, within seconds.",
+   "learn": {
+    "title": "Azure SQL trigger for Functions",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger#set-up-change-tracking-required"
+   },
+   "difficulty": "medium",
+   "hint": {
+    "text": "<p>Ask whether the embedding call happens inside or outside the product update transaction, and how quickly the mechanism notices committed changes. Check what the binding depends on in the database.</p>",
+    "links": [
+     {
+      "title": "Azure SQL trigger for Functions – Set up change tracking",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger#set-up-change-tracking-required"
+     },
+     {
+      "title": "Azure SQL trigger for Functions – Optional configuration",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger#optional-configuration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "section": "series-embeddings",
+   "domain": "ai",
+   "type": "single",
+   "stem": "<p><b>Solution:</b> You create a vector index on the Embedding column by using the latest vector index version, which supports full DML and automatic index maintenance.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "correct": 1,
+   "shuffleOptions": false,
+   "explanation": "<p>A vector index keeps the <b>index</b> in step with the values stored in the Embedding column, but it never <b>generates</b> embeddings. When a description changes, the stored embedding stays stale until something recomputes it, so the goal isn't met.</p>",
+   "reason": "A vector index maintains itself but never recalculates embeddings when the source text changes.",
+   "learn": {
+    "title": "CREATE VECTOR INDEX – DML support",
+    "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql?view=sql-server-ver17#dml-support"
+   },
+   "difficulty": "easy",
+   "hint": {
+    "text": "<p>Distinguish between maintaining an <i>index over</i> vector values and maintaining the <i>vector values themselves</i>. Which component would call the model when the description text changes?</p>",
+    "links": [
+     {
+      "title": "CREATE VECTOR INDEX – DML support",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql?view=sql-server-ver17#dml-support"
+     }
+    ]
+   }
+  }
+ ]
+}

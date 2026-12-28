@@ -97,7 +97,7 @@ All questions must be original.
    best answer under the stated constraints and current Microsoft docs; fix ambiguous items.
 
 ## Step 5 — Deliver
-- Publish the file to `output/<code-lowercase>.exam.json`.
+- Publish the file to `<code-lowercase>.exam.json` in the repository root.
 - Reply briefly: exam code and title, skills-measured date used, question count with a small
   table by domain (count vs official weight) and by type, and how to use it: open
   `mock-exam-player.html`, drop the file onto it (the exam starts straight away), or host the
